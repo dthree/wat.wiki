@@ -1,8 +1,8 @@
-# Contributing to Wat Docs
+## Contributing to Wat Docs
 
 Wat is aiming to become a reliable, central source for API and usage snippits for all major libraries across all languages. Your contributions help make that happen and are very welcome.
 
-### Step 1: Fork
+#### Step 1: Fork
 
 Fork the project [on GitHub](https://github.com/dthree/wat).
 
@@ -12,11 +12,11 @@ $ cd wat
 $ git remote add upstream git://github.com/dthree/wat.git
 ```
 
-### Step 2: Adding / editing content
+#### Step 2: Adding / editing content
 
 Add your content! Ensure you follow the [editing guidelines](https://github.com/dthree/wat/blob/master/editing.md).
 
-### Step 3: Rebuild
+#### Step 3: Rebuild
 
 Wat uses an index file that keeps data on all of its documents. When you have finished editing and are ready to push your changes, you'll need to rebuild the index.
 
@@ -26,7 +26,7 @@ $ gulp index
 ```
 This action will also "lint" all of the document content and ensure it meets standards. Correct anything it notes and run `gulp` again until it passes.
 
-### Step 4: Commit
+#### Step 4: Commit
 
 Make sure git knows your name and email address:
 
@@ -39,7 +39,7 @@ $ git config --global user.email "joctocat@gmail.com"
 $ git add .
 $ git commit -m "added mocha docs"
 ```
-### Step 6: Push
+#### Step 5: Push
 
 ```text
 git push
@@ -47,7 +47,7 @@ git push
 
 Go to your fork on Github. Click the 'Pull Request' button and fill out the form.
 
-### Step 7: Show off your docs
+#### Step 6: Show off your docs
 
 [![Wat: Documented](https://img.shields.io/badge/wat-documented-blue.svg)](https://github.com/dthree/wat)
 
