@@ -4,7 +4,7 @@ Wat can build automatically build API and doc snippits for any language, platfor
 
 ### Instructions
 
-Go to the  [`autodocs.json`](https://github.com/dthree/wat/blob/master/config/autodocs.json) file in the Wat repo and click the `edit` pencil.
+Go to the  [autodocs.json](https://github.com/dthree/wat/blob/master/config/autodocs.json) file in the Wat repo and click the `edit` pencil.
 
 This JSON file lists the libraries that Wat can build. All you have to do is add a new JSON object in for your library.
 
@@ -35,7 +35,7 @@ Here is a complete example for [Vorpal](https://github.com/dthree/vorpal), the c
 
 #### Library name
 
-Pick a clear and succint name for your library, with the following in mind:
+Pick a clear and succinct name for your library, with the following in mind:
 
 - Should ideally match the project's name
 - Must be all-lowercase, regardless of the project's regular casing. Think [slug](https://en.wikipedia.org/wiki/Semantic_URL#Slug).
@@ -45,7 +45,7 @@ Insert a new object into the JSON with the name you picked. Please file it *alph
 
 #### language
 
-This is the `language` of the project.
+This is the language of the project.
 
 currently supported languages:
 
