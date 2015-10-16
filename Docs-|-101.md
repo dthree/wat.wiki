@@ -6,7 +6,7 @@ There are three major ways to contribute documents:
 
 #### Auto docs
 
-If a software library, platform or language has its API documentation available on the web in [markdown](https://daringfireball.net/projects/markdown/), automatic document sets can be generated. It takes less than 5 minutes to add a library!
+If a software library, platform or language has its API documentation available on the web in [markdown](https://daringfireball.net/projects/markdown/), automatic document sets can be generated. It takes less than 15 minutes to add a library!
 
 [Learn how to add auto docs](https://github.com/dthree/wat/wiki/Docs-|-Auto-Docs).
 
