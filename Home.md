@@ -1,3 +1,5 @@
+Welcome to the Wat wiki!
+
 #### [Docs: 101](https://github.com/dthree/wat/wiki/Docs-|-101)
 
 Want to contribute to Wat? [Get started here.](https://github.com/dthree/wat/wiki/Docs-|-101)
