@@ -1,5617 +1,1528 @@
-# [lodash](https://lodash.com/) <span>v<select onchange="location.href=this.selectedIndex?('https://github.com/lodash/lodash/blob/'+this.options[this.selectedIndex].value+'/doc/README.md'):'/docs'"><option value="3.10.1" selected="">3.10.1</option><option value="2.4.1">2.4.1</option><option value="1.3.1">1.3.1</option></select></span>
-
-<div class="toc-container">
-
-<div>
-
-## `Array`
-
-*   [`_.<span class="me1">chunk</span>`](#chunk)
-*   [`_.<span class="me1">compact</span>`](#compact)
-*   [`_.<span class="me1">difference</span>`](#difference)
-*   [`_.<span class="me1">drop</span>`](#drop)
-*   [`_.<span class="me1">dropRight</span>`](#dropRight)
-*   [`_.<span class="me1">dropRightWhile</span>`](#dropRightWhile)
-*   [`_.<span class="me1">dropWhile</span>`](#dropWhile)
-*   [`_.<span class="me1">fill</span>`](#fill)
-*   [`_.<span class="me1">findIndex</span>`](#findIndex)
-*   [`_.<span class="me1">findLastIndex</span>`](#findLastIndex)
-*   [`_.<span class="me1">first</span>`](#first)
-*   [`_.<span class="me1">flatten</span>`](#flatten)
-*   [`_.<span class="me1">flattenDeep</span>`](#flattenDeep)
-*   [`_.<span class="me1">head</span>` → `first`](#first)
-*   [`_.<span class="me1">indexOf</span>`](#indexOf)
-*   [`_.<span class="me1">initial</span>`](#initial)
-*   [`_.<span class="me1">intersection</span>`](#intersection)
-*   [`_.<span class="me1">last</span>`](#last)
-*   [`_.<span class="me1">lastIndexOf</span>`](#lastIndexOf)
-*   [`_.<span class="me1">object</span>` → `zipObject`](#zipObject)
-*   [`_.<span class="me1">pull</span>`](#pull)
-*   [`_.<span class="me1">pullAt</span>`](#pullAt)
-*   [`_.<span class="me1">remove</span>`](#remove)
-*   [`_.<span class="me1">rest</span>`](#rest)
-*   [`_.<span class="me1">slice</span>`](#slice)
-*   [`_.<span class="me1">sortedIndex</span>`](#sortedIndex)
-*   [`_.<span class="me1">sortedLastIndex</span>`](#sortedLastIndex)
-*   [`_.<span class="me1">tail</span>` → `rest`](#rest)
-*   [`_.<span class="me1">take</span>`](#take)
-*   [`_.<span class="me1">takeRight</span>`](#takeRight)
-*   [`_.<span class="me1">takeRightWhile</span>`](#takeRightWhile)
-*   [`_.<span class="me1">takeWhile</span>`](#takeWhile)
-*   [`_.<span class="me1">union</span>`](#union)
-*   [`_.<span class="me1">uniq</span>`](#uniq)
-*   [`_.<span class="me1">unique</span>` → `uniq`](#uniq)
-*   [`_.<span class="me1">unzip</span>`](#unzip)
-*   [`_.<span class="me1">unzipWith</span>`](#unzipWith)
-*   [`_.<span class="me1">without</span>`](#without)
-*   [`_.<span class="me1">xor</span>`](#xor)
-*   [`_.<span class="me1">zip</span>`](#zip)
-*   [`_.<span class="me1">zipObject</span>`](#zipObject)
-*   [`_.<span class="me1">zipWith</span>`](#zipWith)
-
-</div>
-
-<div>
-
-## `Chain`
-
-*   [`_`](#_)
-*   [`_.<span class="me1">chain</span>`](#chain)
-*   [`_.<span class="me1">tap</span>`](#tap)
-*   [`_.<span class="me1">thru</span>`](#thru)
-*   [`_.<span class="me1">prototype</span>.<span class="me1">chain</span>`](#prototype-chain)
-*   [`_.<span class="me1">prototype</span>.<span class="me1">commit</span>`](#prototype-commit)
-*   [`_.<span class="me1">prototype</span>.<span class="me1">concat</span>`](#prototype-concat)
-*   [`_.<span class="me1">prototype</span>.<span class="me1">plant</span>`](#prototype-plant)
-*   [`_.<span class="me1">prototype</span>.<span class="me1">reverse</span>`](#prototype-reverse)
-*   [`_.<span class="me1">prototype</span>.<span class="me1">run</span>` → `value`](#prototype-value)
-*   [`_.<span class="me1">prototype</span>.<span class="me1">toJSON</span>` → `value`](#prototype-value)
-*   [`_.<span class="me1">prototype</span>.<span class="me1">toString</span>`](#prototype-toString)
-*   [`_.<span class="me1">prototype</span>.<span class="me1">value</span>`](#prototype-value)
-*   [`_.<span class="me1">prototype</span>.<span class="me1">valueOf</span>` → `value`](#prototype-value)
-
-</div>
-
-<div>
-
-## `Collection`
-
-*   [`_.<span class="me1">all</span>` → `every`](#every)
-*   [`_.<span class="me1">any</span>` → `some`](#some)
-*   [`_.<span class="me1">at</span>`](#at)
-*   [`_.<span class="me1">collect</span>` → `map`](#map)
-*   [`_.<span class="me1">contains</span>` → `includes`](#includes)
-*   [`_.<span class="me1">countBy</span>`](#countBy)
-*   [`_.<span class="me1">detect</span>` → `find`](#find)
-*   [`_.<span class="me1">each</span>` → `forEach`](#forEach)
-*   [`_.<span class="me1">eachRight</span>` → `forEachRight`](#forEachRight)
-*   [`_.<span class="me1">every</span>`](#every)
-*   [`_.<span class="me1">filter</span>`](#filter)
-*   [`_.<span class="me1">find</span>`](#find)
-*   [`_.<span class="me1">findLast</span>`](#findLast)
-*   [`_.<span class="me1">findWhere</span>`](#findWhere)
-*   [`_.<span class="me1">foldl</span>` → `reduce`](#reduce)
-*   [`_.<span class="me1">foldr</span>` → `reduceRight`](#reduceRight)
-*   [`_.<span class="me1">forEach</span>`](#forEach)
-*   [`_.<span class="me1">forEachRight</span>`](#forEachRight)
-*   [`_.<span class="me1">groupBy</span>`](#groupBy)
-*   [`_.<span class="me1">include</span>` → `includes`](#includes)
-*   [`_.<span class="me1">includes</span>`](#includes)
-*   [`_.<span class="me1">indexBy</span>`](#indexBy)
-*   [`_.<span class="me1">inject</span>` → `reduce`](#reduce)
-*   [`_.<span class="me1">invoke</span>`](#invoke)
-*   [`_.<span class="me1">map</span>`](#map)
-*   [`_.<span class="me1">partition</span>`](#partition)
-*   [`_.<span class="me1">pluck</span>`](#pluck)
-*   [`_.<span class="me1">reduce</span>`](#reduce)
-*   [`_.<span class="me1">reduceRight</span>`](#reduceRight)
-*   [`_.<span class="me1">reject</span>`](#reject)
-*   [`_.<span class="me1">sample</span>`](#sample)
-*   [`_.<span class="me1">select</span>` → `filter`](#filter)
-*   [`_.<span class="me1">shuffle</span>`](#shuffle)
-*   [`_.<span class="me1">size</span>`](#size)
-*   [`_.<span class="me1">some</span>`](#some)
-*   [`_.<span class="me1">sortBy</span>`](#sortBy)
-*   [`_.<span class="me1">sortByAll</span>`](#sortByAll)
-*   [`_.<span class="me1">sortByOrder</span>`](#sortByOrder)
-*   [`_.<span class="me1">where</span>`](#where)
-
-</div>
-
-<div>
-
-## `Date`
-
-*   [`_.<span class="me1">now</span>`](#now)
-
-</div>
-
-<div>
-
-## `<span class="kw2">Function</span>`
-
-*   [`_.<span class="me1">after</span>`](#after)
-*   [`_.<span class="me1">ary</span>`](#ary)
-*   [`_.<span class="me1">backflow</span>` → `flowRight`](#flowRight)
-*   [`_.<span class="me1">before</span>`](#before)
-*   [`_.<span class="me1">bind</span>`](#bind)
-*   [`_.<span class="me1">bindAll</span>`](#bindAll)
-*   [`_.<span class="me1">bindKey</span>`](#bindKey)
-*   [`_.<span class="me1">compose</span>` → `flowRight`](#flowRight)
-*   [`_.<span class="me1">curry</span>`](#curry)
-*   [`_.<span class="me1">curryRight</span>`](#curryRight)
-*   [`_.<span class="me1">debounce</span>`](#debounce)
-*   [`_.<span class="me1">defer</span>`](#defer)
-*   [`_.<span class="me1">delay</span>`](#delay)
-*   [`_.<span class="me1">flow</span>`](#flow)
-*   [`_.<span class="me1">flowRight</span>`](#flowRight)
-*   [`_.<span class="me1">memoize</span>`](#memoize)
-*   [`_.<span class="me1">modArgs</span>`](#modArgs)
-*   [`_.<span class="me1">negate</span>`](#negate)
-*   [`_.<span class="me1">once</span>`](#once)
-*   [`_.<span class="me1">partial</span>`](#partial)
-*   [`_.<span class="me1">partialRight</span>`](#partialRight)
-*   [`_.<span class="me1">rearg</span>`](#rearg)
-*   [`_.<span class="me1">restParam</span>`](#restParam)
-*   [`_.<span class="me1">spread</span>`](#spread)
-*   [`_.<span class="me1">throttle</span>`](#throttle)
-*   [`_.<span class="me1">wrap</span>`](#wrap)
-
-</div>
-
-<div>
-
-## `Lang`
-
-*   [`_.<span class="me1">clone</span>`](#clone)
-*   [`_.<span class="me1">cloneDeep</span>`](#cloneDeep)
-*   [`_.<span class="me1">eq</span>` → `isEqual`](#isEqual)
-*   [`_.<span class="me1">gt</span>`](#gt)
-*   [`_.<span class="me1">gte</span>`](#gte)
-*   [`_.<span class="me1">isArguments</span>`](#isArguments)
-*   [`_.<span class="me1">isArray</span>`](#isArray)
-*   [`_.<span class="me1">isBoolean</span>`](#isBoolean)
-*   [`_.<span class="me1">isDate</span>`](#isDate)
-*   [`_.<span class="me1">isElement</span>`](#isElement)
-*   [`_.<span class="me1">isEmpty</span>`](#isEmpty)
-*   [`_.<span class="me1">isEqual</span>`](#isEqual)
-*   [`_.<span class="me1">isError</span>`](#isError)
-*   [`_.<span class="me1">isFinite</span>`](#isFinite)
-*   [`_.<span class="me1">isFunction</span>`](#isFunction)
-*   [`_.<span class="me1">isMatch</span>`](#isMatch)
-*   [`_.<span class="me1">isNaN</span>`](#isNaN)
-*   [`_.<span class="me1">isNative</span>`](#isNative)
-*   [`_.<span class="me1">isNull</span>`](#isNull)
-*   [`_.<span class="me1">isNumber</span>`](#isNumber)
-*   [`_.<span class="me1">isObject</span>`](#isObject)
-*   [`_.<span class="me1">isPlainObject</span>`](#isPlainObject)
-*   [`_.<span class="me1">isRegExp</span>`](#isRegExp)
-*   [`_.<span class="me1">isString</span>`](#isString)
-*   [`_.<span class="me1">isTypedArray</span>`](#isTypedArray)
-*   [`_.<span class="me1">isUndefined</span>`](#isUndefined)
-*   [`_.<span class="me1">lt</span>`](#lt)
-*   [`_.<span class="me1">lte</span>`](#lte)
-*   [`_.<span class="me1">toArray</span>`](#toArray)
-*   [`_.<span class="me1">toPlainObject</span>`](#toPlainObject)
-
-</div>
-
-<div>
-
-## `Math`
-
-*   [`_.<span class="me1">add</span>`](#add)
-*   [`_.<span class="me1">ceil</span>`](#ceil)
-*   [`_.<span class="me1">floor</span>`](#floor)
-*   [`_.<span class="me1">max</span>`](#max)
-*   [`_.<span class="me1">min</span>`](#min)
-*   [`_.<span class="me1">round</span>`](#round)
-*   [`_.<span class="me1">sum</span>`](#sum)
-
-</div>
-
-<div>
-
-## `Number`
-
-*   [`_.<span class="me1">inRange</span>`](#inRange)
-*   [`_.<span class="me1">random</span>`](#random)
-
-</div>
-
-<div>
-
-## `Object`
-
-*   [`_.<span class="me1">assign</span>`](#assign)
-*   [`_.<span class="me1">create</span>`](#create)
-*   [`_.<span class="me1">defaults</span>`](#defaults)
-*   [`_.<span class="me1">defaultsDeep</span>`](#defaultsDeep)
-*   [`_.<span class="me1">extend</span>` → `assign`](#assign)
-*   [`_.<span class="me1">findKey</span>`](#findKey)
-*   [`_.<span class="me1">findLastKey</span>`](#findLastKey)
-*   [`_.<span class="me1">forIn</span>`](#forIn)
-*   [`_.<span class="me1">forInRight</span>`](#forInRight)
-*   [`_.<span class="me1">forOwn</span>`](#forOwn)
-*   [`_.<span class="me1">forOwnRight</span>`](#forOwnRight)
-*   [`_.<span class="me1">functions</span>`](#functions)
-*   [`_.<span class="me1">get</span>`](#get)
-*   [`_.<span class="me1">has</span>`](#has)
-*   [`_.<span class="me1">invert</span>`](#invert)
-*   [`_.<span class="me1">keys</span>`](#keys)
-*   [`_.<span class="me1">keysIn</span>`](#keysIn)
-*   [`_.<span class="me1">mapKeys</span>`](#mapKeys)
-*   [`_.<span class="me1">mapValues</span>`](#mapValues)
-*   [`_.<span class="me1">merge</span>`](#merge)
-*   [`_.<span class="me1">methods</span>` → `functions`](#functions)
-*   [`_.<span class="me1">omit</span>`](#omit)
-*   [`_.<span class="me1">pairs</span>`](#pairs)
-*   [`_.<span class="me1">pick</span>`](#pick)
-*   [`_.<span class="me1">result</span>`](#result)
-*   [`_.<span class="me1">set</span>`](#set)
-*   [`_.<span class="me1">transform</span>`](#transform)
-*   [`_.<span class="me1">values</span>`](#values)
-*   [`_.<span class="me1">valuesIn</span>`](#valuesIn)
-
-</div>
-
-<div>
-
-## `String`
-
-*   [`_.<span class="me1">camelCase</span>`](#camelCase)
-*   [`_.<span class="me1">capitalize</span>`](#capitalize)
-*   [`_.<span class="me1">deburr</span>`](#deburr)
-*   [`_.<span class="me1">endsWith</span>`](#endsWith)
-*   [`_.<span class="me1">escape</span>`](#escape)
-*   [`_.<span class="me1">escapeRegExp</span>`](#escapeRegExp)
-*   [`_.<span class="me1">kebabCase</span>`](#kebabCase)
-*   [`_.<span class="me1">pad</span>`](#pad)
-*   [`_.<span class="me1">padLeft</span>`](#padLeft)
-*   [`_.<span class="me1">padRight</span>`](#padRight)
-*   [`_.<span class="me1">parseInt</span>`](#parseInt)
-*   [`_.<span class="me1">repeat</span>`](#repeat)
-*   [`_.<span class="me1">snakeCase</span>`](#snakeCase)
-*   [`_.<span class="me1">startCase</span>`](#startCase)
-*   [`_.<span class="me1">startsWith</span>`](#startsWith)
-*   [`_.<span class="me1">template</span>`](#template)
-*   [`_.<span class="me1">trim</span>`](#trim)
-*   [`_.<span class="me1">trimLeft</span>`](#trimLeft)
-*   [`_.<span class="me1">trimRight</span>`](#trimRight)
-*   [`_.<span class="me1">trunc</span>`](#trunc)
-*   [`_.<span class="me1">unescape</span>`](#unescape)
-*   [`_.<span class="me1">words</span>`](#words)
-
-</div>
-
-<div>
-
-## `Utility`
-
-*   [`_.<span class="me1">attempt</span>`](#attempt)
-*   [`_.<span class="me1">callback</span>`](#callback)
-*   [`_.<span class="me1">constant</span>`](#constant)
-*   [`_.<span class="me1">identity</span>`](#identity)
-*   [`_.<span class="me1">iteratee</span>` → `callback`](#callback)
-*   [`_.<span class="me1">matches</span>`](#matches)
-*   [`_.<span class="me1">matchesProperty</span>`](#matchesProperty)
-*   [`_.<span class="me1">method</span>`](#method)
-*   [`_.<span class="me1">methodOf</span>`](#methodOf)
-*   [`_.<span class="me1">mixin</span>`](#mixin)
-*   [`_.<span class="me1">noConflict</span>`](#noConflict)
-*   [`_.<span class="me1">noop</span>`](#noop)
-*   [`_.<span class="me1">property</span>`](#property)
-*   [`_.<span class="me1">propertyOf</span>`](#propertyOf)
-*   [`_.<span class="me1">range</span>`](#range)
-*   [`_.<span class="me1">runInContext</span>`](#runInContext)
-*   [`_.<span class="me1">times</span>`](#times)
-*   [`_.<span class="me1">uniqueId</span>`](#uniqueId)
-
-</div>
-
-<div>
-
-## `Methods`
-
-*   [`_.<span class="me1">templateSettings</span>.<span class="me1">imports</span>._`](#templateSettings-imports-_)
-
-</div>
-
-<div>
-
-## `Properties`
-
-*   [`_.<span class="me1">VERSION</span>`](#VERSION)
-*   [`_.<span class="me1">support</span>`](#support)
-*   [`_.<span class="me1">support</span>.<span class="me1">enumErrorProps</span>`](#support-enumErrorProps)
-*   [`_.<span class="me1">support</span>.<span class="me1">enumPrototypes</span>`](#support-enumPrototypes)
-*   [`_.<span class="me1">support</span>.<span class="me1">nonEnumShadows</span>`](#support-nonEnumShadows)
-*   [`_.<span class="me1">support</span>.<span class="me1">ownLast</span>`](#support-ownLast)
-*   [`_.<span class="me1">support</span>.<span class="me1">spliceObjects</span>`](#support-spliceObjects)
-*   [`_.<span class="me1">support</span>.<span class="me1">unindexedChars</span>`](#support-unindexedChars)
-*   [`_.<span class="me1">templateSettings</span>`](#templateSettings)
-*   [`_.<span class="me1">templateSettings</span>.<span class="me1">escape</span>`](#templateSettings-escape)
-*   [`_.<span class="me1">templateSettings</span>.<span class="me1">evaluate</span>`](#templateSettings-evaluate)
-*   [`_.<span class="me1">templateSettings</span>.<span class="me1">imports</span>`](#templateSettings-imports)
-*   [`_.<span class="me1">templateSettings</span>.<span class="me1">interpolate</span>`](#templateSettings-interpolate)
-*   [`_.<span class="me1">templateSettings</span>.<span class="me1">variable</span>`](#templateSettings-variable)
+<div id="sidebar" class="interface">[Underscore.js <span class="version">(1.8.3)</span>](#)
+
+*   » [GitHub Repository](https://github.com/jashkenas/underscore)
+*   » [Annotated Source](docs/underscore.html)
+*   » [Underscore-contrib](http://documentcloud.github.io/underscore-contrib/)
+
+[Introduction](#) [Collections](#collections)
+
+*   - [each](#each)
+*   - [map](#map)
+*   - [reduce](#reduce)
+*   - [reduceRight](#reduceRight)
+*   - [find](#find)
+*   - [filter](#filter)
+*   - [where](#where)
+*   - [findWhere](#findWhere)
+*   - [reject](#reject)
+*   - [every](#every)
+*   - [some](#some)
+*   - [contains](#contains)
+*   - [invoke](#invoke)
+*   - [pluck](#pluck)
+*   - [max](#max)
+*   - [min](#min)
+*   - [sortBy](#sortBy)
+*   - [groupBy](#groupBy)
+*   - [indexBy](#indexBy)
+*   - [countBy](#countBy)
+*   - [shuffle](#shuffle)
+*   - [sample](#sample)
+*   - [toArray](#toArray)
+*   - [size](#size)
+*   - [partition](#partition)
+
+[Arrays](#arrays)
+
+*   - [first](#first)
+*   - [initial](#initial)
+*   - [last](#last)
+*   - [rest](#rest)
+*   - [compact](#compact)
+*   - [flatten](#flatten)
+*   - [without](#without)
+*   - [union](#union)
+*   - [intersection](#intersection)
+*   - [difference](#difference)
+*   - [uniq](#uniq)
+*   - [zip](#zip)
+*   - [unzip](#unzip)
+*   - [object](#object)
+*   - [indexOf](#indexOf)
+*   - [lastIndexOf](#lastIndexOf)
+*   - [sortedIndex](#sortedIndex)
+*   - [findIndex](#findIndex)
+*   - [findLastIndex](#findLastIndex)
+*   - [range](#range)
+
+[Functions](#functions)
+
+*   - [bind](#bind)
+*   - [bindAll](#bindAll)
+*   - [partial](#partial)
+*   - [memoize](#memoize)
+*   - [delay](#delay)
+*   - [defer](#defer)
+*   - [throttle](#throttle)
+*   - [debounce](#debounce)
+*   - [once](#once)
+*   - [after](#after)
+*   - [before](#before)
+*   - [wrap](#wrap)
+*   - [negate](#negate)
+*   - [compose](#compose)
+
+[Objects](#objects)
+
+*   - [keys](#keys)
+*   - [allKeys](#allKeys)
+*   - [values](#values)
+*   - [mapObject](#mapObject)
+*   - [pairs](#pairs)
+*   - [invert](#invert)
+*   - [create](#create)
+*   - [functions](#object-functions)
+*   - [findKey](#findKey)
+*   - [extend](#extend)
+*   - [extendOwn](#extendOwn)
+*   - [pick](#pick)
+*   - [omit](#omit)
+*   - [defaults](#defaults)
+*   - [clone](#clone)
+*   - [tap](#tap)
+*   - [has](#has)
+*   - [matcher](#matcher)
+*   - [property](#property)
+*   - [propertyOf](#propertyOf)
+*   - [isEqual](#isEqual)
+*   - [isMatch](#isMatch)
+*   - [isEmpty](#isEmpty)
+*   - [isElement](#isElement)
+*   - [isArray](#isArray)
+*   - [isObject](#isObject)
+*   - [isArguments](#isArguments)
+*   - [isFunction](#isFunction)
+*   - [isString](#isString)
+*   - [isNumber](#isNumber)
+*   - [isFinite](#isFinite)
+*   - [isBoolean](#isBoolean)
+*   - [isDate](#isDate)
+*   - [isRegExp](#isRegExp)
+*   - [isNaN](#isNaN)
+*   - [isNull](#isNull)
+*   - [isUndefined](#isUndefined)
 
-</div>
+[Utility](#utility)
 
-</div>
+*   - [noConflict](#noConflict)
+*   - [identity](#identity)
+*   - [constant](#constant)
+*   - [noop](#noop)
+*   - [times](#times)
+*   - [random](#random)
+*   - [mixin](#mixin)
+*   - [iteratee](#iteratee)
+*   - [uniqueId](#uniqueId)
+*   - [escape](#escape)
+*   - [unescape](#unescape)
+*   - [result](#result)
+*   - [now](#now)
+*   - [template](#template)
 
-<div class="doc-container">
+[Chaining](#chaining)
 
-<div>
+*   - [chain](#chain)
+*   - [value](#value)
 
-## `“Array” Methods`
+[Links](#links) [Change Log](#changelog)</div>
 
-<div>
+<div class="container">
 
-### <a id="chunk"></a>`_.<span class="me1">chunk</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>size<span class="sy0">=</span><span class="nu0">1</span><span class="br0">]</span><span class="br0">)</span>`
+![Underscore.js](docs/images/underscore.png)
 
-[#](#chunk) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L4624 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.chunk "See the npm package")
+[Underscore](http://github.com/jashkenas/underscore/) is a JavaScript library that provides a whole mess of useful functional programming helpers without extending any built-in objects. It’s the answer to the question: “If I sit down in front of a blank HTML page, and want to start being productive immediately, what do I need?” … and the tie to go along with [jQuery](http://jquery.com)'s tux and [Backbone](http://backbonejs.org)'s suspenders.
 
-Creates an array of elements split into groups the length of `size`. If `collection` can’t be split evenly, the final chunk will be the remaining elements.
+Underscore provides over 100 functions that support both your favorite workaday functional helpers: **map**, **filter**, **invoke** — as well as more specialized goodies: function binding, javascript templating, creating quick indexes, deep equality testing, and so on.
 
-#### Arguments
+A complete [Test Suite](test/) is included for your perusal.
 
-1.  `array` _(Array)_: The array to process.
-2.  `<span class="br0">[</span>size<span class="sy0">=</span><span class="nu0">1</span><span class="br0">]</span>` _(number)_: The length of each chunk.
+You may also read through the [annotated source code](docs/underscore.html).
 
-#### Returns
+Enjoying Underscore, and want to _turn it up to 11?_ Try [Underscore-contrib](http://documentcloud.github.io/underscore-contrib/).
 
-_(Array)_: Returns the new array containing chunks.
+The project is [hosted on GitHub](https://github.com/jashkenas/underscore). You can report bugs and discuss features on the [issues page](https://github.com/jashkenas/underscore/issues), or on Freenode in the <tt>#documentcloud</tt> channel.
 
-#### Example
+_Underscore is an open-source component of [DocumentCloud](http://documentcloud.org/)._
 
-```
-_.chunk(['a', 'b', 'c', 'd'], 2);// → [['a', 'b'], ['c', 'd']]_.chunk(['a', 'b', 'c', 'd'], 3);// → [['a', 'b', 'c'], ['d']]
-```
+## Downloads _(Right-click, and use "Save As")_
 
-* * *
+| [Development Version (1.8.3)](underscore.js) | _52kb, Uncompressed with Plentiful Comments_ |
+| [Production Version (1.8.3)](underscore-min.js) | _5.7kb, Minified and Gzipped_  <small>([Source Map](underscore-min.map))</small> |
+| [Edge Version](https://raw.github.com/jashkenas/underscore/master/underscore.js) | _Unreleased, current <tt>master</tt>, use at your own risk_ |
 
-</div>
+## Installation
 
-<div>
+*   **Node.js** <tt>npm install underscore</tt>
+*   **Meteor.js** <tt>meteor add underscore</tt>
+*   **Require.js** <tt>require(["underscore"], ...</tt>
+*   **Bower** <tt>bower install underscore</tt>
+*   **Component** <tt>component install jashkenas/underscore</tt>
 
-### <a id="compact"></a>`_.<span class="me1">compact</span><span class="br0">(</span>array<span class="br0">)</span>`
+<div id="documentation">
 
-[#](#compact) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L4655 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.compact "See the npm package")
+## Collection Functions (Arrays or Objects)
 
-Creates an array with all falsey values removed. The values `<span class="kw2">false</span>`, `<span class="kw2">null</span>`, `0`, `<span class="st0">""</span>`, `undefined`, and `NaN` are falsey.
+**each**`_.each(list, iteratee, [context])` <span class="alias">Alias: **forEach**</span>
+Iterates over a **list** of elements, yielding each in turn to an **iteratee** function. The **iteratee** is bound to the **context** object, if one is passed. Each invocation of **iteratee** is called with three arguments: <tt>(element, index, list)</tt>. If **list** is a JavaScript object, **iteratee**'s arguments will be <tt>(value, key, list)</tt>. Returns the **list** for chaining.
 
-#### Arguments
+<pre>_.each([1, 2, 3], alert);
+=> alerts each number in turn...
+_.each({one: 1, two: 2, three: 3}, alert);
+=> alerts each number value in turn...</pre>
 
-1.  `array` _(Array)_: The array to compact.
+_Note: Collection functions work on arrays, objects, and array-like objects such as_ <tt>arguments</tt>, <tt>NodeList</tt> _and similar. But it works by duck-typing, so avoid passing objects with a numeric <tt>length</tt> property. It's also good to note that an <tt>each</tt> loop cannot be broken out of — to break, use **_.find** instead._
 
-#### Returns
+**map**`_.map(list, iteratee, [context])` <span class="alias">Alias: **collect**</span>
+Produces a new array of values by mapping each value in **list** through a transformation function (**iteratee**). The <tt>iteratee</tt> is passed three arguments: the <tt>value</tt>, then the <tt>index</tt> (or <tt>key</tt>) of the iteration, and finally a reference to the entire <tt>list</tt>.
 
-_(Array)_: Returns the new array of filtered values.
+<pre>_.map([1, 2, 3], function(num){ return num * 3; });
+=> [3, 6, 9]
+_.map({one: 1, two: 2, three: 3}, function(num, key){ return num * 3; });
+=> [3, 6, 9]
+_.map([[1, 2], [3, 4]], _.first);
+=> [1, 3]</pre>
 
-#### Example
+**reduce**`_.reduce(list, iteratee, [memo], [context])` <span class="alias">Aliases: **inject, foldl**</span>
+Also known as **inject** and **foldl**, reduce boils down a **list** of values into a single value. **Memo** is the initial state of the reduction, and each successive step of it should be returned by **iteratee**. The iteratee is passed four arguments: the <tt>memo</tt>, then the <tt>value</tt> and <tt>index</tt> (or key) of the iteration, and finally a reference to the entire <tt>list</tt>.
 
-```
-_.compact([0, 1, false, 2, '', 3]);// → [1, 2, 3]
-```
+If no memo is passed to the initial invocation of reduce, the iteratee is not invoked on the first element of the list. The first element is instead passed as the memo in the invocation of the iteratee on the next element in the list.
 
-* * *
+<pre>var sum = _.reduce([1, 2, 3], function(memo, num){ return memo + num; }, 0);
+=> 6
+</pre>
 
-</div>
+**reduceRight**`_.reduceRight(list, iteratee, memo, [context])` <span class="alias">Alias: **foldr**</span>
+The right-associative version of **reduce**. Delegates to the JavaScript 1.8 version of **reduceRight**, if it exists. **Foldr** is not as useful in JavaScript as it would be in a language with lazy evaluation.
 
-<div>
+<pre>var list = [[0, 1], [2, 3], [4, 5]];
+var flat = _.reduceRight(list, function(a, b) { return a.concat(b); }, []);
+=> [4, 5, 2, 3, 0, 1]
+</pre>
 
-### <a id="difference"></a>`_.<span class="me1">difference</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>values<span class="br0">]</span><span class="br0">)</span>`
+**find**`_.find(list, predicate, [context])` <span class="alias">Alias: **detect**</span>
+Looks through each value in the **list**, returning the first one that passes a truth test (**predicate**), or <tt>undefined</tt> if no value passes the test. The function returns as soon as it finds an acceptable element, and doesn't traverse the entire list.
 
-[#](#difference) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L4686 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.difference "See the npm package")
+<pre>var even = _.find([1, 2, 3, 4, 5, 6], function(num){ return num % 2 == 0; });
+=> 2
+</pre>
 
-Creates an array of unique `array` values not included in the other provided arrays using [`SameValueZero`](http://ecma-international.org/ecma-262/6.0/#sec-samevaluezero) for equality comparisons.
+**filter**`_.filter(list, predicate, [context])` <span class="alias">Alias: **select**</span>
+Looks through each value in the **list**, returning an array of all the values that pass a truth test (**predicate**).
 
-#### Arguments
+<pre>var evens = _.filter([1, 2, 3, 4, 5, 6], function(num){ return num % 2 == 0; });
+=> [2, 4, 6]
+</pre>
 
-1.  `array` _(Array)_: The array to inspect.
-2.  `<span class="br0">[</span>values<span class="br0">]</span>` _(…Array)_: The arrays of values to exclude.
+**where**`_.where(list, properties)`
+Looks through each value in the **list**, returning an array of all the values that contain all of the key-value pairs listed in **properties**.
 
-#### Returns
+<pre>_.where(listOfPlays, {author: "Shakespeare", year: 1611});
+=> [{title: "Cymbeline", author: "Shakespeare", year: 1611},
+    {title: "The Tempest", author: "Shakespeare", year: 1611}]
+</pre>
 
-_(Array)_: Returns the new array of filtered values.
+**findWhere**`_.findWhere(list, properties)`
+Looks through the **list** and returns the _first_ value that matches all of the key-value pairs listed in **properties**.
 
-#### Example
+If no match is found, or if **list** is empty, _undefined_ will be returned.
 
-```
-_.difference([1, 2, 3], [4, 2]);// → [1, 3]
-```
+<pre>_.findWhere(publicServicePulitzers, {newsroom: "The New York Times"});
+=> {year: 1918, newsroom: "The New York Times",
+  reason: "For its public service in publishing in full so many official reports,
+  documents and speeches by European statesmen relating to the progress and
+  conduct of the war."}
+</pre>
 
-* * *
+**reject**`_.reject(list, predicate, [context])`
+Returns the values in **list** without the elements that the truth test (**predicate**) passes. The opposite of **filter**.
 
-</div>
+<pre>var odds = _.reject([1, 2, 3, 4, 5, 6], function(num){ return num % 2 == 0; });
+=> [1, 3, 5]
+</pre>
 
-<div>
+**every**`_.every(list, [predicate], [context])` <span class="alias">Alias: **all**</span>
+Returns _true_ if all of the values in the **list** pass the **predicate** truth test.
 
-### <a id="drop"></a>`_.<span class="me1">drop</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>n<span class="sy0">=</span><span class="nu0">1</span><span class="br0">]</span><span class="br0">)</span>`
+<pre>_.every([true, 1, null, 'yes'], _.identity);
+=> false
+</pre>
 
-[#](#drop) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L4716 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.drop "See the npm package")
+**some**`_.some(list, [predicate], [context])` <span class="alias">Alias: **any**</span>
+Returns _true_ if any of the values in the **list** pass the **predicate** truth test. Short-circuits and stops traversing the list if a true element is found.
 
-Creates a slice of `array` with `n` elements dropped from the beginning.
+<pre>_.some([null, 0, 'yes', false]);
+=> true
+</pre>
 
-#### Arguments
+**contains**`_.contains(list, value, [fromIndex])` <span class="alias">Alias: **includes**</span>
+Returns _true_ if the **value** is present in the **list**. Uses **indexOf** internally, if **list** is an Array. Use **fromIndex** to start your search at a given index.
 
-1.  `array` _(Array)_: The array to query.
-2.  `<span class="br0">[</span>n<span class="sy0">=</span><span class="nu0">1</span><span class="br0">]</span>` _(number)_: The number of elements to drop.
+<pre>_.contains([1, 2, 3], 3);
+=> true
+</pre>
 
-#### Returns
+**invoke**`_.invoke(list, methodName, *arguments)`
+Calls the method named by **methodName** on each value in the **list**. Any extra arguments passed to **invoke** will be forwarded on to the method invocation.
 
-_(Array)_: Returns the slice of `array`.
+<pre>_.invoke([[5, 1, 7], [3, 2, 1]], 'sort');
+=> [[1, 5, 7], [1, 2, 3]]
+</pre>
 
-#### Example
+**pluck**`_.pluck(list, propertyName)`
+A convenient version of what is perhaps the most common use-case for **map**: extracting a list of property values.
 
-```
-_.drop([1, 2, 3]);// → [2, 3]_.drop([1, 2, 3], 2);// → [3]_.drop([1, 2, 3], 5);// → []_.drop([1, 2, 3], 0);// → [1, 2, 3]
-```
+<pre>var stooges = [{name: 'moe', age: 40}, {name: 'larry', age: 50}, {name: 'curly', age: 60}];
+_.pluck(stooges, 'name');
+=> ["moe", "larry", "curly"]
+</pre>
 
-* * *
+**max**`_.max(list, [iteratee], [context])`
+Returns the maximum value in **list**. If an **iteratee** function is provided, it will be used on each value to generate the criterion by which the value is ranked. _-Infinity_ is returned if **list** is empty, so an [isEmpty](#isEmpty) guard may be required.
 
-</div>
+<pre>var stooges = [{name: 'moe', age: 40}, {name: 'larry', age: 50}, {name: 'curly', age: 60}];
+_.max(stooges, function(stooge){ return stooge.age; });
+=> {name: 'curly', age: 60};
+</pre>
 
-<div>
+**min**`_.min(list, [iteratee], [context])`
+Returns the minimum value in **list**. If an **iteratee** function is provided, it will be used on each value to generate the criterion by which the value is ranked. _Infinity_ is returned if **list** is empty, so an [isEmpty](#isEmpty) guard may be required.
 
-### <a id="dropRight"></a>`_.<span class="me1">dropRight</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>n<span class="sy0">=</span><span class="nu0">1</span><span class="br0">]</span><span class="br0">)</span>`
+<pre>var numbers = [10, 5, 100, 2, 1000];
+_.min(numbers);
+=> 2
+</pre>
 
-[#](#dropRight) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L4751 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.dropright "See the npm package")
+**sortBy**`_.sortBy(list, iteratee, [context])`
+Returns a (stably) sorted copy of **list**, ranked in ascending order by the results of running each value through **iteratee**. iteratee may also be the string name of the property to sort by (eg. <tt>length</tt>).
 
-Creates a slice of `array` with `n` elements dropped from the end.
+<pre>_.sortBy([1, 2, 3, 4, 5, 6], function(num){ return Math.sin(num); });
+=> [5, 4, 6, 3, 1, 2]
 
-#### Arguments
+var stooges = [{name: 'moe', age: 40}, {name: 'larry', age: 50}, {name: 'curly', age: 60}];
+_.sortBy(stooges, 'name');
+=> [{name: 'curly', age: 60}, {name: 'larry', age: 50}, {name: 'moe', age: 40}];
+</pre>
 
-1.  `array` _(Array)_: The array to query.
-2.  `<span class="br0">[</span>n<span class="sy0">=</span><span class="nu0">1</span><span class="br0">]</span>` _(number)_: The number of elements to drop.
+**groupBy**`_.groupBy(list, iteratee, [context])`
+Splits a collection into sets, grouped by the result of running each value through **iteratee**. If **iteratee** is a string instead of a function, groups by the property named by **iteratee** on each of the values.
 
-#### Returns
+<pre>_.groupBy([1.3, 2.1, 2.4], function(num){ return Math.floor(num); });
+=> {1: [1.3], 2: [2.1, 2.4]}
 
-_(Array)_: Returns the slice of `array`.
+_.groupBy(['one', 'two', 'three'], 'length');
+=> {3: ["one", "two"], 5: ["three"]}
+</pre>
 
-#### Example
+**indexBy**`_.indexBy(list, iteratee, [context])`
+Given a **list**, and an **iteratee** function that returns a key for each element in the list (or a property name), returns an object with an index of each item. Just like [groupBy](#groupBy), but for when you know your keys are unique.
 
-```
-_.dropRight([1, 2, 3]);// → [1, 2]_.dropRight([1, 2, 3], 2);// → [1]_.dropRight([1, 2, 3], 5);// → []_.dropRight([1, 2, 3], 0);// → [1, 2, 3]
-```
+<pre>var stooges = [{name: 'moe', age: 40}, {name: 'larry', age: 50}, {name: 'curly', age: 60}];
+_.indexBy(stooges, 'age');
+=> {
+  "40": {name: 'moe', age: 40},
+  "50": {name: 'larry', age: 50},
+  "60": {name: 'curly', age: 60}
+}
+</pre>
 
-* * *
+**countBy**`_.countBy(list, iteratee, [context])`
+Sorts a list into groups and returns a count for the number of objects in each group. Similar to <tt>groupBy</tt>, but instead of returning a list of values, returns a count for the number of values in that group.
 
-</div>
+<pre>_.countBy([1, 2, 3, 4, 5], function(num) {
+  return num % 2 == 0 ? 'even': 'odd';
+});
+=> {odd: 3, even: 2}
+</pre>
 
-<div>
+**shuffle**`_.shuffle(list)`
+Returns a shuffled copy of the **list**, using a version of the [Fisher-Yates shuffle](http://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle).
 
-### <a id="dropRightWhile"></a>`_.<span class="me1">dropRightWhile</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
+<pre>_.shuffle([1, 2, 3, 4, 5, 6]);
+=> [4, 1, 6, 3, 5, 2]
+</pre>
 
-[#](#dropRightWhile) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L4812 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.droprightwhile "See the npm package")
+**sample**`_.sample(list, [n])`
+Produce a random sample from the **list**. Pass a number to return **n** random elements from the list. Otherwise a single random item will be returned.
 
-Creates a slice of `array` excluding elements dropped from the end. Elements are dropped until `predicate` returns falsey. The predicate is bound to `thisArg` and invoked with three arguments: (value, index, array).
+<pre>_.sample([1, 2, 3, 4, 5, 6]);
+=> 4
 
-If a property name is provided for `predicate` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
+_.sample([1, 2, 3, 4, 5, 6], 3);
+=> [1, 6, 2]
+</pre>
 
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
+**toArray**`_.toArray(list)`
+Creates a real Array from the **list** (anything that can be iterated over). Useful for transmuting the **arguments** object.
 
-If an object is provided for `predicate` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that match the properties of the given object, else `<span class="kw2">false</span>`.
+<pre>(function(){ return _.toArray(arguments).slice(1); })(1, 2, 3, 4);
+=> [2, 3, 4]
+</pre>
 
-#### Arguments
+**size**`_.size(list)`
+Return the number of values in the **list**.
 
-1.  `array` _(Array)_: The array to query.
-2.  `<span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
+<pre>_.size({one: 1, two: 2, three: 3});
+=> 3
+</pre>
 
-#### Returns
+**partition**`_.partition(array, predicate)`
+Split **array** into two arrays: one whose elements all satisfy **predicate** and one whose elements all do not satisfy **predicate**.
 
-_(Array)_: Returns the slice of `array`.
+<pre>_.partition([0, 1, 2, 3, 4, 5], isOdd);
+=> [[1, 3, 5], [0, 2, 4]]
+</pre>
 
-#### Example
+## Array Functions
 
-```
-_.dropRightWhile([1, 2, 3], function(n) {  return n > 1;});// → [1]var users = [  { 'user': 'barney',  'active': true },  { 'user': 'fred',    'active': false },  { 'user': 'pebbles', 'active': false }];// using the `_.matches` callback shorthand_.pluck(_.dropRightWhile(users, { 'user': 'pebbles', 'active': false }), 'user');// → ['barney', 'fred']// using the `_.matchesProperty` callback shorthand_.pluck(_.dropRightWhile(users, 'active', false), 'user');// → ['barney']// using the `_.property` callback shorthand_.pluck(_.dropRightWhile(users, 'active'), 'user');// → ['barney', 'fred', 'pebbles']
-```
+_Note: All array functions will also work on the **arguments** object. However, Underscore functions are not designed to work on "sparse" arrays._
 
-* * *
+**first**`_.first(array, [n])` <span class="alias">Alias: **head**, **take**</span>
+Returns the first element of an **array**. Passing **n** will return the first **n** elements of the array.
 
-</div>
+<pre>_.first([5, 4, 3, 2, 1]);
+=> 5
+</pre>
 
-<div>
+**initial**`_.initial(array, [n])`
+Returns everything but the last entry of the array. Especially useful on the arguments object. Pass **n** to exclude the last **n** elements from the result.
 
-### <a id="dropWhile"></a>`_.<span class="me1">dropWhile</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
+<pre>_.initial([5, 4, 3, 2, 1]);
+=> [5, 4, 3, 2]
+</pre>
 
-[#](#dropWhile) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L4867 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.dropwhile "See the npm package")
+**last**`_.last(array, [n])`
+Returns the last element of an **array**. Passing **n** will return the last **n** elements of the array.
 
-Creates a slice of `array` excluding elements dropped from the beginning. Elements are dropped until `predicate` returns falsey. The predicate is bound to `thisArg` and invoked with three arguments: (value, index, array).
+<pre>_.last([5, 4, 3, 2, 1]);
+=> 1
+</pre>
 
-If a property name is provided for `predicate` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
+**rest**`_.rest(array, [index])` <span class="alias">Alias: **tail, drop**</span>
+Returns the **rest** of the elements in an array. Pass an **index** to return the values of the array from that index onward.
 
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
+<pre>_.rest([5, 4, 3, 2, 1]);
+=> [4, 3, 2, 1]
+</pre>
 
-If an object is provided for `predicate` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
+**compact**`_.compact(array)`
+Returns a copy of the **array** with all falsy values removed. In JavaScript, _false_, _null_, _0_, _""_, _undefined_ and _NaN_ are all falsy.
 
-#### Arguments
+<pre>_.compact([0, 1, false, 2, '', 3]);
+=> [1, 2, 3]
+</pre>
 
-1.  `array` _(Array)_: The array to query.
-2.  `<span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
+**flatten**`_.flatten(array, [shallow])`
+Flattens a nested **array** (the nesting can be to any depth). If you pass **shallow**, the array will only be flattened a single level.
 
-#### Returns
+<pre>_.flatten([1, [2], [3, [[4]]]]);
+=> [1, 2, 3, 4];
 
-_(Array)_: Returns the slice of `array`.
+_.flatten([1, [2], [3, [[4]]]], true);
+=> [1, 2, 3, [[4]]];
+</pre>
 
-#### Example
+**without**`_.without(array, *values)`
+Returns a copy of the **array** with all instances of the **values** removed.
 
-```
-_.dropWhile([1, 2, 3], function(n) {  return n < 3;});// → [3]var users = [  { 'user': 'barney',  'active': false },  { 'user': 'fred',    'active': false },  { 'user': 'pebbles', 'active': true }];// using the `_.matches` callback shorthand_.pluck(_.dropWhile(users, { 'user': 'barney', 'active': false }), 'user');// → ['fred', 'pebbles']// using the `_.matchesProperty` callback shorthand_.pluck(_.dropWhile(users, 'active', false), 'user');// → ['pebbles']// using the `_.property` callback shorthand_.pluck(_.dropWhile(users, 'active'), 'user');// → ['barney', 'fred', 'pebbles']
-```
+<pre>_.without([1, 2, 1, 0, 3, 1, 4], 0, 1);
+=> [2, 3, 4]
+</pre>
 
-* * *
+**union**`_.union(*arrays)`
+Computes the union of the passed-in **arrays**: the list of unique items, in order, that are present in one or more of the **arrays**.
 
-</div>
+<pre>_.union([1, 2, 3], [101, 2, 1, 10], [2, 1]);
+=> [1, 2, 3, 101, 10]
+</pre>
 
-<div>
+**intersection**`_.intersection(*arrays)`
+Computes the list of values that are the intersection of all the **arrays**. Each value in the result is present in each of the **arrays**.
 
-### <a id="fill"></a>`_.<span class="me1">fill</span><span class="br0">(</span>array<span class="sy0">,</span> value<span class="sy0">,</span> <span class="br0">[</span>start<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>end<span class="sy0">=</span>array.<span class="me1">length</span><span class="br0">]</span><span class="br0">)</span>`
+<pre>_.intersection([1, 2, 3], [101, 2, 1, 10], [2, 1]);
+=> [1, 2]
+</pre>
 
-[#](#fill) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L4901 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.fill "See the npm package")
+**difference**`_.difference(array, *others)`
+Similar to **without**, but returns the values from **array** that are not present in the **other** arrays.
 
-Fills elements of `array` with `value` from `start` up to, but not including, `end`.
+<pre>_.difference([1, 2, 3, 4, 5], [5, 2, 10]);
+=> [1, 3, 4]
+</pre>
 
-**Note:** This method mutates `array`.
+**uniq**`_.uniq(array, [isSorted], [iteratee])` <span class="alias">Alias: **unique**</span>
+Produces a duplicate-free version of the **array**, using _===_ to test object equality. In particular only the first occurence of each value is kept. If you know in advance that the **array** is sorted, passing _true_ for **isSorted** will run a much faster algorithm. If you want to compute unique items based on a transformation, pass an **iteratee** function.
 
-#### Arguments
+<pre>_.uniq([1, 2, 1, 4, 1, 3]);
+=> [1, 2, 4, 3]
+</pre>
 
-1.  `array` _(Array)_: The array to fill.
-2.  `value` _(*)_: The value to fill `array` with.
-3.  `<span class="br0">[</span>start<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span>` _(number)_: The start position.
-4.  `<span class="br0">[</span>end<span class="sy0">=</span>array.<span class="me1">length</span><span class="br0">]</span>` _(number)_: The end position.
+**zip**`_.zip(*arrays)`
+Merges together the values of each of the **arrays** with the values at the corresponding position. Useful when you have separate data sources that are coordinated through matching array indexes. If you're working with a matrix of nested arrays, <tt>_.zip.apply</tt> can transpose the matrix in a similar fashion.
 
-#### Returns
+<pre>_.zip(['moe', 'larry', 'curly'], [30, 40, 50], [true, false, false]);
+=> [["moe", 30, true], ["larry", 40, false], ["curly", 50, false]]
 
-_(Array)_: Returns `array`.
+</pre>
 
-#### Example
+**unzip**`_.unzip(*arrays)`
+The opposite of [zip](#zip). Given a number of **arrays**, returns a series of new arrays, the first of which contains all of the first elements in the input arrays, the second of which contains all of the second elements, and so on. Use with <tt>apply</tt> to pass in an array of arrays.
 
-```
-var array = [1, 2, 3];_.fill(array, 'a');console.log(array);// → ['a', 'a', 'a']_.fill(Array(3), 2);// → [2, 2, 2]_.fill([4, 6, 8], '*', 1, 2);// → [4, '*', 8]
-```
+<pre>_.unzip([['moe', 'larry', 'curly'], [30, 40, 50], [true, false, false]])
+=> ["moe", 30, true], ["larry", 40, false], ["curly", 50, false]
+</pre>
 
-* * *
+**object**`_.object(list, [values])`
+Converts arrays into objects. Pass either a single list of <tt>[key, value]</tt> pairs, or a list of keys, and a list of values. If duplicate keys exist, the last value wins.
 
-</div>
+<pre>_.object(['moe', 'larry', 'curly'], [30, 40, 50]);
+=> {moe: 30, larry: 40, curly: 50}
 
-<div>
+_.object([['moe', 30], ['larry', 40], ['curly', 50]]);
+=> {moe: 30, larry: 40, curly: 50}
+</pre>
 
-### <a id="findIndex"></a>`_.<span class="me1">findIndex</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
+**indexOf**`_.indexOf(array, value, [isSorted])`
+Returns the index at which **value** can be found in the **array**, or _-1_ if value is not present in the **array**. If you're working with a large array, and you know that the array is already sorted, pass <tt>true</tt> for **isSorted** to use a faster binary search ... or, pass a number as the third argument in order to look for the first matching value in the array after the given index.
 
-[#](#findIndex) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L4961 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.findindex "See the npm package")
+<pre>_.indexOf([1, 2, 3], 2);
+=> 1
+</pre>
 
-This method is like [`_.<span class="me1">find</span>`](#find) except that it returns the index of the first element `predicate` returns truthy for instead of the element itself.
+**lastIndexOf**`_.lastIndexOf(array, value, [fromIndex])`
+Returns the index of the last occurrence of **value** in the **array**, or _-1_ if value is not present. Pass **fromIndex** to start your search at a given index.
 
-If a property name is provided for `predicate` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
+<pre>_.lastIndexOf([1, 2, 3, 1, 2, 3], 2);
+=> 4
+</pre>
 
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
+**sortedIndex**`_.sortedIndex(list, value, [iteratee], [context])`
+Uses a binary search to determine the index at which the **value** _should_ be inserted into the **list** in order to maintain the **list**'s sorted order. If an **iteratee** function is provided, it will be used to compute the sort ranking of each value, including the **value** you pass. The iteratee may also be the string name of the property to sort by (eg. <tt>length</tt>).
 
-If an object is provided for `predicate` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
+<pre>_.sortedIndex([10, 20, 30, 40, 50], 35);
+=> 3
 
-#### Arguments
+var stooges = [{name: 'moe', age: 40}, {name: 'curly', age: 60}];
+_.sortedIndex(stooges, {name: 'larry', age: 50}, 'age');
+=> 1
+</pre>
 
-1.  `array` _(Array)_: The array to search.
-2.  `<span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
+**findIndex**`_.findIndex(array, predicate, [context])`
+Similar to [<tt>_.indexOf</tt>](#indexOf), returns the first index where the **predicate** truth test passes; otherwise returns _-1_.
 
-#### Returns
+<pre>_.findIndex([4, 6, 8, 12], isPrime);
+=> -1 // not found
+_.findIndex([4, 6, 7, 12], isPrime);
+=> 2
+</pre>
 
-_(number)_: Returns the index of the found element, else `<span class="sy0">-</span><span class="nu0">1</span>`.
+**findLastIndex**`_.findLastIndex(array, predicate, [context])`
+Like [<tt>_.findIndex</tt>](#findIndex) but iterates the array in reverse, returning the index closest to the end where the **predicate** truth test passes.
 
-#### Example
+<pre>var users = [{'id': 1, 'name': 'Bob', 'last': 'Brown'},
+             {'id': 2, 'name': 'Ted', 'last': 'White'},
+             {'id': 3, 'name': 'Frank', 'last': 'James'},
+             {'id': 4, 'name': 'Ted', 'last': 'Jones'}];
+_.findLastIndex(users, {
+  name: 'Ted'
+});
+=> 3
+</pre>
 
-```
-var users = [  { 'user': 'barney',  'active': false },  { 'user': 'fred',    'active': false },  { 'user': 'pebbles', 'active': true }];_.findIndex(users, function(chr) {  return chr.user == 'barney';});// → 0// using the `_.matches` callback shorthand_.findIndex(users, { 'user': 'fred', 'active': false });// → 1// using the `_.matchesProperty` callback shorthand_.findIndex(users, 'active', false);// → 0// using the `_.property` callback shorthand_.findIndex(users, 'active');// → 2
-```
+**range**`_.range([start], stop, [step])`
+A function to create flexibly-numbered lists of integers, handy for <tt>each</tt> and <tt>map</tt> loops. **start**, if omitted, defaults to _0_; **step** defaults to _1_. Returns a list of integers from **start** (inclusive) to **stop** (exclusive), incremented (or decremented) by **step**, exclusive. Note that ranges that **stop** before they **start** are considered to be zero-length instead of negative — if you'd like a negative range, use a negative **step**.
 
-* * *
+<pre>_.range(10);
+=> [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+_.range(1, 11);
+=> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+_.range(0, 30, 5);
+=> [0, 5, 10, 15, 20, 25]
+_.range(0, -10, -1);
+=> [0, -1, -2, -3, -4, -5, -6, -7, -8, -9]
+_.range(0);
+=> []
+</pre>
 
-</div>
+## Function (uh, ahem) Functions
 
-<div>
+**bind**`_.bind(function, object, *arguments)`
+Bind a **function** to an **object**, meaning that whenever the function is called, the value of _this_ will be the **object**. Optionally, pass **arguments** to the **function** to pre-fill them, also known as **partial application**. For partial application without context binding, use [partial](#partial).
 
-### <a id="findLastIndex"></a>`_.<span class="me1">findLastIndex</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
+<pre>var func = function(greeting){ return greeting + ': ' + this.name };
+func = _.bind(func, {name: 'moe'}, 'hi');
+func();
+=> 'hi: moe'
+</pre>
 
-[#](#findLastIndex) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5011 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.findlastindex "See the npm package")
+**bindAll**`_.bindAll(object, *methodNames)`
+Binds a number of methods on the **object**, specified by **methodNames**, to be run in the context of that object whenever they are invoked. Very handy for binding functions that are going to be used as event handlers, which would otherwise be invoked with a fairly useless _this_. **methodNames** are required.
 
-This method is like [`_.<span class="me1">findIndex</span>`](#findIndex) except that it iterates over elements of `collection` from right to left.
+<pre>var buttonView = {
+  label  : 'underscore',
+  onClick: function(){ alert('clicked: ' + this.label); },
+  onHover: function(){ console.log('hovering: ' + this.label); }
+};
+_.bindAll(buttonView, 'onClick', 'onHover');
+// When the button is clicked, this.label will have the correct value.
+jQuery('#underscore_button').bind('click', buttonView.onClick);
+</pre>
 
-If a property name is provided for `predicate` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
+**partial**`_.partial(function, *arguments)`
+Partially apply a function by filling in any number of its **arguments**, _without_ changing its dynamic <tt>this</tt> value. A close cousin of [bind](#bind). You may pass <tt>_</tt> in your list of **arguments** to specify an argument that should not be pre-filled, but left open to supply at call-time.
 
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
+<pre>var subtract = function(a, b) { return b - a; };
+sub5 = _.partial(subtract, 5);
+sub5(20);
+=> 15
 
-If an object is provided for `predicate` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
+// Using a placeholder
+subFrom20 = _.partial(subtract, _, 20);
+subFrom20(5);
+=> 15
+</pre>
 
-#### Arguments
+**memoize**`_.memoize(function, [hashFunction])`
+Memoizes a given **function** by caching the computed result. Useful for speeding up slow-running computations. If passed an optional **hashFunction**, it will be used to compute the hash key for storing the result, based on the arguments to the original function. The default **hashFunction** just uses the first argument to the memoized function as the key. The cache of memoized values is available as the <tt>cache</tt> property on the returned function.
 
-1.  `array` _(Array)_: The array to search.
-2.  `<span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
+<pre>var fibonacci = _.memoize(function(n) {
+  return n < 2 ? n: fibonacci(n - 1) + fibonacci(n - 2);
+});
+</pre>
 
-#### Returns
+**delay**`_.delay(function, wait, *arguments)`
+Much like **setTimeout**, invokes **function** after **wait** milliseconds. If you pass the optional **arguments**, they will be forwarded on to the **function** when it is invoked.
 
-_(number)_: Returns the index of the found element, else `<span class="sy0">-</span><span class="nu0">1</span>`.
+<pre>var log = _.bind(console.log, console);
+_.delay(log, 1000, 'logged later');
+=> 'logged later' // Appears after one second.
+</pre>
 
-#### Example
+**defer**`_.defer(function, *arguments)`
+Defers invoking the **function** until the current call stack has cleared, similar to using **setTimeout** with a delay of 0\. Useful for performing expensive computations or HTML rendering in chunks without blocking the UI thread from updating. If you pass the optional **arguments**, they will be forwarded on to the **function** when it is invoked.
 
-```
-var users = [  { 'user': 'barney',  'active': true },  { 'user': 'fred',    'active': false },  { 'user': 'pebbles', 'active': false }];_.findLastIndex(users, function(chr) {  return chr.user == 'pebbles';});// → 2// using the `_.matches` callback shorthand_.findLastIndex(users, { 'user': 'barney', 'active': true });// → 0// using the `_.matchesProperty` callback shorthand_.findLastIndex(users, 'active', false);// → 2// using the `_.property` callback shorthand_.findLastIndex(users, 'active');// → 0
-```
+<pre>_.defer(function(){ alert('deferred'); });
+// Returns from the function before the alert runs.
+</pre>
 
-* * *
+**throttle**`_.throttle(function, wait, [options])`
+Creates and returns a new, throttled version of the passed function, that, when invoked repeatedly, will only actually call the original function at most once per every **wait** milliseconds. Useful for rate-limiting events that occur faster than you can keep up with.
 
-</div>
+By default, **throttle** will execute the function as soon as you call it for the first time, and, if you call it again any number of times during the **wait** period, as soon as that period is over. If you'd like to disable the leading-edge call, pass <tt>{leading: false}</tt>, and if you'd like to disable the execution on the trailing-edge, pass
+<tt>{trailing: false}</tt>.
 
-<div>
+<pre>var throttled = _.throttle(updatePosition, 100);
+$(window).scroll(throttled);
+</pre>
 
-### <a id="first"></a>`_.<span class="me1">first</span><span class="br0">(</span>array<span class="br0">)</span>`
+**debounce**`_.debounce(function, wait, [immediate])`
+Creates and returns a new debounced version of the passed function which will postpone its execution until after **wait** milliseconds have elapsed since the last time it was invoked. Useful for implementing behavior that should only happen _after_ the input has stopped arriving. For example: rendering a preview of a Markdown comment, recalculating a layout after the window has stopped being resized, and so on.
 
-[#](#first) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5030 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.first "See the npm package")
+Pass <tt>true</tt> for the **immediate** argument to cause **debounce** to trigger the function on the leading instead of the trailing edge of the **wait** interval. Useful in circumstances like preventing accidental double-clicks on a "submit" button from firing a second time.
 
-Gets the first element of `array`.
+<pre>var lazyLayout = _.debounce(calculateLayout, 300);
+$(window).resize(lazyLayout);
+</pre>
 
-#### Aliases
+**once**`_.once(function)`
+Creates a version of the function that can only be called one time. Repeated calls to the modified function will have no effect, returning the value from the original call. Useful for initialization functions, instead of having to set a boolean flag and then check it later.
 
-__.head_
+<pre>var initialize = _.once(createApplication);
+initialize();
+initialize();
+// Application is only created once.
+</pre>
 
-#### Arguments
+**after**`_.after(count, function)`
+Creates a version of the function that will only be run after first being called **count** times. Useful for grouping asynchronous responses, where you want to be sure that all the async calls have finished, before proceeding.
 
-1.  `array` _(Array)_: The array to query.
+<pre>var renderNotes = _.after(notes.length, render);
+_.each(notes, function(note) {
+  note.asyncSave({success: renderNotes});
+});
+// renderNotes is run once, after all notes have saved.
+</pre>
 
-#### Returns
+**before**`_.before(count, function)`
+Creates a version of the function that can be called no more than **count** times. The result of the last function call is memoized and returned when **count** has been reached.
 
-_(*)_: Returns the first element of `array`.
+<pre>var monthlyMeeting = _.before(3, askForRaise);
+monthlyMeeting();
+monthlyMeeting();
+monthlyMeeting();
+// the result of any subsequent calls is the same as the second call
+</pre>
 
-#### Example
+**wrap**`_.wrap(function, wrapper)`
+Wraps the first **function** inside of the **wrapper** function, passing it as the first argument. This allows the **wrapper** to execute code before and after the **function** runs, adjust the arguments, and execute it conditionally.
 
-```
-_.first([1, 2, 3]);// → 1_.first([]);// → undefined
-```
+<pre>var hello = function(name) { return "hello: " + name; };
+hello = _.wrap(hello, function(func) {
+  return "before, " + func("moe") + ", after";
+});
+hello();
+=> 'before, hello: moe, after'
+</pre>
 
-* * *
+**negate**`_.negate(predicate)`
+Returns a new negated version of the **predicate** function.
 
-</div>
+<pre>var isFalsy = _.negate(Boolean);
+_.find([-2, -1, 0, 1, 2], isFalsy);
+=> 0
+</pre>
 
-<div>
+**compose**`_.compose(*functions)`
+Returns the composition of a list of **functions**, where each function consumes the return value of the function that follows. In math terms, composing the functions _f()_, _g()_, and _h()_ produces _f(g(h()))_.
 
-### <a id="flatten"></a>`_.<span class="me1">flatten</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>isDeep<span class="br0">]</span><span class="br0">)</span>`
+<pre>var greet    = function(name){ return "hi: " + name; };
+var exclaim  = function(statement){ return statement.toUpperCase() + "!"; };
+var welcome = _.compose(greet, exclaim);
+welcome('moe');
+=> 'hi: MOE!'
+</pre>
 
-[#](#flatten) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5054 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.flatten "See the npm package")
+## Object Functions
 
-Flattens a nested array. If `isDeep` is `<span class="kw2">true</span>` the array is recursively flattened, otherwise it’s only flattened a single level.
+**keys**`_.keys(object)`
+Retrieve all the names of the **object**'s own enumerable properties.
 
-#### Arguments
+<pre>_.keys({one: 1, two: 2, three: 3});
+=> ["one", "two", "three"]
+</pre>
 
-1.  `array` _(Array)_: The array to flatten.
-2.  `<span class="br0">[</span>isDeep<span class="br0">]</span>` _(boolean)_: Specify a deep flatten.
+**allKeys**`_.allKeys(object)`
+Retrieve _all_ the names of **object**'s own and inherited properties.
 
-#### Returns
+<pre>function Stooge(name) {
+  this.name = name;
+}
+Stooge.prototype.silly = true;
+_.allKeys(new Stooge("Moe"));
+=> ["name", "silly"]
+</pre>
 
-_(Array)_: Returns the new flattened array.
+**values**`_.values(object)`
+Return all of the values of the **object**'s own properties.
 
-#### Example
+<pre>_.values({one: 1, two: 2, three: 3});
+=> [1, 2, 3]
+</pre>
 
-```
-_.flatten([1, [2, 3, [4]]]);// → [1, 2, 3, [4]]// using `isDeep`_.flatten([1, [2, 3, [4]]], true);// → [1, 2, 3, 4]
-```
+**mapObject**`_.mapObject(object, iteratee, [context])`
+Like [map](#map), but for objects. Transform the value of each property in turn.
 
-* * *
+<pre>_.mapObject({start: 5, end: 12}, function(val, key) {
+  return val + 5;
+});
+=> {start: 10, end: 17}
+</pre>
 
-</div>
+**pairs**`_.pairs(object)`
+Convert an object into a list of <tt>[key, value]</tt> pairs.
 
-<div>
+<pre>_.pairs({one: 1, two: 2, three: 3});
+=> [["one", 1], ["two", 2], ["three", 3]]
+</pre>
 
-### <a id="flattenDeep"></a>`_.<span class="me1">flattenDeep</span><span class="br0">(</span>array<span class="br0">)</span>`
+**invert**`_.invert(object)`
+Returns a copy of the **object** where the keys have become the values and the values the keys. For this to work, all of your object's values should be unique and string serializable.
 
-[#](#flattenDeep) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5075 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.flattendeep "See the npm package")
+<pre>_.invert({Moe: "Moses", Larry: "Louis", Curly: "Jerome"});
+=> {Moses: "Moe", Louis: "Larry", Jerome: "Curly"};
+</pre>
 
-Recursively flattens a nested array.
+**create**`_.create(prototype, props)`
+Creates a new object with the given prototype, optionally attaching **props** as _own_ properties. Basically, <tt>Object.create</tt>, but without all of the property descriptor jazz.
 
-#### Arguments
+<pre>var moe = _.create(Stooge.prototype, {name: "Moe"});
+</pre>
 
-1.  `array` _(Array)_: The array to recursively flatten.
+**functions**`_.functions(object)` <span class="alias">Alias: **methods**</span>
+Returns a sorted list of the names of every method in an object — that is to say, the name of every function property of the object.
 
-#### Returns
+<pre>_.functions(_);
+=> ["all", "any", "bind", "bindAll", "clone", "compact", "compose" ...
+</pre>
 
-_(Array)_: Returns the new flattened array.
+**findKey**`_.findKey(object, predicate, [context])`
+Similar to [<tt>_.findIndex</tt>](#findIndex) but for keys in objects. Returns the _key_ where the **predicate** truth test passes or _undefined_.
 
-#### Example
+**extend**`_.extend(destination, *sources)`
+Copy all of the properties **in** the **source** objects over to the **destination** object, and return the **destination** object. It's in-order, so the last source will override properties of the same name in previous arguments.
 
-```
-_.flattenDeep([1, [2, 3, [4]]]);// → [1, 2, 3, 4]
-```
+<pre>_.extend({name: 'moe'}, {age: 50});
+=> {name: 'moe', age: 50}
+</pre>
 
-* * *
+**extendOwn**`_.extendOwn(destination, *sources)` <span class="alias">Alias: **assign**</span>
+Like **extend**, but only copies _own_ properties over to the destination object.
 
-</div>
+**pick**`_.pick(object, *keys)`
+Return a copy of the **object**, filtered to only have values for the whitelisted **keys** (or array of valid keys). Alternatively accepts a predicate indicating which keys to pick.
 
-<div>
+<pre>_.pick({name: 'moe', age: 50, userid: 'moe1'}, 'name', 'age');
+=> {name: 'moe', age: 50}
+_.pick({name: 'moe', age: 50, userid: 'moe1'}, function(value, key, object) {
+  return _.isNumber(value);
+});
+=> {age: 50}
+</pre>
 
-### <a id="indexOf"></a>`_.<span class="me1">indexOf</span><span class="br0">(</span>array<span class="sy0">,</span> value<span class="sy0">,</span> <span class="br0">[</span>fromIndex<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span><span class="br0">)</span>`
+**omit**`_.omit(object, *keys)`
+Return a copy of the **object**, filtered to omit the blacklisted **keys** (or array of keys). Alternatively accepts a predicate indicating which keys to omit.
 
-[#](#indexOf) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5108 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.indexof "See the npm package")
+<pre>_.omit({name: 'moe', age: 50, userid: 'moe1'}, 'userid');
+=> {name: 'moe', age: 50}
+_.omit({name: 'moe', age: 50, userid: 'moe1'}, function(value, key, object) {
+  return _.isNumber(value);
+});
+=> {name: 'moe', userid: 'moe1'}
+</pre>
 
-Gets the index at which the first occurrence of `value` is found in `array` using [`SameValueZero`](http://ecma-international.org/ecma-262/6.0/#sec-samevaluezero) for equality comparisons. If `fromIndex` is negative, it’s used as the offset from the end of `array`. If `array` is sorted providing `<span class="kw2">true</span>` for `fromIndex` performs a faster binary search.
+**defaults**`_.defaults(object, *defaults)`
+Fill in <tt>undefined</tt> properties in **object** with the first value present in the following list of **defaults** objects.
 
-#### Arguments
+<pre>var iceCream = {flavor: "chocolate"};
+_.defaults(iceCream, {flavor: "vanilla", sprinkles: "lots"});
+=> {flavor: "chocolate", sprinkles: "lots"}
+</pre>
 
-1.  `array` _(Array)_: The array to search.
-2.  `value` _(*)_: The value to search for.
-3.  `<span class="br0">[</span>fromIndex<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span>` _(boolean|number)_: The index to search from or `<span class="kw2">true</span>` to perform a binary search on a sorted array.
+**clone**`_.clone(object)`
+Create a shallow-copied clone of the provided _plain_ **object**. Any nested objects or arrays will be copied by reference, not duplicated.
 
-#### Returns
+<pre>_.clone({name: 'moe'});
+=> {name: 'moe'};
+</pre>
 
-_(number)_: Returns the index of the matched value, else `<span class="sy0">-</span><span class="nu0">1</span>`.
+**tap**`_.tap(object, interceptor)`
+Invokes **interceptor** with the **object**, and then returns **object**. The primary purpose of this method is to "tap into" a method chain, in order to perform operations on intermediate results within the chain.
 
-#### Example
+<pre>_.chain([1,2,3,200])
+  .filter(function(num) { return num % 2 == 0; })
+  .tap(alert)
+  .map(function(num) { return num * num })
+  .value();
+=> // [2, 200] (alerted)
+=> [4, 40000]
+</pre>
 
-```
-_.indexOf([1, 2, 1, 2], 2);// → 1// using `fromIndex`_.indexOf([1, 2, 1, 2], 2, 2);// → 3// performing a binary search_.indexOf([1, 1, 2, 2], 2, true);// → 2
-```
+**has**`_.has(object, key)`
+Does the object contain the given key? Identical to <tt>object.hasOwnProperty(key)</tt>, but uses a safe reference to the <tt>hasOwnProperty</tt> function, in case it's been [overridden accidentally](http://www.devthought.com/2012/01/18/an-object-is-not-a-hash/).
 
-* * *
+<pre>_.has({a: 1, b: 2, c: 3}, "b");
+=> true
+</pre>
 
-</div>
+**property**`_.property(key)`
+Returns a function that will itself return the <tt>key</tt> property of any passed-in object.
 
-<div>
+<pre>var stooge = {name: 'moe'};
+'moe' === _.property('name')(stooge);
+=> true
+</pre>
 
-### <a id="initial"></a>`_.<span class="me1">initial</span><span class="br0">(</span>array<span class="br0">)</span>`
+**propertyOf**`_.propertyOf(object)`
+Inverse of <tt>_.property</tt>. Takes an object and returns a function which will return the value of a provided property.
 
-[#](#initial) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5139 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.initial "See the npm package")
+<pre>var stooge = {name: 'moe'};
+_.propertyOf(stooge)('name');
+=> 'moe'</pre>
 
-Gets all but the last element of `array`.
+**matcher**`_.matcher(attrs)` <span class="alias">Alias: **matches**</span>
+Returns a predicate function that will tell you if a passed in object contains all of the key/value properties present in **attrs**.
 
-#### Arguments
+<pre>var ready = _.matcher({selected: true, visible: true});
+var readyToGoList = _.filter(list, ready);</pre>
 
-1.  `array` _(Array)_: The array to query.
+**isEqual**`_.isEqual(object, other)`
+Performs an optimized deep comparison between the two objects, to determine if they should be considered equal.
 
-#### Returns
+<pre>var stooge = {name: 'moe', luckyNumbers: [13, 27, 34]};
+var clone  = {name: 'moe', luckyNumbers: [13, 27, 34]};
+stooge == clone;
+=> false
+_.isEqual(stooge, clone);
+=> true
+</pre>
 
-_(Array)_: Returns the slice of `array`.
+**isMatch**`_.isMatch(object, properties)`
+Tells you if the keys and values in **properties** are contained in **object**.
 
-#### Example
+<pre>var stooge = {name: 'moe', age: 32};
+_.isMatch(stooge, {age: 32});
+=> true
+</pre>
 
-```
-_.initial([1, 2, 3]);// → [1, 2]
-```
+**isEmpty**`_.isEmpty(object)`
+Returns _true_ if an enumerable **object** contains no values (no enumerable own-properties). For strings and array-like objects <tt>_.isEmpty</tt> checks if the length property is 0.
 
-* * *
+<pre>_.isEmpty([1, 2, 3]);
+=> false
+_.isEmpty({});
+=> true
+</pre>
 
-</div>
+**isElement**`_.isElement(object)`
+Returns _true_ if **object** is a DOM element.
 
-<div>
+<pre>_.isElement(jQuery('body')[0]);
+=> true
+</pre>
 
-### <a id="intersection"></a>`_.<span class="me1">intersection</span><span class="br0">(</span><span class="br0">[</span>arrays<span class="br0">]</span><span class="br0">)</span>`
+**isArray**`_.isArray(object)`
+Returns _true_ if **object** is an Array.
 
-[#](#intersection) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5157 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.intersection "See the npm package")
+<pre>(function(){ return _.isArray(arguments); })();
+=> false
+_.isArray([1,2,3]);
+=> true
+</pre>
 
-Creates an array of unique values that are included in all of the provided arrays using [`SameValueZero`](http://ecma-international.org/ecma-262/6.0/#sec-samevaluezero) for equality comparisons.
+**isObject**`_.isObject(value)`
+Returns _true_ if **value** is an Object. Note that JavaScript arrays and functions are objects, while (normal) strings and numbers are not.
 
-#### Arguments
+<pre>_.isObject({});
+=> true
+_.isObject(1);
+=> false
+</pre>
 
-1.  `<span class="br0">[</span>arrays<span class="br0">]</span>` _(…Array)_: The arrays to inspect.
+**isArguments**`_.isArguments(object)`
+Returns _true_ if **object** is an Arguments object.
 
-#### Returns
+<pre>(function(){ return _.isArguments(arguments); })(1, 2, 3);
+=> true
+_.isArguments([1,2,3]);
+=> false
+</pre>
 
-_(Array)_: Returns the new array of shared values.
+**isFunction**`_.isFunction(object)`
+Returns _true_ if **object** is a Function.
 
-#### Example
+<pre>_.isFunction(alert);
+=> true
+</pre>
 
-```
-_.intersection([1, 2], [4, 2], [2, 1]);// → [2]
-```
+**isString**`_.isString(object)`
+Returns _true_ if **object** is a String.
 
-* * *
+<pre>_.isString("moe");
+=> true
+</pre>
 
-</div>
+**isNumber**`_.isNumber(object)`
+Returns _true_ if **object** is a Number (including <tt>NaN</tt>).
 
-<div>
+<pre>_.isNumber(8.4 * 5);
+=> true
+</pre>
 
-### <a id="last"></a>`_.<span class="me1">last</span><span class="br0">(</span>array<span class="br0">)</span>`
+**isFinite**`_.isFinite(object)`
+Returns _true_ if **object** is a finite Number.
 
-[#](#last) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5207 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.last "See the npm package")
+<pre>_.isFinite(-101);
+=> true
 
-Gets the last element of `array`.
+_.isFinite(-Infinity);
+=> false
+</pre>
 
-#### Arguments
+**isBoolean**`_.isBoolean(object)`
+Returns _true_ if **object** is either _true_ or _false_.
 
-1.  `array` _(Array)_: The array to query.
+<pre>_.isBoolean(null);
+=> false
+</pre>
 
-#### Returns
+**isDate**`_.isDate(object)`
+Returns _true_ if **object** is a Date.
 
-_(*)_: Returns the last element of `array`.
+<pre>_.isDate(new Date());
+=> true
+</pre>
 
-#### Example
+**isRegExp**`_.isRegExp(object)`
+Returns _true_ if **object** is a RegExp.
 
-```
-_.last([1, 2, 3]);// → 3
-```
+<pre>_.isRegExp(/moe/);
+=> true
+</pre>
 
-* * *
+**isError**`_.isError(object)`
+Returns _true_ if **object** inherrits from an Error.
 
-</div>
+<pre>try {
+  throw new TypeError("Example");
+} catch (o_O) {
+  _.isError(o_O)
+}
+=> true
+</pre>
 
-<div>
+**isNaN**`_.isNaN(object)`
+Returns _true_ if **object** is _NaN_.
+Note: this is not the same as the native **isNaN** function, which will also return true for many other not-number values, such as <tt>undefined</tt>.
 
-### <a id="lastIndexOf"></a>`_.<span class="me1">lastIndexOf</span><span class="br0">(</span>array<span class="sy0">,</span> value<span class="sy0">,</span> <span class="br0">[</span>fromIndex<span class="sy0">=</span>array.<span class="me1">length</span><span class="sy0">-</span><span class="nu0">1</span><span class="br0">]</span><span class="br0">)</span>`
+<pre>_.isNaN(NaN);
+=> true
+isNaN(undefined);
+=> true
+_.isNaN(undefined);
+=> false
+</pre>
 
-[#](#lastIndexOf) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5237 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.lastindexof "See the npm package")
+**isNull**`_.isNull(object)`
+Returns _true_ if the value of **object** is _null_.
 
-This method is like [`_.<span class="me1">indexOf</span>`](#indexOf) except that it iterates over elements of `array` from right to left.
+<pre>_.isNull(null);
+=> true
+_.isNull(undefined);
+=> false
+</pre>
 
-#### Arguments
+**isUndefined**`_.isUndefined(value)`
+Returns _true_ if **value** is _undefined_.
 
-1.  `array` _(Array)_: The array to search.
-2.  `value` _(*)_: The value to search for.
-3.  `<span class="br0">[</span>fromIndex<span class="sy0">=</span>array.<span class="me1">length</span><span class="sy0">-</span><span class="nu0">1</span><span class="br0">]</span>` _(boolean|number)_: The index to search from or `<span class="kw2">true</span>` to perform a binary search on a sorted array.
+<pre>_.isUndefined(window.missingVariable);
+=> true
+</pre>
 
-#### Returns
+## Utility Functions
 
-_(number)_: Returns the index of the matched value, else `<span class="sy0">-</span><span class="nu0">1</span>`.
+**noConflict**`_.noConflict()`
+Give control of the <tt>_</tt> variable back to its previous owner. Returns a reference to the **Underscore** object.
 
-#### Example
+<pre>var underscore = _.noConflict();
+</pre>
 
-```
-_.lastIndexOf([1, 2, 1, 2], 2);// → 3// using `fromIndex`_.lastIndexOf([1, 2, 1, 2], 2, 2);// → 1// performing a binary search_.lastIndexOf([1, 1, 2, 2], 2, true);// → 3
-```
+**identity**`_.identity(value)`
+Returns the same value that is used as the argument. In math: <tt>f(x) = x</tt>
+This function looks useless, but is used throughout Underscore as a default iteratee.
 
-* * *
+<pre>var stooge = {name: 'moe'};
+stooge === _.identity(stooge);
+=> true
+</pre>
 
-</div>
+**constant**`_.constant(value)`
+Creates a function that returns the same value that is used as the argument of <tt>_.constant</tt>.
 
-<div>
+<pre>var stooge = {name: 'moe'};
+stooge === _.constant(stooge)();
+=> true</pre>
 
-### <a id="pull"></a>`_.<span class="me1">pull</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>values<span class="br0">]</span><span class="br0">)</span>`
+**noop**`_.noop()`
+Returns <tt>undefined</tt> irrespective of the arguments passed to it. Useful as the default for optional callback arguments.
 
-[#](#pull) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5285 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.pull "See the npm package")
+<pre>obj.initialize = _.noop;
+</pre>
 
-Removes all provided values from `array` using [`SameValueZero`](http://ecma-international.org/ecma-262/6.0/#sec-samevaluezero) for equality comparisons.
+**times**`_.times(n, iteratee, [context])`
+Invokes the given iteratee function **n** times. Each invocation of **iteratee** is called with an <tt>index</tt> argument. Produces an array of the returned values.
+_Note: this example uses the [chaining syntax](#chaining)_.
 
-**Note:** Unlike [`_.<span class="me1">without</span>`](#without), this method mutates `array`.
+<pre>_(3).times(function(n){ genie.grantWishNumber(n); });</pre>
 
-#### Arguments
+**random**`_.random(min, max)`
+Returns a random integer between **min** and **max**, inclusive. If you only pass one argument, it will return a number between <tt>0</tt> and that number.
 
-1.  `array` _(Array)_: The array to modify.
-2.  `<span class="br0">[</span>values<span class="br0">]</span>` _(…*)_: The values to remove.
+<pre>_.random(0, 100);
+=> 42</pre>
 
-#### Returns
+**mixin**`_.mixin(object)`
+Allows you to extend Underscore with your own utility functions. Pass a hash of <tt>{name: function}</tt> definitions to have your functions added to the Underscore object, as well as the OOP wrapper.
 
-_(Array)_: Returns `array`.
+<pre>_.mixin({
+  capitalize: function(string) {
+    return string.charAt(0).toUpperCase() + string.substring(1).toLowerCase();
+  }
+});
+_("fabio").capitalize();
+=> "Fabio"
+</pre>
 
-#### Example
+**iteratee**`_.iteratee(value, [context])`
+A mostly-internal function to generate callbacks that can be applied to each element in a collection, returning the desired result — either identity, an arbitrary callback, a property matcher, or a property accessor.
+The full list of Underscore methods that transform predicates through <tt>_.iteratee</tt> is <tt>map</tt>, <tt>find</tt>, <tt>filter</tt>, <tt>reject</tt>, <tt>every</tt>, <tt>some</tt>, <tt>max</tt>, <tt>min</tt>, <tt>sortBy</tt>, <tt>groupBy</tt>, <tt>indexBy</tt>, <tt>countBy</tt>, <tt>sortedIndex</tt>, <tt>partition</tt>, and <tt>unique</tt>.
 
-```
-var array = [1, 2, 3, 1, 2, 3];_.pull(array, 2, 3);console.log(array);// → [1, 1]
-```
+<pre>var stooges = [{name: 'curly', age: 25}, {name: 'moe', age: 21}, {name: 'larry', age: 23}];
+_.map(stooges, _.iteratee('age'));
+=> [25, 21, 23];
+</pre>
 
-* * *
+**uniqueId**`_.uniqueId([prefix])`
+Generate a globally-unique id for client-side models or DOM elements that need one. If **prefix** is passed, the id will be appended to it.
 
-</div>
+<pre>_.uniqueId('contact_');
+=> 'contact_104'</pre>
 
-<div>
+**escape**`_.escape(string)`
+Escapes a string for insertion into HTML, replacing <tt>&</tt>, <tt><</tt>, <tt>></tt>, <tt>"</tt>, <tt>`</tt>, and <tt>'</tt> characters.
 
-### <a id="pullAt"></a>`_.<span class="me1">pullAt</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>indexes<span class="br0">]</span><span class="br0">)</span>`
+<pre>_.escape('Curly, Larry & Moe');
+=> "Curly, Larry &amp; Moe"</pre>
 
-[#](#pullAt) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5332 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.pullat "See the npm package")
+**unescape**`_.unescape(string)`
+The opposite of [**escape**](#escape), replaces <tt>&amp;</tt>, <tt>&lt;</tt>, <tt>&gt;</tt>, <tt>&quot;</tt>, <tt>&#96;</tt> and <tt>&#x27;</tt> with their unescaped counterparts.
 
-Removes elements from `array` corresponding to the given indexes and returns an array of the removed elements. Indexes may be specified as an array of indexes or as individual arguments.
+<pre>_.unescape('Curly, Larry &amp; Moe');
+=> "Curly, Larry & Moe"</pre>
 
-**Note:** Unlike [`_.<span class="me1">at</span>`](#at), this method mutates `array`.
+**result**`_.result(object, property, [defaultValue])`
+If the value of the named **property** is a function then invoke it with the **object** as context; otherwise, return it. If a default value is provided and the property doesn't exist or is undefined then the default will be returned. If <tt>defaultValue</tt> is a function its result will be returned.
 
-#### Arguments
+<pre>var object = {cheese: 'crumpets', stuff: function(){ return 'nonsense'; }};
+_.result(object, 'cheese');
+=> "crumpets"
+_.result(object, 'stuff');
+=> "nonsense"
+_.result(object, 'meat', 'ham');
+=> "ham"
+</pre>
 
-1.  `array` _(Array)_: The array to modify.
-2.  `<span class="br0">[</span>indexes<span class="br0">]</span>` _(…(number|number[])_: The indexes of elements to remove, specified as individual indexes or arrays of indexes.
+**now**`_.now()`
+Returns an integer timestamp for the current time, using the fastest method available in the runtime. Useful for implementing timing/animation functions.
 
-#### Returns
+<pre>_.now();
+=> 1392066795351
+</pre>
 
-_(Array)_: Returns the new array of removed elements.
+**template**`_.template(templateString, [settings])`
+Compiles JavaScript templates into functions that can be evaluated for rendering. Useful for rendering complicated bits of HTML from JSON data sources. Template functions can both interpolate values, using <tt><%= … %></tt>, as well as execute arbitrary JavaScript code, with <tt><% … %></tt>. If you wish to interpolate a value, and have it be HTML-escaped, use <tt><%- … %></tt>. When you evaluate a template function, pass in a **data** object that has properties corresponding to the template's free variables. The **settings** argument should be a hash containing any <tt>_.templateSettings</tt> that should be overridden.
 
-#### Example
+<pre>var compiled = _.template("hello: <%= name %>");
+compiled({name: 'moe'});
+=> "hello: moe"
 
-```
-var array = [5, 10, 15, 20];var evens = _.pullAt(array, 1, 3);console.log(array);// → [5, 15]console.log(evens);// → [10, 20]
-```
+var template = _.template("<b><%- value %></b>");
+template({value: '<script>'});
+=> "<b>&lt;script&gt;</b>"</pre>
 
-* * *
+You can also use <tt>print</tt> from within JavaScript code. This is sometimes more convenient than using <tt><%= ... %></tt>.
 
-</div>
+<pre>var compiled = _.template("<% print('Hello ' + epithet); %>");
+compiled({epithet: "stooge"});
+=> "Hello stooge"</pre>
 
-<div>
+If ERB-style delimiters aren't your cup of tea, you can change Underscore's template settings to use different symbols to set off interpolated code. Define an **interpolate** regex to match expressions that should be interpolated verbatim, an **escape** regex to match expressions that should be inserted after being HTML-escaped, and an **evaluate** regex to match expressions that should be evaluated without insertion into the resulting string. You may define or omit any combination of the three. For example, to perform [Mustache.js](https://github.com/janl/mustache.js#readme)-style templating:
 
-### <a id="remove"></a>`_.<span class="me1">remove</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
+<pre>_.templateSettings = {
+  interpolate: /\{\{(.+?)\}\}/g
+};
 
-[#](#remove) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5379 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.remove "See the npm package")
+var template = _.template("Hello {{ name }}!");
+template({name: "Mustache"});
+=> "Hello Mustache!"</pre>
 
-Removes all elements from `array` that `predicate` returns truthy for and returns an array of the removed elements. The predicate is bound to `thisArg` and invoked with three arguments: (value, index, array).
+By default, **template** places the values from your data in the local scope via the <tt>with</tt> statement. However, you can specify a single variable name with the **variable** setting. This can significantly improve the speed at which a template is able to render.
 
-If a property name is provided for `predicate` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
+<pre>_.template("Using 'with': <%= data.answer %>", {variable: 'data'})({answer: 'no'});
+=> "Using 'with': no"</pre>
 
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
+Precompiling your templates can be a big help when debugging errors you can't reproduce. This is because precompiled templates can provide line numbers and a stack trace, something that is not possible when compiling templates on the client. The **source** property is available on the compiled template function for easy precompilation.
 
-If an object is provided for `predicate` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
+<pre><script>
+  JST.project = <%= _.template(jstText).source %>;
+</script></pre>
 
-**Note:** Unlike [`_.<span class="me1">filter</span>`](#filter), this method mutates `array`.
+## Chaining
 
-#### Arguments
+You can use Underscore in either an object-oriented or a functional style, depending on your preference. The following two lines of code are identical ways to double a list of numbers.
 
-1.  `array` _(Array)_: The array to modify.
-2.  `<span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
+<pre>_.map([1, 2, 3], function(n){ return n * 2; });
+_([1, 2, 3]).map(function(n){ return n * 2; });</pre>
 
-#### Returns
+Calling <tt>chain</tt> will cause all future method calls to return wrapped objects. When you've finished the computation, call <tt>value</tt> to retrieve the final value. Here's an example of chaining together a **map/flatten/reduce**, in order to get the word count of every word in a song.
 
-_(Array)_: Returns the new array of removed elements.
+<pre>var lyrics = [
+  {line: 1, words: "I'm a lumberjack and I'm okay"},
+  {line: 2, words: "I sleep all night and I work all day"},
+  {line: 3, words: "He's a lumberjack and he's okay"},
+  {line: 4, words: "He sleeps all night and he works all day"}
+];
 
-#### Example
+_.chain(lyrics)
+  .map(function(line) { return line.words.split(' '); })
+  .flatten()
+  .reduce(function(counts, word) {
+    counts[word] = (counts[word] || 0) + 1;
+    return counts;
+  }, {})
+  .value();
 
-```
-var array = [1, 2, 3, 4];var evens = _.remove(array, function(n) {  return n % 2 == 0;});console.log(array);// → [1, 3]console.log(evens);// → [2, 4]
-```
+=> {lumberjack: 2, all: 4, night: 2 ... }</pre>
 
-* * *
+In addition, the [Array prototype's methods](https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Array/prototype) are proxied through the chained Underscore object, so you can slip a <tt>reverse</tt> or a <tt>push</tt> into your chain, and continue to modify the array.
 
-</div>
+**chain**`_.chain(obj)`
+Returns a wrapped object. Calling methods on this object will continue to return wrapped objects until <tt>value</tt> is called.
 
-<div>
+<pre>var stooges = [{name: 'curly', age: 25}, {name: 'moe', age: 21}, {name: 'larry', age: 23}];
+var youngest = _.chain(stooges)
+  .sortBy(function(stooge){ return stooge.age; })
+  .map(function(stooge){ return stooge.name + ' is ' + stooge.age; })
+  .first()
+  .value();
+=> "moe is 21"
+</pre>
 
-### <a id="rest"></a>`_.<span class="me1">rest</span><span class="br0">(</span>array<span class="br0">)</span>`
+**value**`_(obj).value()`
+Extracts the value of a wrapped object.
 
-[#](#rest) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5414 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.rest "See the npm package")
+<pre>_([1, 2, 3]).value();
+=> [1, 2, 3]
+</pre>
 
-Gets all but the first element of `array`.
+## Links & Suggested Reading
 
-#### Aliases
+The Underscore documentation is also available in [Simplified Chinese](http://learning.github.io/underscore/).
 
-__.tail_
+[Underscore.lua](http://mirven.github.io/underscore.lua/), a Lua port of the functions that are applicable in both languages. Includes OOP-wrapping and chaining. ([source](https://github.com/mirven/underscore.lua))
 
-#### Arguments
+[Dollar.swift](http://www.dollarswift.org/), a Swift port of many of the Underscore.js functions and more. ([source](https://github.com/ankurp/Dollar.swift))
 
-1.  `array` _(Array)_: The array to query.
+[Underscore.m](http://underscorem.org/), an Objective-C port of many of the Underscore.js functions, using a syntax that encourages chaining. ([source](https://github.com/robb/Underscore.m))
 
-#### Returns
+[_.m](http://kmalakoff.github.io/_.m/), an alternative Objective-C port that tries to stick a little closer to the original Underscore.js API. ([source](https://github.com/kmalakoff/_.m))
 
-_(Array)_: Returns the slice of `array`.
+[Underscore.php](http://brianhaveri.github.io/Underscore.php/), a PHP port of the functions that are applicable in both languages. Includes OOP-wrapping and chaining. ([source](https://github.com/brianhaveri/Underscore.php))
 
-#### Example
+[Underscore-perl](http://vti.github.io/underscore-perl/), a Perl port of many of the Underscore.js functions, aimed at on Perl hashes and arrays. ([source](https://github.com/vti/underscore-perl))
 
-```
-_.rest([1, 2, 3]);// → [2, 3]
-```
+[Underscore.cfc](http://russplaysguitar.github.io/UnderscoreCF/), a Coldfusion port of many of the Underscore.js functions. ([source](https://github.com/russplaysguitar/underscorecf))
 
-* * *
+[Underscore.string](http://epeli.github.io/underscore.string/), an Underscore extension that adds functions for string-manipulation: <tt>trim</tt>, <tt>startsWith</tt>, <tt>contains</tt>, <tt>capitalize</tt>, <tt>reverse</tt>, <tt>sprintf</tt>, and more.
 
-</div>
+[Underscore-java](http://javadev.github.io/underscore-java/), a java port of the functions that are applicable in both languages. Includes OOP-wrapping and chaining. ([source](https://github.com/javadev/underscore-java))
 
-<div>
+Ruby's [Enumerable](http://ruby-doc.org/core/classes/Enumerable.html) module.
 
-### <a id="slice"></a>`_.<span class="me1">slice</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>start<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>end<span class="sy0">=</span>array.<span class="me1">length</span><span class="br0">]</span><span class="br0">)</span>`
+[Prototype.js](http://prototypejs.org/), which provides JavaScript with collection functions in the manner closest to Ruby's Enumerable.
 
-[#](#slice) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5432 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.slice "See the npm package")
+Oliver Steele's [Functional JavaScript](http://osteele.com/sources/javascript/functional/), which includes comprehensive higher-order function support as well as string lambdas.
 
-Creates a slice of `array` from `start` up to, but not including, `end`.
+Michael Aufreiter's [Data.js](https://github.com/substance/data), a data manipulation + persistence library for JavaScript.
 
-**Note:** This method is used instead of `Array#<span class="me1">slice</span>` to support node lists in IE < 9 and to ensure dense arrays are returned.
+Python's [itertools](http://docs.python.org/library/itertools.html).
 
-#### Arguments
+[PyToolz](http://toolz.readthedocs.org/), a Python port that extends itertools and functools to include much of the Underscore API.
 
-1.  `array` _(Array)_: The array to slice.
-2.  `<span class="br0">[</span>start<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span>` _(number)_: The start position.
-3.  `<span class="br0">[</span>end<span class="sy0">=</span>array.<span class="me1">length</span><span class="br0">]</span>` _(number)_: The end position.
+[Funcy](https://github.com/Suor/funcy), a practical collection of functional helpers for Python, partially inspired by Underscore.
 
-#### Returns
+## Change Log
 
-_(Array)_: Returns the slice of `array`.
+**1.8.3** — <small>_April 2, 2015_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.8.2...1.8.3) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.8.3/index.html)
 
-* * *
+*   Adds an <tt>_.create</tt> method, as a slimmed down version of <tt>Object.create</tt>.
+*   Works around an iOS bug that can improperly cause <tt>isArrayLike</tt> to be JIT-ed. Also fixes a bug when passing <tt>0</tt> to <tt>isArrayLike</tt>.
 
-</div>
+**1.8.2** — <small>_Feb. 22, 2015_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.8.1...1.8.2) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.8.2/index.html)
 
-<div>
+*   Restores the previous old-Internet-Explorer edge cases changed in 1.8.1.
+*   Adds a <tt>fromIndex</tt> argument to <tt>_.contains</tt>.
 
-### <a id="sortedIndex"></a>`_.<span class="me1">sortedIndex</span><span class="br0">(</span>array<span class="sy0">,</span> value<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
+**1.8.1** — <small>_Feb. 19, 2015_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.8.0...1.8.1) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.8.1/index.html)
 
-[#](#sortedIndex) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5492 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.sortedindex "See the npm package")
+*   Fixes/changes some old-Internet Explorer and related edge case behavior. Test your app with Underscore 1.8.1 in an old IE and let us know how it's doing...
 
-Uses a binary search to determine the lowest index at which `value` should be inserted into `array` in order to maintain its sort order. If an iteratee function is provided it’s invoked for `value` and each element of `array` to compute their sort ranking. The iteratee is bound to `thisArg` and invoked with one argument; (value).
+**1.8.0** — <small>_Feb. 19, 2015_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.7.0...1.8.0) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.8.0/index.html)
 
-If a property name is provided for `iteratee` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
+*   Added <tt>_.mapObject</tt>, which is similar to <tt>_.map</tt>, but just for the values in your object. (A real crowd pleaser.)
+*   Added <tt>_.allKeys</tt> which returns _all_ the enumerable property names on an object.
+*   Reverted a 1.7.0 change where <tt>_.extend</tt> only copied "own" properties. Hopefully this will un-break you — if it breaks you again, I apologize.
+*   Added <tt>_.extendOwn</tt> — a less-useful form of <tt>_.extend</tt> that only copies over "own" properties.
+*   Added <tt>_.findIndex</tt> and <tt>_.findLastIndex</tt> functions, which nicely complement their twin-twins <tt>_.indexOf</tt> and <tt>_.lastIndexOf</tt>.
+*   Added an <tt>_.isMatch</tt> predicate function that tells you if an object matches key-value properties. A kissing cousin of <tt>_.isEqual</tt> and <tt>_.matcher</tt>.
+*   Added an <tt>_.isError</tt> function.
+*   Restored the <tt>_.unzip</tt> function as the inverse of <tt>zip</tt>. Flip-flopping. I know.
+*   <tt>_.result</tt> now takes an optional fallback value (or function that provides the fallback value).
+*   Added the <tt>_.propertyOf</tt> function generator as a mirror-world version of <tt>_.property</tt>.
+*   Deprecated <tt>_.matches</tt>. It's now known by a more harmonious name — <tt>_.matcher</tt>.
+*   Various and diverse code simplifications, changes for improved cross-platform compatibility, and edge case bug fixes.
 
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
+**1.7.0** — <small>_August 26, 2014_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.6.0...1.7.0) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.7.0/index.html)
 
-If an object is provided for `iteratee` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
+*   For consistency and speed across browsers, Underscore now ignores native array methods for <tt>forEach</tt>, <tt>map</tt>, <tt>reduce</tt>, <tt>reduceRight</tt>, <tt>filter</tt>, <tt>every</tt>, <tt>some</tt>, <tt>indexOf</tt>, and <tt>lastIndexOf</tt>. "Sparse" arrays are officially dead in Underscore.
+*   Added <tt>_.iteratee</tt> to customize the iterators used by collection functions. Many Underscore methods will take a string argument for easier <tt>_.property</tt>-style lookups, an object for <tt>_.where</tt>-style filtering, or a function as a custom callback.
+*   Added <tt>_.before</tt> as a counterpart to <tt>_.after</tt>.
+*   Added <tt>_.negate</tt> to invert the truth value of a passed-in predicate.
+*   Added <tt>_.noop</tt> as a handy empty placeholder function.
+*   <tt>_.isEmpty</tt> now works with <tt>arguments</tt> objects.
+*   <tt>_.has</tt> now guards against nullish objects.
+*   <tt>_.omit</tt> can now take an iteratee function.
+*   <tt>_.partition</tt> is now called with <tt>index</tt> and <tt>object</tt>.
+*   <tt>_.matches</tt> creates a shallow clone of your object and only iterates over own properties.
+*   Aligning better with the forthcoming ECMA6 <tt>Object.assign</tt>, <tt>_.extend</tt> only iterates over the object's own properties.
+*   Falsey guards are no longer needed in <tt>_.extend</tt> and <tt>_.defaults</tt>—if the passed in argument isn't a JavaScript object it's just returned.
+*   Fixed a few edge cases in <tt>_.max</tt> and <tt>_.min</tt> to handle arrays containing <tt>NaN</tt> (like strings or other objects) and <tt>Infinity</tt> and <tt>-Infinity</tt>.
+*   Override base methods like <tt>each</tt> and <tt>some</tt> and they'll be used internally by other Underscore functions too.
+*   The escape functions handle backticks (<tt>`</tt>), to deal with an IE ≤ 8 bug.
+*   For consistency, <tt>_.union</tt> and <tt>_.difference</tt> now only work with arrays and not variadic args.
+*   <tt>_.memoize</tt> exposes the cache of memoized values as a property on the returned function.
+*   <tt>_.pick</tt> accepts <tt>iteratee</tt> and <tt>context</tt> arguments for a more advanced callback.
+*   Underscore templates no longer accept an initial <tt>data</tt> object. <tt>_.template</tt> always returns a function now.
+*   Optimizations and code cleanup aplenty.
 
-#### Arguments
+**1.6.0** — <small>_February 10, 2014_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.5.2...1.6.0) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.6.0/index.html)
 
-1.  `array` _(Array)_: The sorted array to inspect.
-2.  `value` _(*)_: The value to evaluate.
-3.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-4.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
+*   Underscore now registers itself for AMD (Require.js), Bower and Component, as well as being a CommonJS module and a regular (Java)Script. An ugliness, but perhaps a necessary one.
+*   Added <tt>_.partition</tt>, a way to split a collection into two lists of results — those that pass and those that fail a particular predicate.
+*   Added <tt>_.property</tt>, for easy creation of iterators that pull specific properties from objects. Useful in conjunction with other Underscore collection functions.
+*   Added <tt>_.matches</tt>, a function that will give you a predicate that can be used to tell if a given object matches a list of specified key/value properties.
+*   Added <tt>_.constant</tt>, as a higher-order <tt>_.identity</tt>.
+*   Added <tt>_.now</tt>, an optimized way to get a timestamp — used internally to speed up <tt>debounce</tt> and <tt>throttle</tt>.
+*   The <tt>_.partial</tt> function may now be used to partially apply any of its arguments, by passing <tt>_</tt> wherever you'd like a placeholder variable, to be filled-in later.
+*   The <tt>_.each</tt> function now returns a reference to the list for chaining.
+*   The <tt>_.keys</tt> function now returns an empty array for non-objects instead of throwing.
+*   … and more miscellaneous refactoring.
 
-#### Returns
+**1.5.2** — <small>_September 7, 2013_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.5.1...1.5.2) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.5.2/index.html)
 
-_(number)_: Returns the index at which `value` should be inserted into `array`.
+*   Added an <tt>indexBy</tt> function, which fits in alongside its cousins, <tt>countBy</tt> and <tt>groupBy</tt>.
+*   Added a <tt>sample</tt> function, for sampling random elements from arrays.
+*   Some optimizations relating to functions that can be implemented in terms of <tt>_.keys</tt> (which includes, significantly, <tt>each</tt> on objects). Also for <tt>debounce</tt> in a tight loop.
+*   The <tt>_.escape</tt> function no longer escapes '/'.
 
-#### Example
+**1.5.1** — <small>_July 8, 2013_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.5.0...1.5.1) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.5.1/index.html)
 
-```
-_.sortedIndex([30, 50], 40);// → 1_.sortedIndex([4, 4, 5, 5], 5);// → 2var dict = { 'data': { 'thirty': 30, 'forty': 40, 'fifty': 50 } };// using an iteratee function_.sortedIndex(['thirty', 'fifty'], 'forty', function(word) {  return this.data[word];}, dict);// → 1// using the `_.property` callback shorthand_.sortedIndex([{ 'x': 30 }, { 'x': 50 }], { 'x': 40 }, 'x');// → 1
-```
+*   Removed <tt>unzip</tt>, as it's simply the application of <tt>zip</tt> to an array of arguments. Use <tt>_.zip.apply(_, list)</tt> to transpose instead.
 
-* * *
+**1.5.0** — <small>_July 6, 2013_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.4.4...1.5.0) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.5.0/index.html)
 
-</div>
+*   Added a new <tt>unzip</tt> function, as the inverse of <tt>_.zip</tt>.
+*   The <tt>throttle</tt> function now takes an <tt>options</tt> argument, allowing you to disable execution of the throttled function on either the **leading** or **trailing** edge.
+*   A source map is now supplied for easier debugging of the minified production build of Underscore.
+*   The <tt>defaults</tt> function now only overrides <tt>undefined</tt> values, not <tt>null</tt> ones.
+*   Removed the ability to call <tt>_.bindAll</tt> with no method name arguments. It's pretty much always wiser to white-list the names of the methods you'd like to bind.
+*   Removed the ability to call <tt>_.after</tt> with an invocation count of zero. The minimum number of calls is (naturally) now <tt>1</tt>.
 
-<div>
+**1.4.4** — <small>_January 30, 2013_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.4.3...1.4.4) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.4.4/index.html)
 
-### <a id="sortedLastIndex"></a>`_.<span class="me1">sortedLastIndex</span><span class="br0">(</span>array<span class="sy0">,</span> value<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
+*   Added <tt>_.findWhere</tt>, for finding the first element in a list that matches a particular set of keys and values.
+*   Added <tt>_.partial</tt>, for partially applying a function _without_ changing its dynamic reference to <tt>this</tt>.
+*   Simplified <tt>bind</tt> by removing some edge cases involving constructor functions. In short: don't <tt>_.bind</tt> your constructors.
+*   A minor optimization to <tt>invoke</tt>.
+*   Fix bug in the minified version due to the minifier incorrectly optimizing-away <tt>isFunction</tt>.
 
-[#](#sortedLastIndex) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5514 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.sortedlastindex "See the npm package")
+**1.4.3** — <small>_December 4, 2012_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.4.2...1.4.3) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.4.3/index.html)
 
-This method is like [`_.<span class="me1">sortedIndex</span>`](#sortedIndex) except that it returns the highest index at which `value` should be inserted into `array` in order to maintain its sort order.
+*   Improved Underscore compatibility with Adobe's JS engine that can be used to script Illustrator, Photoshop, and friends.
+*   Added a default <tt>_.identity</tt> iterator to <tt>countBy</tt> and <tt>groupBy</tt>.
+*   The <tt>uniq</tt> function can now take <tt>array, iterator, context</tt> as the argument list.
+*   The <tt>times</tt> function now returns the mapped array of iterator results.
+*   Simplified and fixed bugs in <tt>throttle</tt>.
 
-#### Arguments
+**1.4.2** — <small>_October 6, 2012_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.4.1...1.4.2) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.4.2/index.html)
 
-1.  `array` _(Array)_: The sorted array to inspect.
-2.  `value` _(*)_: The value to evaluate.
-3.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-4.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
+*   For backwards compatibility, returned to pre-1.4.0 behavior when passing <tt>null</tt> to iteration functions. They now become no-ops again.
 
-#### Returns
+**1.4.1** — <small>_October 1, 2012_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.4.0...1.4.1) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.4.1/index.html)
 
-_(number)_: Returns the index at which `value` should be inserted into `array`.
+*   Fixed a 1.4.0 regression in the <tt>lastIndexOf</tt> function.
 
-#### Example
+**1.4.0** — <small>_September 27, 2012_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.3.3...1.4.0) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.4.0/index.html)
 
-```
-_.sortedLastIndex([4, 4, 5, 5], 5);// → 4
-```
+*   Added a <tt>pairs</tt> function, for turning a JavaScript object into <tt>[key, value]</tt> pairs ... as well as an <tt>object</tt> function, for converting an array of <tt>[key, value]</tt> pairs into an object.
+*   Added a <tt>countBy</tt> function, for counting the number of objects in a list that match a certain criteria.
+*   Added an <tt>invert</tt> function, for performing a simple inversion of the keys and values in an object.
+*   Added a <tt>where</tt> function, for easy cases of filtering a list for objects with specific values.
+*   Added an <tt>omit</tt> function, for filtering an object to remove certain keys.
+*   Added a <tt>random</tt> function, to return a random number in a given range.
+*   <tt>_.debounce</tt>'d functions now return their last updated value, just like <tt>_.throttle</tt>'d functions do.
+*   The <tt>sortBy</tt> function now runs a stable sort algorithm.
+*   Added the optional <tt>fromIndex</tt> option to <tt>indexOf</tt> and <tt>lastIndexOf</tt>.
+*   "Sparse" arrays are no longer supported in Underscore iteration functions. Use a <tt>for</tt> loop instead (or better yet, an object).
+*   The <tt>min</tt> and <tt>max</tt> functions may now be called on _very_ large arrays.
+*   Interpolation in templates now represents <tt>null</tt> and <tt>undefined</tt> as the empty string.
+*   ~~Underscore iteration functions no longer accept <tt>null</tt> values as a no-op argument. You'll get an early error instead.~~
+*   A number of edge-cases fixes and tweaks, which you can spot in the [diff](https://github.com/jashkenas/underscore/compare/1.3.3...1.4.0). Depending on how you're using Underscore, **1.4.0** may be more backwards-incompatible than usual — please test when you upgrade.
 
-* * *
+**1.3.3** — <small>_April 10, 2012_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.3.1...1.3.3) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.3.3/index.html)
 
-</div>
+*   Many improvements to <tt>_.template</tt>, which now provides the <tt>source</tt> of the template function as a property, for potentially even more efficient pre-compilation on the server-side. You may now also set the <tt>variable</tt> option when creating a template, which will cause your passed-in data to be made available under the variable you named, instead of using a <tt>with</tt> statement — significantly improving the speed of rendering the template.
+*   Added the <tt>pick</tt> function, which allows you to filter an object literal with a whitelist of allowed property names.
+*   Added the <tt>result</tt> function, for convenience when working with APIs that allow either functions or raw properties.
+*   Added the <tt>isFinite</tt> function, because sometimes knowing that a value is a number just ain't quite enough.
+*   The <tt>sortBy</tt> function may now also be passed the string name of a property to use as the sort order on each object.
+*   Fixed <tt>uniq</tt> to work with sparse arrays.
+*   The <tt>difference</tt> function now performs a shallow flatten instead of a deep one when computing array differences.
+*   The <tt>debounce</tt> function now takes an <tt>immediate</tt> parameter, which will cause the callback to fire on the leading instead of the trailing edge.
 
-<div>
+**1.3.1** — <small>_January 23, 2012_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.3.0...1.3.1) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.3.1/index.html)
 
-### <a id="take"></a>`_.<span class="me1">take</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>n<span class="sy0">=</span><span class="nu0">1</span><span class="br0">]</span><span class="br0">)</span>`
+*   Added an <tt>_.has</tt> function, as a safer way to use <tt>hasOwnProperty</tt>.
+*   Added <tt>_.collect</tt> as an alias for <tt>_.map</tt>. Smalltalkers, rejoice.
+*   Reverted an old change so that <tt>_.extend</tt> will correctly copy over keys with undefined values again.
+*   Bugfix to stop escaping slashes within interpolations in <tt>_.template</tt>.
 
-[#](#take) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5540 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.take "See the npm package")
+**1.3.0** — <small>_January 11, 2012_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.2.4...1.3.0) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.3.0/index.html)
 
-Creates a slice of `array` with `n` elements taken from the beginning.
+*   Removed AMD (RequireJS) support from Underscore. If you'd like to use Underscore with RequireJS, you can load it as a normal script, wrap or patch your copy, or download a forked version.
 
-#### Arguments
+**1.2.4** — <small>_January 4, 2012_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.2.3...1.2.4) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.2.4/index.html)
 
-1.  `array` _(Array)_: The array to query.
-2.  `<span class="br0">[</span>n<span class="sy0">=</span><span class="nu0">1</span><span class="br0">]</span>` _(number)_: The number of elements to take.
+*   You now can (and probably should, as it's simpler) write <tt>_.chain(list)</tt> instead of <tt>_(list).chain()</tt>.
+*   Fix for escaped characters in Underscore templates, and for supporting customizations of <tt>_.templateSettings</tt> that only define one or two of the required regexes.
+*   Fix for passing an array as the first argument to an <tt>_.wrap</tt>'d function.
+*   Improved compatibility with ClojureScript, which adds a <tt>call</tt> function to <tt>String.prototype</tt>.
 
-#### Returns
+**1.2.3** — <small>_December 7, 2011_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.2.2...1.2.3) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.2.3/index.html)
 
-_(Array)_: Returns the slice of `array`.
+*   Dynamic scope is now preserved for compiled <tt>_.template</tt> functions, so you can use the value of <tt>this</tt> if you like.
+*   Sparse array support of <tt>_.indexOf</tt>, <tt>_.lastIndexOf</tt>.
+*   Both <tt>_.reduce</tt> and <tt>_.reduceRight</tt> can now be passed an explicitly <tt>undefined</tt> value. (There's no reason why you'd want to do this.)
 
-#### Example
+**1.2.2** — <small>_November 14, 2011_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.2.1...1.2.2) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.2.1/index.html)
 
-```
-_.take([1, 2, 3]);// → [1]_.take([1, 2, 3], 2);// → [1, 2]_.take([1, 2, 3], 5);// → [1, 2, 3]_.take([1, 2, 3], 0);// → []
-```
+*   Continued tweaks to <tt>_.isEqual</tt> semantics. Now JS primitives are considered equivalent to their wrapped versions, and arrays are compared by their numeric properties only <small>(#351)</small>.
+*   <tt>_.escape</tt> no longer tries to be smart about not double-escaping already-escaped HTML entities. Now it just escapes regardless <small>(#350)</small>.
+*   In <tt>_.template</tt>, you may now leave semicolons out of evaluated statements if you wish: <tt><% }) %></tt> <small>(#369)</small>.
+*   <tt>_.after(callback, 0)</tt> will now trigger the callback immediately, making "after" easier to use with asynchronous APIs <small>(#366)</small>.
 
-* * *
+**1.2.1** — <small>_October 24, 2011_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.2.0...1.2.1) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.2.1/index.html)
 
-</div>
+*   Several important bug fixes for <tt>_.isEqual</tt>, which should now do better on mutated Arrays, and on non-Array objects with <tt>length</tt> properties. <small>(#329)</small>
+*   [James Burke](https://github.com/jrburke) contributed Underscore exporting for AMD module loaders, and [Tony Lukasavage](https://github.com/tonylukasavage) for Appcelerator Titanium. <small>(#335, #338)</small>
+*   You can now <tt>_.groupBy(list, 'property')</tt> as a shortcut for grouping values by a particular common property.
+*   <tt>_.throttle</tt>'d functions now fire immediately upon invocation, and are rate-limited thereafter <small>(#170, #266)</small>.
+*   Most of the <tt>_.is[Type]</tt> checks no longer ducktype.
+*   The <tt>_.bind</tt> function now also works on constructors, a-la ES5 ... but you would never want to use <tt>_.bind</tt> on a constructor function.
+*   <tt>_.clone</tt> no longer wraps non-object types in Objects.
+*   <tt>_.find</tt> and <tt>_.filter</tt> are now the preferred names for <tt>_.detect</tt> and <tt>_.select</tt>.
 
-<div>
+**1.2.0** — <small>_October 5, 2011_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.1.7...1.2.0) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.2.0/index.html)
 
-### <a id="takeRight"></a>`_.<span class="me1">takeRight</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>n<span class="sy0">=</span><span class="nu0">1</span><span class="br0">]</span><span class="br0">)</span>`
+*   The <tt>_.isEqual</tt> function now supports true deep equality comparisons, with checks for cyclic structures, thanks to Kit Cambridge.
+*   Underscore templates now support HTML escaping interpolations, using <tt><%- ... %></tt> syntax.
+*   Ryan Tenney contributed <tt>_.shuffle</tt>, which uses a modified Fisher-Yates to give you a shuffled copy of an array.
+*   <tt>_.uniq</tt> can now be passed an optional iterator, to determine by what criteria an object should be considered unique.
+*   <tt>_.last</tt> now takes an optional argument which will return the last N elements of the list.
+*   A new <tt>_.initial</tt> function was added, as a mirror of <tt>_.rest</tt>, which returns all the initial values of a list (except the last N).
 
-[#](#takeRight) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5575 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.takeright "See the npm package")
+**1.1.7** — <small>_July 13, 2011_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.1.6...1.1.7) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.1.7/index.html)
+Added <tt>_.groupBy</tt>, which aggregates a collection into groups of like items. Added <tt>_.union</tt> and <tt>_.difference</tt>, to complement the (re-named) <tt>_.intersection</tt>. Various improvements for support of sparse arrays. <tt>_.toArray</tt> now returns a clone, if directly passed an array. <tt>_.functions</tt> now also returns the names of functions that are present in the prototype chain.
 
-Creates a slice of `array` with `n` elements taken from the end.
+**1.1.6** — <small>_April 18, 2011_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.1.5...1.1.6) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.1.6/index.html)
+Added <tt>_.after</tt>, which will return a function that only runs after first being called a specified number of times. <tt>_.invoke</tt> can now take a direct function reference. <tt>_.every</tt> now requires an iterator function to be passed, which mirrors the ES5 API. <tt>_.extend</tt> no longer copies keys when the value is undefined. <tt>_.bind</tt> now errors when trying to bind an undefined value.
 
-#### Arguments
+**1.1.5** — <small>_March 20, 2011_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.1.4...1.1.5) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.1.5/index.html)
+Added an <tt>_.defaults</tt> function, for use merging together JS objects representing default options. Added an <tt>_.once</tt> function, for manufacturing functions that should only ever execute a single time. <tt>_.bind</tt> now delegates to the native ES5 version, where available. <tt>_.keys</tt> now throws an error when used on non-Object values, as in ES5. Fixed a bug with <tt>_.keys</tt> when used over sparse arrays.
 
-1.  `array` _(Array)_: The array to query.
-2.  `<span class="br0">[</span>n<span class="sy0">=</span><span class="nu0">1</span><span class="br0">]</span>` _(number)_: The number of elements to take.
+**1.1.4** — <small>_January 9, 2011_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.1.3...1.1.4) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.1.4/index.html)
+Improved compliance with ES5's Array methods when passing <tt>null</tt> as a value. <tt>_.wrap</tt> now correctly sets <tt>this</tt> for the wrapped function. <tt>_.indexOf</tt> now takes an optional flag for finding the insertion index in an array that is guaranteed to already be sorted. Avoiding the use of <tt>.callee</tt>, to allow <tt>_.isArray</tt> to work properly in ES5's strict mode.
 
-#### Returns
+**1.1.3** — <small>_December 1, 2010_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.1.2...1.1.3) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.1.3/index.html)
+In CommonJS, Underscore may now be required with just:
+<tt>var _ = require("underscore")</tt>. Added <tt>_.throttle</tt> and <tt>_.debounce</tt> functions. Removed <tt>_.breakLoop</tt>, in favor of an ES5-style un-_break_-able each implementation — this removes the try/catch, and you'll now have better stack traces for exceptions that are thrown within an Underscore iterator. Improved the **isType** family of functions for better interoperability with Internet Explorer host objects. <tt>_.template</tt> now correctly escapes backslashes in templates. Improved <tt>_.reduce</tt> compatibility with the ES5 version: if you don't pass an initial value, the first item in the collection is used. <tt>_.each</tt> no longer returns the iterated collection, for improved consistency with ES5's <tt>forEach</tt>.
 
-_(Array)_: Returns the slice of `array`.
+**1.1.2** — <small>_October 15, 2010_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.1.1...1.1.2) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.1.2/index.html)
+Fixed <tt>_.contains</tt>, which was mistakenly pointing at <tt>_.intersect</tt> instead of <tt>_.include</tt>, like it should have been. Added <tt>_.unique</tt> as an alias for <tt>_.uniq</tt>.
 
-#### Example
+**1.1.1** — <small>_October 5, 2010_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.1.0...1.1.1) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.1.1/index.html)
+Improved the speed of <tt>_.template</tt>, and its handling of multiline interpolations. Ryan Tenney contributed optimizations to many Underscore functions. An annotated version of the source code is now available.
 
-```
-_.takeRight([1, 2, 3]);// → [3]_.takeRight([1, 2, 3], 2);// → [2, 3]_.takeRight([1, 2, 3], 5);// → [1, 2, 3]_.takeRight([1, 2, 3], 0);// → []
-```
+**1.1.0** — <small>_August 18, 2010_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.0.4...1.1.0) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.1.0/index.html)
+The method signature of <tt>_.reduce</tt> has been changed to match the ES5 signature, instead of the Ruby/Prototype.js version. This is a backwards-incompatible change. <tt>_.template</tt> may now be called with no arguments, and preserves whitespace. <tt>_.contains</tt> is a new alias for <tt>_.include</tt>.
 
-* * *
+**1.0.4** — <small>_June 22, 2010_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.0.3...1.0.4) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.0.4/index.html)
+[Andri Möll](http://themoell.com/) contributed the <tt>_.memoize</tt> function, which can be used to speed up expensive repeated computations by caching the results.
 
-</div>
+**1.0.3** — <small>_June 14, 2010_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.0.2...1.0.3) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.0.3/index.html)
+Patch that makes <tt>_.isEqual</tt> return <tt>false</tt> if any property of the compared object has a <tt>NaN</tt> value. Technically the correct thing to do, but of questionable semantics. Watch out for NaN comparisons.
 
-<div>
+**1.0.2** — <small>_March 23, 2010_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.0.1...1.0.2) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.0.2/index.html)
+Fixes <tt>_.isArguments</tt> in recent versions of Opera, which have arguments objects as real Arrays.
 
-### <a id="takeRightWhile"></a>`_.<span class="me1">takeRightWhile</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
+**1.0.1** — <small>_March 19, 2010_</small> — [Diff](https://github.com/jashkenas/underscore/compare/1.0.0...1.0.1) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.0.1/index.html)
+Bugfix for <tt>_.isEqual</tt>, when comparing two objects with the same number of undefined keys, but with different names.
 
-[#](#takeRightWhile) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5636 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.takerightwhile "See the npm package")
+**1.0.0** — <small>_March 18, 2010_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.6.0...1.0.0) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/1.0.0/index.html)
+Things have been stable for many months now, so Underscore is now considered to be out of beta, at **1.0**. Improvements since **0.6** include <tt>_.isBoolean</tt>, and the ability to have <tt>_.extend</tt> take multiple source objects.
 
-Creates a slice of `array` with elements taken from the end. Elements are taken until `predicate` returns falsey. The predicate is bound to `thisArg` and invoked with three arguments: (value, index, array).
+**0.6.0** — <small>_February 24, 2010_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.5.8...0.6.0) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.6.0/index.html)
+Major release. Incorporates a number of [Mile Frawley's](https://github.com/ratbeard) refactors for safer duck-typing on collection functions, and cleaner internals. A new <tt>_.mixin</tt> method that allows you to extend Underscore with utility functions of your own. Added <tt>_.times</tt>, which works the same as in Ruby or Prototype.js. Native support for ES5's <tt>Array.isArray</tt>, and <tt>Object.keys</tt>.
 
-If a property name is provided for `predicate` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
+**0.5.8** — <small>_January 28, 2010_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.5.7...0.5.8) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.5.8/index.html)
+Fixed Underscore's collection functions to work on [NodeLists](https://developer.mozilla.org/En/DOM/NodeList) and [HTMLCollections](https://developer.mozilla.org/En/DOM/HTMLCollection) once more, thanks to [Justin Tulloss](https://github.com/JustinTulloss).
 
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
+**0.5.7** — <small>_January 20, 2010_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.5.6...0.5.7) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.5.7/index.html)
+A safer implementation of <tt>_.isArguments</tt>, and a faster <tt>_.isNumber</tt>,
+thanks to [Jed Schmidt](http://jedschmidt.com/).
 
-If an object is provided for `predicate` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
+**0.5.6** — <small>_January 18, 2010_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.5.5...0.5.6) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.5.6/index.html)
+Customizable delimiters for <tt>_.template</tt>, contributed by [Noah Sloan](https://github.com/iamnoah).
 
-#### Arguments
+**0.5.5** — <small>_January 9, 2010_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.5.4...0.5.5) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.5.5/index.html)
+Fix for a bug in MobileSafari's OOP-wrapper, with the arguments object.
 
-1.  `array` _(Array)_: The array to query.
-2.  `<span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
+**0.5.4** — <small>_January 5, 2010_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.5.2...0.5.4) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.5.4/index.html)
+Fix for multiple single quotes within a template string for <tt>_.template</tt>. See: [Rick Strahl's blog post](http://www.west-wind.com/Weblog/posts/509108.aspx).
 
-#### Returns
+**0.5.2** — <small>_January 1, 2010_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.5.1...0.5.2) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.5.2/index.html)
+New implementations of <tt>isArray</tt>, <tt>isDate</tt>, <tt>isFunction</tt>, <tt>isNumber</tt>, <tt>isRegExp</tt>, and <tt>isString</tt>, thanks to a suggestion from [Robert Kieffer](http://www.broofa.com/). Instead of doing <tt>Object#toString</tt> comparisons, they now check for expected properties, which is less safe, but more than an order of magnitude faster. Most other Underscore functions saw minor speed improvements as a result. [Evgeniy Dolzhenko](http://dolzhenko.org/) contributed <tt>_.tap</tt>, [similar to Ruby 1.9's](http://ruby-doc.org/core-1.9/classes/Object.html#M000191), which is handy for injecting side effects (like logging) into chained calls.
 
-_(Array)_: Returns the slice of `array`.
+**0.5.1** — <small>_December 9, 2009_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.5.0...0.5.1) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.5.1/index.html)
+Added an <tt>_.isArguments</tt> function. Lots of little safety checks and optimizations contributed by [Noah Sloan](https://github.com/iamnoah) and [Andri Möll](http://themoell.com/).
 
-#### Example
+**0.5.0** — <small>_December 7, 2009_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.4.7...0.5.0) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.5.0/index.html)
+**[API Changes]** <tt>_.bindAll</tt> now takes the context object as its first parameter. If no method names are passed, all of the context object's methods are bound to it, enabling chaining and easier binding. <tt>_.functions</tt> now takes a single argument and returns the names of its Function properties. Calling <tt>_.functions(_)</tt> will get you the previous behavior. Added <tt>_.isRegExp</tt> so that <tt>isEqual</tt> can now test for RegExp equality. All of the "is" functions have been shrunk down into a single definition. [Karl Guertin](https://github.com/grayrest) contributed patches.
 
-```
-_.takeRightWhile([1, 2, 3], function(n) {  return n > 1;});// → [2, 3]var users = [  { 'user': 'barney',  'active': true },  { 'user': 'fred',    'active': false },  { 'user': 'pebbles', 'active': false }];// using the `_.matches` callback shorthand_.pluck(_.takeRightWhile(users, { 'user': 'pebbles', 'active': false }), 'user');// → ['pebbles']// using the `_.matchesProperty` callback shorthand_.pluck(_.takeRightWhile(users, 'active', false), 'user');// → ['fred', 'pebbles']// using the `_.property` callback shorthand_.pluck(_.takeRightWhile(users, 'active'), 'user');// → []
-```
+**0.4.7** — <small>_December 6, 2009_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.4.6...0.4.7) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.4.7/index.html)
+Added <tt>isDate</tt>, <tt>isNaN</tt>, and <tt>isNull</tt>, for completeness. Optimizations for <tt>isEqual</tt> when checking equality between Arrays or Dates. <tt>_.keys</tt> is now <small>_**25%–2X**_</small> faster (depending on your browser) which speeds up the functions that rely on it, such as <tt>_.each</tt>.
 
-* * *
+**0.4.6** — <small>_November 30, 2009_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.4.5...0.4.6) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.4.6/index.html)
+Added the <tt>range</tt> function, a port of the [Python function of the same name](http://docs.python.org/library/functions.html#range), for generating flexibly-numbered lists of integers. Original patch contributed by [Kirill Ishanov](https://github.com/kylichuku).
 
-</div>
+**0.4.5** — <small>_November 19, 2009_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.4.4...0.4.5) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.4.5/index.html)
+Added <tt>rest</tt> for Arrays and arguments objects, and aliased <tt>first</tt> as <tt>head</tt>, and <tt>rest</tt> as <tt>tail</tt>, thanks to [Luke Sutton](https://github.com/lukesutton)'s patches. Added tests ensuring that all Underscore Array functions also work on _arguments_ objects.
 
-<div>
+**0.4.4** — <small>_November 18, 2009_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.4.3...0.4.4) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.4.4/index.html)
+Added <tt>isString</tt>, and <tt>isNumber</tt>, for consistency. Fixed <tt>_.isEqual(NaN, NaN)</tt> to return _true_ (which is debatable).
 
-### <a id="takeWhile"></a>`_.<span class="me1">takeWhile</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
+**0.4.3** — <small>_November 9, 2009_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.4.2...0.4.3) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.4.3/index.html)
+Started using the native <tt>StopIteration</tt> object in browsers that support it. Fixed Underscore setup for CommonJS environments.
 
-[#](#takeWhile) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5691 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.takewhile "See the npm package")
+**0.4.2** — <small>_November 9, 2009_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.4.1...0.4.2) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.4.2/index.html)
+Renamed the unwrapping function to <tt>value</tt>, for clarity.
 
-Creates a slice of `array` with elements taken from the beginning. Elements are taken until `predicate` returns falsey. The predicate is bound to `thisArg` and invoked with three arguments: (value, index, array).
+**0.4.1** — <small>_November 8, 2009_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.4.0...0.4.1) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.4.1/index.html)
+Chained Underscore objects now support the Array prototype methods, so that you can perform the full range of operations on a wrapped array without having to break your chain. Added a <tt>breakLoop</tt> method to **break** in the middle of any Underscore iteration. Added an <tt>isEmpty</tt> function that works on arrays and objects.
 
-If a property name is provided for `predicate` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
+**0.4.0** — <small>_November 7, 2009_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.3.3...0.4.0) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.4.0/index.html)
+All Underscore functions can now be called in an object-oriented style, like so: <tt>_([1, 2, 3]).map(...);</tt>. Original patch provided by [Marc-André Cournoyer](http://macournoyer.com/). Wrapped objects can be chained through multiple method invocations. A [<tt>functions</tt>](#object-functions) method was added, providing a sorted list of all the functions in Underscore.
 
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
+**0.3.3** — <small>_October 31, 2009_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.3.2...0.3.3) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.3.3/index.html)
+Added the JavaScript 1.8 function <tt>reduceRight</tt>. Aliased it as <tt>foldr</tt>, and aliased <tt>reduce</tt> as <tt>foldl</tt>.
 
-If an object is provided for `predicate` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
+**0.3.2** — <small>_October 29, 2009_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.3.1...0.3.2) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.3.2/index.html)
+Now runs on stock [Rhino](http://www.mozilla.org/rhino/) interpreters with: <tt>load("underscore.js")</tt>. Added [<tt>identity</tt>](#identity) as a utility function.
 
-#### Arguments
+**0.3.1** — <small>_October 29, 2009_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.3.0...0.3.1) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.3.1/index.html)
+All iterators are now passed in the original collection as their third argument, the same as JavaScript 1.6's **forEach**. Iterating over objects is now called with <tt>(value, key, collection)</tt>, for details see [<tt>_.each</tt>](#each).
 
-1.  `array` _(Array)_: The array to query.
-2.  `<span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
+**0.3.0** — <small>_October 29, 2009_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.2.0...0.3.0) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.3.0/index.html)
+Added [Dmitry Baranovskiy](https://github.com/DmitryBaranovskiy)'s comprehensive optimizations, merged in [Kris Kowal](https://github.com/kriskowal)'s patches to make Underscore [CommonJS](http://wiki.commonjs.org/wiki/CommonJS) and [Narwhal](http://narwhaljs.org/) compliant.
 
-#### Returns
+**0.2.0** — <small>_October 28, 2009_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.1.1...0.2.0) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.2.0/index.html)
+Added <tt>compose</tt> and <tt>lastIndexOf</tt>, renamed <tt>inject</tt> to <tt>reduce</tt>, added aliases for <tt>inject</tt>, <tt>filter</tt>, <tt>every</tt>, <tt>some</tt>, and <tt>forEach</tt>.
 
-_(Array)_: Returns the slice of `array`.
+**0.1.1** — <small>_October 28, 2009_</small> — [Diff](https://github.com/jashkenas/underscore/compare/0.1.0...0.1.1) — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.1.1/index.html)
+Added <tt>noConflict</tt>, so that the "Underscore" object can be assigned to other variables.
 
-#### Example
+**0.1.0** — <small>_October 28, 2009_</small> — [Docs](https://cdn.rawgit.com/jashkenas/underscore/0.1.1/index.html)
+Initial release of Underscore.js.
 
-```
-_.takeWhile([1, 2, 3], function(n) {  return n < 3;});// → [1, 2]var users = [  { 'user': 'barney',  'active': false },  { 'user': 'fred',    'active': false},  { 'user': 'pebbles', 'active': true }];// using the `_.matches` callback shorthand_.pluck(_.takeWhile(users, { 'user': 'barney', 'active': false }), 'user');// → ['barney']// using the `_.matchesProperty` callback shorthand_.pluck(_.takeWhile(users, 'active', false), 'user');// → ['barney', 'fred']// using the `_.property` callback shorthand_.pluck(_.takeWhile(users, 'active'), 'user');// → []
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="union"></a>`_.<span class="me1">union</span><span class="br0">(</span><span class="br0">[</span>arrays<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#union) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5712 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.union "See the npm package")
-
-Creates an array of unique values, in order, from all of the provided arrays using [`SameValueZero`](http://ecma-international.org/ecma-262/6.0/#sec-samevaluezero) for equality comparisons.
-
-#### Arguments
-
-1.  `<span class="br0">[</span>arrays<span class="br0">]</span>` _(…Array)_: The arrays to inspect.
-
-#### Returns
-
-_(Array)_: Returns the new array of combined values.
-
-#### Example
-
-```
-_.union([1, 2], [4, 2], [2, 1]);// → [1, 2, 4]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="uniq"></a>`_.<span class="me1">uniq</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>isSorted<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#uniq) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5765 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.uniq "See the npm package")
-
-Creates a duplicate-free version of an array, using [`SameValueZero`](http://ecma-international.org/ecma-262/6.0/#sec-samevaluezero) for equality comparisons, in which only the first occurence of each element is kept. Providing `<span class="kw2">true</span>` for `isSorted` performs a faster search algorithm for sorted arrays. If an iteratee function is provided it’s invoked for each element in the array to generate the criterion by which uniqueness is computed. The `iteratee` is bound to `thisArg` and invoked with three arguments: (value, index, array).
-
-If a property name is provided for `iteratee` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
-
-If an object is provided for `iteratee` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-#### Aliases
-
-__.unique_
-
-#### Arguments
-
-1.  `array` _(Array)_: The array to inspect.
-2.  `<span class="br0">[</span>isSorted<span class="br0">]</span>` _(boolean)_: Specify the array is sorted.
-3.  `<span class="br0">[</span>iteratee<span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-4.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(Array)_: Returns the new duplicate-value-free array.
-
-#### Example
-
-```
-_.uniq([2, 1, 2]);// → [2, 1]// using `isSorted`_.uniq([1, 1, 2], true);// → [1, 2]// using an iteratee function_.uniq([1, 2.5, 1.5, 2], function(n) {  return this.floor(n);}, Math);// → [1, 2.5]// using the `_.property` callback shorthand_.uniq([{ 'x': 1 }, { 'x': 2 }, { 'x': 1 }], 'x');// → [{ 'x': 1 }, { 'x': 2 }]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="unzip"></a>`_.<span class="me1">unzip</span><span class="br0">(</span>array<span class="br0">)</span>`
-
-[#](#unzip) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5802 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.unzip "See the npm package")
-
-This method is like [`_.<span class="me1">zip</span>`](#zip) except that it accepts an array of grouped elements and creates an array regrouping the elements to their pre-zip configuration.
-
-#### Arguments
-
-1.  `array` _(Array)_: The array of grouped elements to process.
-
-#### Returns
-
-_(Array)_: Returns the new array of regrouped elements.
-
-#### Example
-
-```
-var zipped = _.zip(['fred', 'barney'], [30, 40], [true, false]);// → [['fred', 30, true], ['barney', 40, false]]_.unzip(zipped);// → [['fred', 'barney'], [30, 40], [true, false]]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="unzipWith"></a>`_.<span class="me1">unzipWith</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#unzipWith) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5842 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.unzipwith "See the npm package")
-
-This method is like [`_.<span class="me1">unzip</span>`](#unzip) except that it accepts an iteratee to specify how regrouped values should be combined. The `iteratee` is bound to `thisArg` and invoked with four arguments: (accumulator, value, index, group).
-
-#### Arguments
-
-1.  `array` _(Array)_: The array of grouped elements to process.
-2.  `<span class="br0">[</span>iteratee<span class="br0">]</span>` _(Function)_: The function to combine regrouped values.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(Array)_: Returns the new array of regrouped elements.
-
-#### Example
-
-```
-var zipped = _.zip([1, 2], [10, 20], [100, 200]);// → [[1, 10, 100], [2, 20, 200]]_.unzipWith(zipped, _.add);// → [3, 30, 300]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="without"></a>`_.<span class="me1">without</span><span class="br0">(</span>array<span class="sy0">,</span> <span class="br0">[</span>values<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#without) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5873 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.without "See the npm package")
-
-Creates an array excluding all provided values using [`SameValueZero`](http://ecma-international.org/ecma-262/6.0/#sec-samevaluezero) for equality comparisons.
-
-#### Arguments
-
-1.  `array` _(Array)_: The array to filter.
-2.  `<span class="br0">[</span>values<span class="br0">]</span>` _(…*)_: The values to exclude.
-
-#### Returns
-
-_(Array)_: Returns the new array of filtered values.
-
-#### Example
-
-```
-_.without([1, 2, 1, 3], 1, 2);// → [3]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="xor"></a>`_.<span class="me1">xor</span><span class="br0">(</span><span class="br0">[</span>arrays<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#xor) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5893 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.xor "See the npm package")
-
-Creates an array of unique values that is the [symmetric difference](https://en.wikipedia.org/wiki/Symmetric_difference) of the provided arrays.
-
-#### Arguments
-
-1.  `<span class="br0">[</span>arrays<span class="br0">]</span>` _(…Array)_: The arrays to inspect.
-
-#### Returns
-
-_(Array)_: Returns the new array of values.
-
-#### Example
-
-```
-_.xor([1, 2], [4, 2]);// → [1, 4]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="zip"></a>`_.<span class="me1">zip</span><span class="br0">(</span><span class="br0">[</span>arrays<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#zip) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5923 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.zip "See the npm package")
-
-Creates an array of grouped elements, the first of which contains the first elements of the given arrays, the second of which contains the second elements of the given arrays, and so on.
-
-#### Arguments
-
-1.  `<span class="br0">[</span>arrays<span class="br0">]</span>` _(…Array)_: The arrays to process.
-
-#### Returns
-
-_(Array)_: Returns the new array of grouped elements.
-
-#### Example
-
-```
-_.zip(['fred', 'barney'], [30, 40], [true, false]);// → [['fred', 30, true], ['barney', 40, false]]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="zipObject"></a>`_.<span class="me1">zipObject</span><span class="br0">(</span>props<span class="sy0">,</span> <span class="br0">[</span>values<span class="sy0">=</span><span class="br0">[</span><span class="br0">]</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#zipObject) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5946 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.zipobject "See the npm package")
-
-The inverse of [`_.<span class="me1">pairs</span>`](#pairs); this method returns an object composed from arrays of property names and values. Provide either a single two dimensional array, e.g. `<span class="br0">[</span><span class="br0">[</span>key1<span class="sy0">,</span> value1<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>key2<span class="sy0">,</span> value2<span class="br0">]</span><span class="br0">]</span>` or two arrays, one of property names and one of corresponding values.
-
-#### Aliases
-
-__.object_
-
-#### Arguments
-
-1.  `props` _(Array)_: The property names.
-2.  `<span class="br0">[</span>values<span class="sy0">=</span><span class="br0">[</span><span class="br0">]</span><span class="br0">]</span>` _(Array)_: The property values.
-
-#### Returns
-
-_(Object)_: Returns the new object.
-
-#### Example
-
-```
-_.zipObject([['fred', 30], ['barney', 40]]);// → { 'fred': 30, 'barney': 40 }_.zipObject(['fred', 'barney'], [30, 40]);// → { 'fred': 30, 'barney': 40 }
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="zipWith"></a>`_.<span class="me1">zipWith</span><span class="br0">(</span><span class="br0">[</span>arrays<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#zipWith) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L5982 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.zipwith "See the npm package")
-
-This method is like [`_.<span class="me1">zip</span>`](#zip) except that it accepts an iteratee to specify how grouped values should be combined. The `iteratee` is bound to `thisArg` and invoked with four arguments: (accumulator, value, index, group).
-
-#### Arguments
-
-1.  `<span class="br0">[</span>arrays<span class="br0">]</span>` _(…Array)_: The arrays to process.
-2.  `<span class="br0">[</span>iteratee<span class="br0">]</span>` _(Function)_: The function to combine grouped values.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(Array)_: Returns the new array of grouped elements.
-
-#### Example
-
-```
-_.zipWith([1, 2], [10, 20], [100, 200], _.add);// → [111, 222]
-```
-
-* * *
-
-</div>
-
-</div>
-
-<div>
-
-## `“Chain” Methods`
-
-<div>
-
-### <a id="_"></a>`_<span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#_) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L944 "View in source") [Ⓣ](#docs "Jump back to the TOC.")
-
-Creates a `lodash` object which wraps `value` to enable implicit chaining. Methods that operate on and return arrays, collections, and functions can be chained together. Methods that retrieve a single value or may return a primitive value will automatically end the chain returning the unwrapped value. Explicit chaining may be enabled using [`_.<span class="me1">chain</span>`](#chain). The execution of chained methods is lazy, that is, execution is deferred until `_#<span class="me1">value</span>` is implicitly or explicitly called.
-
-Lazy evaluation allows several methods to support shortcut fusion. Shortcut fusion is an optimization strategy which merge iteratee calls; this can help to avoid the creation of intermediate data structures and greatly reduce the number of iteratee executions.
-
-Chaining is supported in custom builds as long as the `_#<span class="me1">value</span>` method is directly or indirectly included in the build.
-
-In addition to lodash methods, wrappers have `Array` and `String` methods.
-
-The wrapper `Array` methods are:
-`concat`, `join`, `pop`, `push`, `reverse`, `shift`, `slice`, `sort`, `splice`, and `unshift`
-
-The wrapper `String` methods are:
-`replace` and `split`
-
-The wrapper methods that support shortcut fusion are:
-`compact`, `drop`, `dropRight`, `dropRightWhile`, `dropWhile`, `filter`, `first`, `initial`, `last`, `map`, `pluck`, `reject`, `rest`, `reverse`, `slice`, `take`, `takeRight`, `takeRightWhile`, `takeWhile`, `toArray`, and `where`
-
-The chainable wrapper methods are:
-`after`, `ary`, `assign`, `at`, `before`, `bind`, `bindAll`, `bindKey`, `callback`, `chain`, `chunk`, `commit`, `compact`, `concat`, `constant`, `countBy`, `create`, `curry`, `debounce`, `defaults`, `defaultsDeep`, `defer`, `delay`, `difference`, `drop`, `dropRight`, `dropRightWhile`, `dropWhile`, `fill`, `filter`, `flatten`, `flattenDeep`, `flow`, `flowRight`, `forEach`, `forEachRight`, `forIn`, `forInRight`, `forOwn`, `forOwnRight`, `functions`, `groupBy`, `indexBy`, `initial`, `intersection`, `invert`, `invoke`, `keys`, `keysIn`, `map`, `mapKeys`, `mapValues`, `matches`, `matchesProperty`, `memoize`, `merge`, `method`, `methodOf`, `mixin`, `modArgs`, `negate`, `omit`, `once`, `pairs`, `partial`, `partialRight`, `partition`, `pick`, `plant`, `pluck`, `property`, `propertyOf`, `pull`, `pullAt`, `push`, `range`, `rearg`, `reject`, `remove`, `rest`, `restParam`, `reverse`, `set`, `shuffle`, `slice`, `sort`, `sortBy`, `sortByAll`, `sortByOrder`, `splice`, `spread`, `take`, `takeRight`, `takeRightWhile`, `takeWhile`, `tap`, `throttle`, `thru`, `times`, `toArray`, `toPlainObject`, `transform`, `union`, `uniq`, `unshift`, `unzip`, `unzipWith`, `values`, `valuesIn`, `where`, `without`, `wrap`, `xor`, `zip`, `zipObject`, `zipWith`
-
-The wrapper methods that are **not** chainable by default are:
-`add`, `attempt`, `camelCase`, `capitalize`, `ceil`, `clone`, `cloneDeep`, `deburr`, `endsWith`, `escape`, `escapeRegExp`, `every`, `find`, `findIndex`, `findKey`, `findLast`, `findLastIndex`, `findLastKey`, `findWhere`, `first`, `floor`, `get`, `gt`, `gte`, `has`, `identity`, `includes`, `indexOf`, `inRange`, `isArguments`, `isArray`, `isBoolean`, `isDate`, `isElement`, `isEmpty`, `isEqual`, `isError`, `isFinite` `isFunction`, `isMatch`, `isNative`, `isNaN`, `isNull`, `isNumber`, `isObject`, `isPlainObject`, `isRegExp`, `isString`, `isUndefined`, `isTypedArray`, `join`, `kebabCase`, `last`, `lastIndexOf`, `lt`, `lte`, `max`, `min`, `noConflict`, `noop`, `now`, `pad`, `padLeft`, `padRight`, `parseInt`, `pop`, `random`, `reduce`, `reduceRight`, `repeat`, `result`, `round`, `runInContext`, `shift`, `size`, `snakeCase`, `some`, `sortedIndex`, `sortedLastIndex`, `startCase`, `startsWith`, `sum`, `template`, `trim`, `trimLeft`, `trimRight`, `trunc`, `unescape`, `uniqueId`, `value`, and `words`
-
-The wrapper method `sample` will return a wrapped value when `n` is provided, otherwise an unwrapped value is returned.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to wrap in a `lodash` instance.
-
-#### Returns
-
-_(Object)_: Returns the new `lodash` wrapper instance.
-
-#### Example
-
-```
-var wrapped = _([1, 2, 3]);// returns an unwrapped valuewrapped.reduce(function(total, n) {  return total + n;});// → 6// returns a wrapped valuevar squares = wrapped.map(function(n) {  return n * n;});_.isArray(squares);// → false_.isArray(squares.value());// → true
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="chain"></a>`_.<span class="me1">chain</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#chain) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6025 "View in source") [Ⓣ](#docs "Jump back to the TOC.")
-
-Creates a `lodash` object that wraps `value` with explicit method chaining enabled.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to wrap.
-
-#### Returns
-
-_(Object)_: Returns the new `lodash` wrapper instance.
-
-#### Example
-
-```
-var users = [  { 'user': 'barney',  'age': 36 },  { 'user': 'fred',    'age': 40 },  { 'user': 'pebbles', 'age': 1 }];var youngest = _.chain(users)  .sortBy('age')  .map(function(chr) {    return chr.user + ' is ' + chr.age;  })  .first()  .value();// → 'pebbles is 1'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="tap"></a>`_.<span class="me1">tap</span><span class="br0">(</span>value<span class="sy0">,</span> interceptor<span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#tap) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6054 "View in source") [Ⓣ](#docs "Jump back to the TOC.")
-
-This method invokes `interceptor` and returns `value`. The interceptor is bound to `thisArg` and invoked with one argument; (value). The purpose of this method is to "tap into" a method chain in order to perform operations on intermediate results within the chain.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to provide to `interceptor`.
-2.  `interceptor` _(Function)_: The function to invoke.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `interceptor`.
-
-#### Returns
-
-_(*)_: Returns `value`.
-
-#### Example
-
-```
-_([1, 2, 3]) .tap(function(array) {   array.pop(); }) .reverse() .value();// → [2, 1]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="thru"></a>`_.<span class="me1">thru</span><span class="br0">(</span>value<span class="sy0">,</span> interceptor<span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#thru) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6080 "View in source") [Ⓣ](#docs "Jump back to the TOC.")
-
-This method is like [`_.<span class="me1">tap</span>`](#tap) except that it returns the result of `interceptor`.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to provide to `interceptor`.
-2.  `interceptor` _(Function)_: The function to invoke.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `interceptor`.
-
-#### Returns
-
-_(*)_: Returns the result of `interceptor`.
-
-#### Example
-
-```
-_('  abc  ') .chain() .trim() .thru(function(value) {   return [value]; }) .value();// → ['abc']
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="prototype-chain"></a>`_.<span class="me1">prototype</span>.<span class="me1">chain</span><span class="br0">(</span><span class="br0">)</span>`
-
-[#](#prototype-chain) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6109 "View in source") [Ⓣ](#docs "Jump back to the TOC.")
-
-Enables explicit method chaining on the wrapper object.
-
-#### Returns
-
-_(Object)_: Returns the new `lodash` wrapper instance.
-
-#### Example
-
-```
-var users = [  { 'user': 'barney', 'age': 36 },  { 'user': 'fred',   'age': 40 }];// without explicit chaining_(users).first();// → { 'user': 'barney', 'age': 36 }// with explicit chaining_(users).chain()  .first()  .pick('user')  .value();// → { 'user': 'barney' }
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="prototype-commit"></a>`_.<span class="me1">prototype</span>.<span class="me1">commit</span><span class="br0">(</span><span class="br0">)</span>`
-
-[#](#prototype-commit) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6138 "View in source") [Ⓣ](#docs "Jump back to the TOC.")
-
-Executes the chained sequence and returns the wrapped result.
-
-#### Returns
-
-_(Object)_: Returns the new `lodash` wrapper instance.
-
-#### Example
-
-```
-var array = [1, 2];var wrapped = _(array).push(3);console.log(array);// → [1, 2]wrapped = wrapped.commit();console.log(array);// → [1, 2, 3]wrapped.last();// → 3console.log(array);// → [1, 2, 3]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="prototype-concat"></a>`_.<span class="me1">prototype</span>.<span class="me1">concat</span><span class="br0">(</span><span class="br0">[</span>values<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#prototype-concat) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6162 "View in source") [Ⓣ](#docs "Jump back to the TOC.")
-
-Creates a new array joining a wrapped array with any additional arrays and/or values.
-
-#### Arguments
-
-1.  `<span class="br0">[</span>values<span class="br0">]</span>` _(…*)_: The values to concatenate.
-
-#### Returns
-
-_(Array)_: Returns the new concatenated array.
-
-#### Example
-
-```
-var array = [1];var wrapped = _(array).concat(2, [3], [[4]]);console.log(wrapped.value());// → [1, 2, 3, [4]]console.log(array);// → [1]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="prototype-plant"></a>`_.<span class="me1">prototype</span>.<span class="me1">plant</span><span class="br0">(</span><span class="br0">)</span>`
-
-[#](#prototype-plant) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6192 "View in source") [Ⓣ](#docs "Jump back to the TOC.")
-
-Creates a clone of the chained sequence planting `value` as the wrapped value.
-
-#### Returns
-
-_(Object)_: Returns the new `lodash` wrapper instance.
-
-#### Example
-
-```
-var array = [1, 2];var wrapped = _(array).map(function(value) {  return Math.pow(value, 2);});var other = [3, 4];var otherWrapped = wrapped.plant(other);otherWrapped.value();// → [9, 16]wrapped.value();// → [1, 4]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="prototype-reverse"></a>`_.<span class="me1">prototype</span>.<span class="me1">reverse</span><span class="br0">(</span><span class="br0">)</span>`
-
-[#](#prototype-reverse) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6230 "View in source") [Ⓣ](#docs "Jump back to the TOC.")
-
-Reverses the wrapped array so the first element becomes the last, the second element becomes the second to last, and so on.
-
-**Note:** This method mutates the wrapped array.
-
-#### Returns
-
-_(Object)_: Returns the new reversed `lodash` wrapper instance.
-
-#### Example
-
-```
-var array = [1, 2, 3];_(array).reverse().value()// → [3, 2, 1]console.log(array);// → [3, 2, 1]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="prototype-toString"></a>`_.<span class="me1">prototype</span>.<span class="me1">toString</span><span class="br0">(</span><span class="br0">)</span>`
-
-[#](#prototype-toString) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6260 "View in source") [Ⓣ](#docs "Jump back to the TOC.")
-
-Produces the result of coercing the unwrapped value to a string.
-
-#### Returns
-
-_(string)_: Returns the coerced string value.
-
-#### Example
-
-```
-_([1, 2, 3]).toString();// → '1,2,3'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="prototype-value"></a>`_.<span class="me1">prototype</span>.<span class="me1">value</span><span class="br0">(</span><span class="br0">)</span>`
-
-[#](#prototype-value) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6277 "View in source") [Ⓣ](#docs "Jump back to the TOC.")
-
-Executes the chained sequence to extract the unwrapped value.
-
-#### Aliases
-
-__.prototype.run, _.prototype.toJSON, _.prototype.valueOf_
-
-#### Returns
-
-_(*)_: Returns the resolved unwrapped value.
-
-#### Example
-
-```
-_([1, 2, 3]).value();// → [1, 2, 3]
-```
-
-* * *
-
-</div>
-
-</div>
-
-<div>
-
-## `“Collection” Methods`
-
-<div>
-
-### <a id="at"></a>`_.<span class="me1">at</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>props<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#at) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6303 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.at "See the npm package")
-
-Creates an array of elements corresponding to the given keys, or indexes, of `collection`. Keys may be specified as individual arguments or as arrays of keys.
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>props<span class="br0">]</span>` _(…(number|number[]|string|string[])_: The property names or indexes of elements to pick, specified individually or in arrays.
-
-#### Returns
-
-_(Array)_: Returns the new array of picked elements.
-
-#### Example
-
-```
-_.at(['a', 'b', 'c'], [0, 2]);// → ['a', 'c']_.at(['barney', 'fred', 'pebbles'], 0, 2);// → ['barney', 'pebbles']
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="countBy"></a>`_.<span class="me1">countBy</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#countBy) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6351 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.countby "See the npm package")
-
-Creates an object composed of keys generated from the results of running each element of `collection` through `iteratee`. The corresponding value of each key is the number of times the key was returned by `iteratee`. The `iteratee` is bound to `thisArg` and invoked with three arguments:
-(value, index|key, collection).
-
-If a property name is provided for `iteratee` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
-
-If an object is provided for `iteratee` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(Object)_: Returns the composed aggregate object.
-
-#### Example
-
-```
-_.countBy([4.3, 6.1, 6.4], function(n) {  return Math.floor(n);});// → { '4': 1, '6': 2 }_.countBy([4.3, 6.1, 6.4], function(n) {  return this.floor(n);}, Math);// → { '4': 1, '6': 2 }_.countBy(['one', 'two', 'three'], 'length');// → { '3': 2, '5': 1 }
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="every"></a>`_.<span class="me1">every</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#every) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6403 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.every "See the npm package")
-
-Checks if `predicate` returns truthy for **all** elements of `collection`. The predicate is bound to `thisArg` and invoked with three arguments:
-(value, index|key, collection).
-
-If a property name is provided for `predicate` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
-
-If an object is provided for `predicate` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-#### Aliases
-
-__.all_
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if all elements pass the predicate check, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.every([true, 1, null, 'yes'], Boolean);// → falsevar users = [  { 'user': 'barney', 'active': false },  { 'user': 'fred',   'active': false }];// using the `_.matches` callback shorthand_.every(users, { 'user': 'barney', 'active': false });// → false// using the `_.matchesProperty` callback shorthand_.every(users, 'active', false);// → true// using the `_.property` callback shorthand_.every(users, 'active');// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="filter"></a>`_.<span class="me1">filter</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#filter) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6463 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.filter "See the npm package")
-
-Iterates over elements of `collection`, returning an array of all elements `predicate` returns truthy for. The predicate is bound to `thisArg` and invoked with three arguments: (value, index|key, collection).
-
-If a property name is provided for `predicate` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
-
-If an object is provided for `predicate` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-#### Aliases
-
-__.select_
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
-
-#### Returns
-
-_(Array)_: Returns the new filtered array.
-
-#### Example
-
-```
-_.filter([4, 5, 6], function(n) {  return n % 2 == 0;});// → [4, 6]var users = [  { 'user': 'barney', 'age': 36, 'active': true },  { 'user': 'fred',   'age': 40, 'active': false }];// using the `_.matches` callback shorthand_.pluck(_.filter(users, { 'age': 36, 'active': true }), 'user');// → ['barney']// using the `_.matchesProperty` callback shorthand_.pluck(_.filter(users, 'active', false), 'user');// → ['fred']// using the `_.property` callback shorthand_.pluck(_.filter(users, 'active'), 'user');// → ['barney']
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="find"></a>`_.<span class="me1">find</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#find) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6519 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.find "See the npm package")
-
-Iterates over elements of `collection`, returning the first element `predicate` returns truthy for. The predicate is bound to `thisArg` and invoked with three arguments: (value, index|key, collection).
-
-If a property name is provided for `predicate` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
-
-If an object is provided for `predicate` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-#### Aliases
-
-__.detect_
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to search.
-2.  `<span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
-
-#### Returns
-
-_(*)_: Returns the matched element, else `undefined`.
-
-#### Example
-
-```
-var users = [  { 'user': 'barney',  'age': 36, 'active': true },  { 'user': 'fred',    'age': 40, 'active': false },  { 'user': 'pebbles', 'age': 1,  'active': true }];_.result(_.find(users, function(chr) {  return chr.age < 40;}), 'user');// → 'barney'// using the `_.matches` callback shorthand_.result(_.find(users, { 'age': 1, 'active': true }), 'user');// → 'pebbles'// using the `_.matchesProperty` callback shorthand_.result(_.find(users, 'active', false), 'user');// → 'fred'// using the `_.property` callback shorthand_.result(_.find(users, 'active'), 'user');// → 'barney'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="findLast"></a>`_.<span class="me1">findLast</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#findLast) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6540 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.findlast "See the npm package")
-
-This method is like [`_.<span class="me1">find</span>`](#find) except that it iterates over elements of `collection` from right to left.
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to search.
-2.  `<span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
-
-#### Returns
-
-_(*)_: Returns the matched element, else `undefined`.
-
-#### Example
-
-```
-_.findLast([1, 2, 3, 4], function(n) {  return n % 2 == 1;});// → 3
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="findWhere"></a>`_.<span class="me1">findWhere</span><span class="br0">(</span>collection<span class="sy0">,</span> source<span class="br0">)</span>`
-
-[#](#findWhere) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6571 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.findwhere "See the npm package")
-
-Performs a deep comparison between each element in `collection` and the source object, returning the first element that has equivalent property values.
-
-**Note:** This method supports comparing arrays, booleans, `Date` objects, numbers, `Object` objects, regexes, and strings. Objects are compared by their own, not inherited, enumerable properties. For comparing a single own or inherited property value see [`_.<span class="me1">matchesProperty</span>`](#matchesProperty).
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to search.
-2.  `source` _(Object)_: The object of property values to match.
-
-#### Returns
-
-_(*)_: Returns the matched element, else `undefined`.
-
-#### Example
-
-```
-var users = [  { 'user': 'barney', 'age': 36, 'active': true },  { 'user': 'fred',   'age': 40, 'active': false }];_.result(_.findWhere(users, { 'age': 36, 'active': true }), 'user');// → 'barney'_.result(_.findWhere(users, { 'age': 40, 'active': false }), 'user');// → 'fred'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="forEach"></a>`_.<span class="me1">forEach</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#forEach) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6605 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.foreach "See the npm package")
-
-Iterates over elements of `collection` invoking `iteratee` for each element. The `iteratee` is bound to `thisArg` and invoked with three arguments:
-(value, index|key, collection). Iteratee functions may exit iteration early by explicitly returning `<span class="kw2">false</span>`.
-
-**Note:** As with other "Collections" methods, objects with a "length" property are iterated like arrays. To avoid this behavior [`_.<span class="me1">forIn</span>`](#forIn) or [`_.<span class="me1">forOwn</span>`](#forOwn) may be used for object iteration.
-
-#### Aliases
-
-__.each_
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(Array|Object|string)_: Returns `collection`.
-
-#### Example
-
-```
-_([1, 2]).forEach(function(n) {  console.log(n);}).value();// → logs each value from left to right and returns the array_.forEach({ 'a': 1, 'b': 2 }, function(n, key) {  console.log(n, key);});// → logs each value-key pair and returns the object (iteration order is not guaranteed)
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="forEachRight"></a>`_.<span class="me1">forEachRight</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#forEachRight) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6626 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.foreachright "See the npm package")
-
-This method is like [`_.<span class="me1">forEach</span>`](#forEach) except that it iterates over elements of `collection` from right to left.
-
-#### Aliases
-
-__.eachRight_
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(Array|Object|string)_: Returns `collection`.
-
-#### Example
-
-```
-_([1, 2]).forEachRight(function(n) {  console.log(n);}).value();// → logs each value from right to left and returns the array
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="groupBy"></a>`_.<span class="me1">groupBy</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#groupBy) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6670 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.groupby "See the npm package")
-
-Creates an object composed of keys generated from the results of running each element of `collection` through `iteratee`. The corresponding value of each key is an array of the elements responsible for generating the key. The `iteratee` is bound to `thisArg` and invoked with three arguments:
-(value, index|key, collection).
-
-If a property name is provided for `iteratee` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
-
-If an object is provided for `iteratee` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(Object)_: Returns the composed aggregate object.
-
-#### Example
-
-```
-_.groupBy([4.2, 6.1, 6.4], function(n) {  return Math.floor(n);});// → { '4': [4.2], '6': [6.1, 6.4] }_.groupBy([4.2, 6.1, 6.4], function(n) {  return this.floor(n);}, Math);// → { '4': [4.2], '6': [6.1, 6.4] }// using the `_.property` callback shorthand_.groupBy(['one', 'two', 'three'], 'length');// → { '3': ['one', 'two'], '5': ['three'] }
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="includes"></a>`_.<span class="me1">includes</span><span class="br0">(</span>collection<span class="sy0">,</span> target<span class="sy0">,</span> <span class="br0">[</span>fromIndex<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#includes) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6707 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.includes "See the npm package")
-
-Checks if `target` is in `collection` using [`SameValueZero`](http://ecma-international.org/ecma-262/6.0/#sec-samevaluezero) for equality comparisons. If `fromIndex` is negative, it’s used as the offset from the end of `collection`.
-
-#### Aliases
-
-__.contains, _.include_
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to search.
-2.  `target` _(*)_: The value to search for.
-3.  `<span class="br0">[</span>fromIndex<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span>` _(number)_: The index to search from.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if a matching element is found, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.includes([1, 2, 3], 1);// → true_.includes([1, 2, 3], 1, 2);// → false_.includes({ 'user': 'fred', 'age': 40 }, 'fred');// → true_.includes('pebbles', 'eb');// → true
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="indexBy"></a>`_.<span class="me1">indexBy</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#indexBy) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6769 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.indexby "See the npm package")
-
-Creates an object composed of keys generated from the results of running each element of `collection` through `iteratee`. The corresponding value of each key is the last element responsible for generating the key. The iteratee function is bound to `thisArg` and invoked with three arguments:
-(value, index|key, collection).
-
-If a property name is provided for `iteratee` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
-
-If an object is provided for `iteratee` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(Object)_: Returns the composed aggregate object.
-
-#### Example
-
-```
-var keyData = [  { 'dir': 'left', 'code': 97 },  { 'dir': 'right', 'code': 100 }];_.indexBy(keyData, 'dir');// → { 'left': { 'dir': 'left', 'code': 97 }, 'right': { 'dir': 'right', 'code': 100 } }_.indexBy(keyData, function(object) {  return String.fromCharCode(object.code);});// → { 'a': { 'dir': 'left', 'code': 97 }, 'd': { 'dir': 'right', 'code': 100 } }_.indexBy(keyData, function(object) {  return this.fromCharCode(object.code);}, String);// → { 'a': { 'dir': 'left', 'code': 97 }, 'd': { 'dir': 'right', 'code': 100 } }
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="invoke"></a>`_.<span class="me1">invoke</span><span class="br0">(</span>collection<span class="sy0">,</span> path<span class="sy0">,</span> <span class="br0">[</span>args<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#invoke) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6795 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.invoke "See the npm package")
-
-Invokes the method at `path` of each element in `collection`, returning an array of the results of each invoked method. Any additional arguments are provided to each invoked method. If `methodName` is a function it’s invoked for, and `<span class="kw1">this</span>` bound to, each element in `collection`.
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `path` _(Array|Function|string)_: The path of the method to invoke or the function invoked per iteration.
-3.  `<span class="br0">[</span>args<span class="br0">]</span>` _(…*)_: The arguments to invoke the method with.
-
-#### Returns
-
-_(Array)_: Returns the array of results.
-
-#### Example
-
-```
-_.invoke([[5, 1, 7], [3, 2, 1]], 'sort');// → [[1, 5, 7], [1, 2, 3]]_.invoke([123, 456], String.prototype.split, '');// → [['1', '2', '3'], ['4', '5', '6']]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="map"></a>`_.<span class="me1">map</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#map) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6864 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.map "See the npm package")
-
-Creates an array of values by running each element in `collection` through `iteratee`. The `iteratee` is bound to `thisArg` and invoked with three arguments: (value, index|key, collection).
-
-If a property name is provided for `iteratee` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
-
-If an object is provided for `iteratee` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-Many lodash methods are guarded to work as iteratees for methods like [`_.<span class="me1">every</span>`](#every), [`_.<span class="me1">filter</span>`](#filter), [`_.<span class="me1">map</span>`](#map), [`_.<span class="me1">mapValues</span>`](#mapValues), [`_.<span class="me1">reject</span>`](#reject), and [`_.<span class="me1">some</span>`](#some).
-
-The guarded methods are:
-`ary`, `callback`, `chunk`, `clone`, `create`, `curry`, `curryRight`, `drop`, `dropRight`, `every`, `fill`, `flatten`, `invert`, `max`, `min`, `parseInt`, `slice`, `sortBy`, `take`, `takeRight`, `template`, `trim`, `trimLeft`, `trimRight`, `trunc`, `random`, `range`, `sample`, `some`, `sum`, `uniq`, and `words`
-
-#### Aliases
-
-__.collect_
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(Array)_: Returns the new mapped array.
-
-#### Example
-
-```
-function timesThree(n) {  return n * 3;}_.map([1, 2], timesThree);// → [3, 6]_.map({ 'a': 1, 'b': 2 }, timesThree);// → [3, 6] (iteration order is not guaranteed)var users = [  { 'user': 'barney' },  { 'user': 'fred' }];// using the `_.property` callback shorthand_.map(users, 'user');// → ['barney', 'fred']
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="partition"></a>`_.<span class="me1">partition</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#partition) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6929 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.partition "See the npm package")
-
-Creates an array of elements split into two groups, the first of which contains elements `predicate` returns truthy for, while the second of which contains elements `predicate` returns falsey for. The predicate is bound to `thisArg` and invoked with three arguments: (value, index|key, collection).
-
-If a property name is provided for `predicate` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
-
-If an object is provided for `predicate` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
-
-#### Returns
-
-_(Array)_: Returns the array of grouped elements.
-
-#### Example
-
-```
-_.partition([1, 2, 3], function(n) {  return n % 2;});// → [[1, 3], [2]]_.partition([1.2, 2.3, 3.4], function(n) {  return this.floor(n) % 2;}, Math);// → [[1.2, 3.4], [2.3]]var users = [  { 'user': 'barney',  'age': 36, 'active': false },  { 'user': 'fred',    'age': 40, 'active': true },  { 'user': 'pebbles', 'age': 1,  'active': false }];var mapper = function(array) {  return _.pluck(array, 'user');};// using the `_.matches` callback shorthand_.map(_.partition(users, { 'age': 1, 'active': false }), mapper);// → [['pebbles'], ['barney', 'fred']]// using the `_.matchesProperty` callback shorthand_.map(_.partition(users, 'active', false), mapper);// → [['barney', 'pebbles'], ['fred']]// using the `_.property` callback shorthand_.map(_.partition(users, 'active'), mapper);// → [['fred'], ['barney', 'pebbles']]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="pluck"></a>`_.<span class="me1">pluck</span><span class="br0">(</span>collection<span class="sy0">,</span> path<span class="br0">)</span>`
-
-[#](#pluck) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6956 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.pluck "See the npm package")
-
-Gets the property value of `path` from all elements in `collection`.
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `path` _(Array|string)_: The path of the property to pluck.
-
-#### Returns
-
-_(Array)_: Returns the property values.
-
-#### Example
-
-```
-var users = [  { 'user': 'barney', 'age': 36 },  { 'user': 'fred',   'age': 40 }];_.pluck(users, 'user');// → ['barney', 'fred']var userIndex = _.indexBy(users, 'user');_.pluck(userIndex, 'age');// → [36, 40] (iteration order is not guaranteed)
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="reduce"></a>`_.<span class="me1">reduce</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>accumulator<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#reduce) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L6997 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.reduce "See the npm package")
-
-Reduces `collection` to a value which is the accumulated result of running each element in `collection` through `iteratee`, where each successive invocation is supplied the return value of the previous. If `accumulator` is not provided the first element of `collection` is used as the initial value. The `iteratee` is bound to `thisArg` and invoked with four arguments:
-(accumulator, value, index|key, collection).
-
-Many lodash methods are guarded to work as iteratees for methods like [`_.<span class="me1">reduce</span>`](#reduce), [`_.<span class="me1">reduceRight</span>`](#reduceRight), and [`_.<span class="me1">transform</span>`](#transform).
-
-The guarded methods are:
-`assign`, `defaults`, `defaultsDeep`, `includes`, `merge`, `sortByAll`, and `sortByOrder`
-
-#### Aliases
-
-__.foldl, _.inject_
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>accumulator<span class="br0">]</span>` _(*)_: The initial value.
-4.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(*)_: Returns the accumulated value.
-
-#### Example
-
-```
-_.reduce([1, 2], function(total, n) {  return total + n;});// → 3_.reduce({ 'a': 1, 'b': 2 }, function(result, n, key) {  result[key] = n * 3;  return result;}, {});// → { 'a': 3, 'b': 6 } (iteration order is not guaranteed)
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="reduceRight"></a>`_.<span class="me1">reduceRight</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>accumulator<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#reduceRight) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7021 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.reduceright "See the npm package")
-
-This method is like [`_.<span class="me1">reduce</span>`](#reduce) except that it iterates over elements of `collection` from right to left.
-
-#### Aliases
-
-__.foldr_
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>accumulator<span class="br0">]</span>` _(*)_: The initial value.
-4.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(*)_: Returns the accumulated value.
-
-#### Example
-
-```
-var array = [[0, 1], [2, 3], [4, 5]];_.reduceRight(array, function(flattened, other) {  return flattened.concat(other);}, []);// → [4, 5, 2, 3, 0, 1]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="reject"></a>`_.<span class="me1">reject</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#reject) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7059 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.reject "See the npm package")
-
-The opposite of [`_.<span class="me1">filter</span>`](#filter); this method returns the elements of `collection` that `predicate` does **not** return truthy for.
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
-
-#### Returns
-
-_(Array)_: Returns the new filtered array.
-
-#### Example
-
-```
-_.reject([1, 2, 3, 4], function(n) {  return n % 2 == 0;});// → [1, 3]var users = [  { 'user': 'barney', 'age': 36, 'active': false },  { 'user': 'fred',   'age': 40, 'active': true }];// using the `_.matches` callback shorthand_.pluck(_.reject(users, { 'age': 40, 'active': true }), 'user');// → ['barney']// using the `_.matchesProperty` callback shorthand_.pluck(_.reject(users, 'active', false), 'user');// → ['fred']// using the `_.property` callback shorthand_.pluck(_.reject(users, 'active'), 'user');// → ['barney']
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="sample"></a>`_.<span class="me1">sample</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>n<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#sample) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7085 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.sample "See the npm package")
-
-Gets a random element or `n` random elements from a collection.
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to sample.
-2.  `<span class="br0">[</span>n<span class="br0">]</span>` _(number)_: The number of elements to sample.
-
-#### Returns
-
-_(*)_: Returns the random sample(s).
-
-#### Example
-
-```
-_.sample([1, 2, 3, 4]);// → 2_.sample([1, 2, 3, 4], 2);// → [3, 1]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="shuffle"></a>`_.<span class="me1">shuffle</span><span class="br0">(</span>collection<span class="br0">)</span>`
-
-[#](#shuffle) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7122 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.shuffle "See the npm package")
-
-Creates an array of shuffled values, using a version of the [Fisher-Yates shuffle](https://en.wikipedia.org/wiki/Fisher-Yates_shuffle).
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to shuffle.
-
-#### Returns
-
-_(Array)_: Returns the new shuffled array.
-
-#### Example
-
-```
-_.shuffle([1, 2, 3, 4]);// → [4, 1, 3, 2]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="size"></a>`_.<span class="me1">size</span><span class="br0">(</span>collection<span class="br0">)</span>`
-
-[#](#size) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7146 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.size "See the npm package")
-
-Gets the size of `collection` by returning its length for array-like values or the number of own enumerable properties for objects.
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to inspect.
-
-#### Returns
-
-_(number)_: Returns the size of `collection`.
-
-#### Example
-
-```
-_.size([1, 2, 3]);// → 3_.size({ 'a': 1, 'b': 2 });// → 2_.size('pebbles');// → 7
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="some"></a>`_.<span class="me1">some</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#some) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7200 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.some "See the npm package")
-
-Checks if `predicate` returns truthy for **any** element of `collection`. The function returns as soon as it finds a passing value and does not iterate over the entire collection. The predicate is bound to `thisArg` and invoked with three arguments: (value, index|key, collection).
-
-If a property name is provided for `predicate` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
-
-If an object is provided for `predicate` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-#### Aliases
-
-__.any_
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if any element passes the predicate check, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.some([null, 0, 'yes', false], Boolean);// → truevar users = [  { 'user': 'barney', 'active': true },  { 'user': 'fred',   'active': false }];// using the `_.matches` callback shorthand_.some(users, { 'user': 'barney', 'active': false });// → false// using the `_.matchesProperty` callback shorthand_.some(users, 'active', false);// → true// using the `_.property` callback shorthand_.some(users, 'active');// → true
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="sortBy"></a>`_.<span class="me1">sortBy</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#sortBy) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7259 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.sortby "See the npm package")
-
-Creates an array of elements, sorted in ascending order by the results of running each element in a collection through `iteratee`. This method performs a stable sort, that is, it preserves the original sort order of equal elements. The `iteratee` is bound to `thisArg` and invoked with three arguments:
-(value, index|key, collection).
-
-If a property name is provided for `iteratee` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
-
-If an object is provided for `iteratee` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(Array)_: Returns the new sorted array.
-
-#### Example
-
-```
-_.sortBy([1, 2, 3], function(n) {  return Math.sin(n);});// → [3, 1, 2]_.sortBy([1, 2, 3], function(n) {  return this.sin(n);}, Math);// → [3, 1, 2]var users = [  { 'user': 'fred' },  { 'user': 'pebbles' },  { 'user': 'barney' }];// using the `_.property` callback shorthand_.pluck(_.sortBy(users, 'user'), 'user');// → ['barney', 'fred', 'pebbles']
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="sortByAll"></a>`_.<span class="me1">sortByAll</span><span class="br0">(</span>collection<span class="sy0">,</span> iteratees<span class="br0">)</span>`
-
-[#](#sortByAll) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7310 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.sortbyall "See the npm package")
-
-This method is like [`_.<span class="me1">sortBy</span>`](#sortBy) except that it can sort by multiple iteratees or property names.
-
-If a property name is provided for an iteratee the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If an object is provided for an iteratee the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `iteratees` _(…(Function|Function[]|Object|Object[]|string|string[])_: The iteratees to sort by, specified as individual values or arrays of values.
-
-#### Returns
-
-_(Array)_: Returns the new sorted array.
-
-#### Example
-
-```
-var users = [  { 'user': 'fred',   'age': 48 },  { 'user': 'barney', 'age': 36 },  { 'user': 'fred',   'age': 42 },  { 'user': 'barney', 'age': 34 }];_.map(_.sortByAll(users, ['user', 'age']), _.values);// → [['barney', 34], ['barney', 36], ['fred', 42], ['fred', 48]]_.map(_.sortByAll(users, 'user', function(chr) {  return Math.floor(chr.age / 10);}), _.values);// → [['barney', 36], ['barney', 34], ['fred', 48], ['fred', 42]]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="sortByOrder"></a>`_.<span class="me1">sortByOrder</span><span class="br0">(</span>collection<span class="sy0">,</span> iteratees<span class="sy0">,</span> <span class="br0">[</span>orders<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#sortByOrder) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7355 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.sortbyorder "See the npm package")
-
-This method is like [`_.<span class="me1">sortByAll</span>`](#sortByAll) except that it allows specifying the sort orders of the iteratees to sort by. If `orders` is unspecified, all values are sorted in ascending order. Otherwise, a value is sorted in ascending order if its corresponding order is "asc", and descending if "desc".
-
-If a property name is provided for an iteratee the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If an object is provided for an iteratee the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `iteratees` _(Function[]|Object[]|string[])_: The iteratees to sort by.
-3.  `<span class="br0">[</span>orders<span class="br0">]</span>` _(string[])_: The sort orders of `iteratees`.
-
-#### Returns
-
-_(Array)_: Returns the new sorted array.
-
-#### Example
-
-```
-var users = [  { 'user': 'fred',   'age': 48 },  { 'user': 'barney', 'age': 34 },  { 'user': 'fred',   'age': 42 },  { 'user': 'barney', 'age': 36 }];// sort by `user` in ascending order and by `age` in descending order_.map(_.sortByOrder(users, ['user', 'age'], ['asc', 'desc']), _.values);// → [['barney', 36], ['barney', 34], ['fred', 48], ['fred', 42]]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="where"></a>`_.<span class="me1">where</span><span class="br0">(</span>collection<span class="sy0">,</span> source<span class="br0">)</span>`
-
-[#](#where) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7400 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.where "See the npm package")
-
-Performs a deep comparison between each element in `collection` and the source object, returning an array of all elements that have equivalent property values.
-
-**Note:** This method supports comparing arrays, booleans, `Date` objects, numbers, `Object` objects, regexes, and strings. Objects are compared by their own, not inherited, enumerable properties. For comparing a single own or inherited property value see [`_.<span class="me1">matchesProperty</span>`](#matchesProperty).
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to search.
-2.  `source` _(Object)_: The object of property values to match.
-
-#### Returns
-
-_(Array)_: Returns the new filtered array.
-
-#### Example
-
-```
-var users = [  { 'user': 'barney', 'age': 36, 'active': false, 'pets': ['hoppy'] },  { 'user': 'fred',   'age': 40, 'active': true, 'pets': ['baby puss', 'dino'] }];_.pluck(_.where(users, { 'age': 36, 'active': false }), 'user');// → ['barney']_.pluck(_.where(users, { 'pets': ['dino'] }), 'user');// → ['fred']
-```
-
-* * *
-
-</div>
-
-</div>
-
-<div>
-
-## `“Date” Methods`
-
-<div>
-
-### <a id="now"></a>`_.<span class="me1">now</span>`
-
-[#](#now) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7420 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.now "See the npm package")
-
-Gets the number of milliseconds that have elapsed since the Unix epoch (1 January 1970 00:00:00 UTC).
-
-#### Example
-
-```
-_.defer(function(stamp) {  console.log(_.now() - stamp);}, _.now());// → logs the number of milliseconds it took for the deferred function to be invoked
-```
-
-* * *
-
-</div>
-
-</div>
-
-<div>
-
-## `“<span class="kw2">Function</span>” Methods`
-
-<div>
-
-### <a id="after"></a>`_.<span class="me1">after</span><span class="br0">(</span>n<span class="sy0">,</span> func<span class="br0">)</span>`
-
-[#](#after) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7449 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.after "See the npm package")
-
-The opposite of [`_.<span class="me1">before</span>`](#before); this method creates a function that invokes `func` once it’s called `n` or more times.
-
-#### Arguments
-
-1.  `n` _(number)_: The number of calls before `func` is invoked.
-2.  `func` _(Function)_: The function to restrict.
-
-#### Returns
-
-_(Function)_: Returns the new restricted function.
-
-#### Example
-
-```
-var saves = ['profile', 'settings'];var done = _.after(saves.length, function() {  console.log('done saving!');});_.forEach(saves, function(type) {  asyncSave({ 'type': type, 'complete': done });});// → logs 'done saving!' after the two async saves have completed
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="ary"></a>`_.<span class="me1">ary</span><span class="br0">(</span>func<span class="sy0">,</span> <span class="br0">[</span>n<span class="sy0">=</span>func.<span class="me1">length</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#ary) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7483 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.ary "See the npm package")
-
-Creates a function that accepts up to `n` arguments ignoring any additional arguments.
-
-#### Arguments
-
-1.  `func` _(Function)_: The function to cap arguments for.
-2.  `<span class="br0">[</span>n<span class="sy0">=</span>func.<span class="me1">length</span><span class="br0">]</span>` _(number)_: The arity cap.
-
-#### Returns
-
-_(Function)_: Returns the new function.
-
-#### Example
-
-```
-_.map(['6', '8', '10'], _.ary(parseInt, 1));// → [6, 8, 10]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="before"></a>`_.<span class="me1">before</span><span class="br0">(</span>n<span class="sy0">,</span> func<span class="br0">)</span>`
-
-[#](#before) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7507 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.before "See the npm package")
-
-Creates a function that invokes `func`, with the `<span class="kw1">this</span>` binding and arguments of the created function, while it’s called less than `n` times. Subsequent calls to the created function return the result of the last `func` invocation.
-
-#### Arguments
-
-1.  `n` _(number)_: The number of calls at which `func` is no longer invoked.
-2.  `func` _(Function)_: The function to restrict.
-
-#### Returns
-
-_(Function)_: Returns the new restricted function.
-
-#### Example
-
-```
-jQuery('#add').on('click', _.before(5, addContactToList));// → allows adding up to 4 contacts to the list
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="bind"></a>`_.<span class="me1">bind</span><span class="br0">(</span>func<span class="sy0">,</span> thisArg<span class="sy0">,</span> <span class="br0">[</span>partials<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#bind) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7564 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.bind "See the npm package")
-
-Creates a function that invokes `func` with the `<span class="kw1">this</span>` binding of `thisArg` and prepends any additional [`_.<span class="me1">bind</span>`](#bind) arguments to those provided to the bound function.
-
-The `_.<span class="me1">bind</span>.<span class="me1">placeholder</span>` value, which defaults to `_` in monolithic builds, may be used as a placeholder for partially applied arguments.
-
-**Note:** Unlike native `<span class="kw2">Function</span>#<span class="me1">bind</span>` this method does not set the "length" property of bound functions.
-
-#### Arguments
-
-1.  `func` _(Function)_: The function to bind.
-2.  `thisArg` _(*)_: The `<span class="kw1">this</span>` binding of `func`.
-3.  `<span class="br0">[</span>partials<span class="br0">]</span>` _(…*)_: The arguments to be partially applied.
-
-#### Returns
-
-_(Function)_: Returns the new bound function.
-
-#### Example
-
-```
-var greet = function(greeting, punctuation) {  return greeting + ' ' + this.user + punctuation;};var object = { 'user': 'fred' };var bound = _.bind(greet, object, 'hi');bound('!');// → 'hi fred!'// using placeholdersvar bound = _.bind(greet, object, _, '!');bound('hi');// → 'hi fred!'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="bindAll"></a>`_.<span class="me1">bindAll</span><span class="br0">(</span>object<span class="sy0">,</span> <span class="br0">[</span>methodNames<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#bindAll) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7601 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.bindall "See the npm package")
-
-Binds methods of an object to the object itself, overwriting the existing method. Method names may be specified as individual arguments or as arrays of method names. If no method names are provided all enumerable function properties, own and inherited, of `object` are bound.
-
-**Note:** This method does not set the "length" property of bound functions.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to bind and assign the bound methods to.
-2.  `<span class="br0">[</span>methodNames<span class="br0">]</span>` _(…(string|string[])_: The object method names to bind, specified as individual method names or arrays of method names.
-
-#### Returns
-
-_(Object)_: Returns `object`.
-
-#### Example
-
-```
-var view = {  'label': 'docs',  'onClick': function() {    console.log('clicked ' + this.label);  }};_.bindAll(view);jQuery('#docs').on('click', view.onClick);// → logs 'clicked docs' when the element is clicked
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="bindKey"></a>`_.<span class="me1">bindKey</span><span class="br0">(</span>object<span class="sy0">,</span> key<span class="sy0">,</span> <span class="br0">[</span>partials<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#bindKey) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7658 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.bindkey "See the npm package")
-
-Creates a function that invokes the method at `object<span class="br0">[</span>key<span class="br0">]</span>` and prepends any additional [`_.<span class="me1">bindKey</span>`](#bindKey) arguments to those provided to the bound function.
-
-This method differs from [`_.<span class="me1">bind</span>`](#bind) by allowing bound functions to reference methods that may be redefined or don’t yet exist. See [Peter Michaux’s article](http://peter.michaux.ca/articles/lazy-function-definition-pattern) for more details.
-
-The `_.<span class="me1">bindKey</span>.<span class="me1">placeholder</span>` value, which defaults to `_` in monolithic builds, may be used as a placeholder for partially applied arguments.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object the method belongs to.
-2.  `key` _(string)_: The key of the method.
-3.  `<span class="br0">[</span>partials<span class="br0">]</span>` _(…*)_: The arguments to be partially applied.
-
-#### Returns
-
-_(Function)_: Returns the new bound function.
-
-#### Example
-
-```
-var object = {  'user': 'fred',  'greet': function(greeting, punctuation) {    return greeting + ' ' + this.user + punctuation;  }};var bound = _.bindKey(object, 'greet', 'hi');bound('!');// → 'hi fred!'object.greet = function(greeting, punctuation) {  return greeting + 'ya ' + this.user + punctuation;};bound('!');// → 'hiya fred!'// using placeholdersvar bound = _.bindKey(object, 'greet', _, '!');bound('hi');// → 'hiya fred!'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="curry"></a>`_.<span class="me1">curry</span><span class="br0">(</span>func<span class="sy0">,</span> <span class="br0">[</span>arity<span class="sy0">=</span>func.<span class="me1">length</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#curry) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7707 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.curry "See the npm package")
-
-Creates a function that accepts one or more arguments of `func` that when called either invokes `func` returning its result, if all `func` arguments have been provided, or returns a function that accepts one or more of the remaining `func` arguments, and so on. The arity of `func` may be specified if `func.<span class="me1">length</span>` is not sufficient.
-
-The `_.<span class="me1">curry</span>.<span class="me1">placeholder</span>` value, which defaults to `_` in monolithic builds, may be used as a placeholder for provided arguments.
-
-**Note:** This method does not set the "length" property of curried functions.
-
-#### Arguments
-
-1.  `func` _(Function)_: The function to curry.
-2.  `<span class="br0">[</span>arity<span class="sy0">=</span>func.<span class="me1">length</span><span class="br0">]</span>` _(number)_: The arity of `func`.
-
-#### Returns
-
-_(Function)_: Returns the new curried function.
-
-#### Example
-
-```
-var abc = function(a, b, c) {  return [a, b, c];};var curried = _.curry(abc);curried(1)(2)(3);// → [1, 2, 3]curried(1, 2)(3);// → [1, 2, 3]curried(1, 2, 3);// → [1, 2, 3]// using placeholderscurried(1)(_, 3)(2);// → [1, 2, 3]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="curryRight"></a>`_.<span class="me1">curryRight</span><span class="br0">(</span>func<span class="sy0">,</span> <span class="br0">[</span>arity<span class="sy0">=</span>func.<span class="me1">length</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#curryRight) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7746 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.curryright "See the npm package")
-
-This method is like [`_.<span class="me1">curry</span>`](#curry) except that arguments are applied to `func` in the manner of [`_.<span class="me1">partialRight</span>`](#partialRight) instead of [`_.<span class="me1">partial</span>`](#partial).
-
-The `_.<span class="me1">curryRight</span>.<span class="me1">placeholder</span>` value, which defaults to `_` in monolithic builds, may be used as a placeholder for provided arguments.
-
-**Note:** This method does not set the "length" property of curried functions.
-
-#### Arguments
-
-1.  `func` _(Function)_: The function to curry.
-2.  `<span class="br0">[</span>arity<span class="sy0">=</span>func.<span class="me1">length</span><span class="br0">]</span>` _(number)_: The arity of `func`.
-
-#### Returns
-
-_(Function)_: Returns the new curried function.
-
-#### Example
-
-```
-var abc = function(a, b, c) {  return [a, b, c];};var curried = _.curryRight(abc);curried(3)(2)(1);// → [1, 2, 3]curried(2, 3)(1);// → [1, 2, 3]curried(1, 2, 3);// → [1, 2, 3]// using placeholderscurried(3)(1, _)(2);// → [1, 2, 3]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="debounce"></a>`_.<span class="me1">debounce</span><span class="br0">(</span>func<span class="sy0">,</span> <span class="br0">[</span>wait<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>options<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#debounce) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7811 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.debounce "See the npm package")
-
-Creates a debounced function that delays invoking `func` until after `wait` milliseconds have elapsed since the last time the debounced function was invoked. The debounced function comes with a `cancel` method to cancel delayed invocations. Provide an options object to indicate that `func` should be invoked on the leading and/or trailing edge of the `wait` timeout. Subsequent calls to the debounced function return the result of the last `func` invocation.
-
-**Note:** If `leading` and `trailing` options are `<span class="kw2">true</span>`, `func` is invoked on the trailing edge of the timeout only if the the debounced function is invoked more than once during the `wait` timeout.
-
-See [David Corbacho’s article](http://drupalmotion.com/article/debounce-and-throttle-visual-explanation) for details over the differences between [`_.<span class="me1">debounce</span>`](#debounce) and [`_.<span class="me1">throttle</span>`](#throttle).
-
-#### Arguments
-
-1.  `func` _(Function)_: The function to debounce.
-2.  `<span class="br0">[</span>wait<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span>` _(number)_: The number of milliseconds to delay.
-3.  `<span class="br0">[</span>options<span class="br0">]</span>` _(Object)_: The options object.
-4.  `<span class="br0">[</span>options.<span class="me1">leading</span><span class="sy0">=</span><span class="kw2">false</span><span class="br0">]</span>` _(boolean)_: Specify invoking on the leading edge of the timeout.
-5.  `<span class="br0">[</span>options.<span class="me1">maxWait</span><span class="br0">]</span>` _(number)_: The maximum time `func` is allowed to be delayed before it’s invoked.
-6.  `<span class="br0">[</span>options.<span class="me1">trailing</span><span class="sy0">=</span><span class="kw2">true</span><span class="br0">]</span>` _(boolean)_: Specify invoking on the trailing edge of the timeout.
-
-#### Returns
-
-_(Function)_: Returns the new debounced function.
-
-#### Example
-
-```
-// avoid costly calculations while the window size is in fluxjQuery(window).on('resize', _.debounce(calculateLayout, 150));// invoke `sendMail` when the click event is fired, debouncing subsequent callsjQuery('#postbox').on('click', _.debounce(sendMail, 300, {  'leading': true,  'trailing': false}));// ensure `batchLog` is invoked once after 1 second of debounced callsvar source = new EventSource('/stream');jQuery(source).on('message', _.debounce(batchLog, 250, {  'maxWait': 1000}));// cancel a debounced callvar todoChanges = _.debounce(batchLog, 1000);Object.observe(models.todo, todoChanges);Object.observe(models, function(changes) {  if (_.find(changes, { 'user': 'todo', 'type': 'delete'})) {    todoChanges.cancel();  }}, ['delete']);// …at some point `models.todo` is changedmodels.todo.completed = true;// …before 1 second has passed `models.todo` is deleted// which cancels the debounced `todoChanges` calldelete models.todo;
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="defer"></a>`_.<span class="me1">defer</span><span class="br0">(</span>func<span class="sy0">,</span> <span class="br0">[</span>args<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#defer) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7936 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.defer "See the npm package")
-
-Defers invoking the `func` until the current call stack has cleared. Any additional arguments are provided to `func` when it’s invoked.
-
-#### Arguments
-
-1.  `func` _(Function)_: The function to defer.
-2.  `<span class="br0">[</span>args<span class="br0">]</span>` _(…*)_: The arguments to invoke the function with.
-
-#### Returns
-
-_(number)_: Returns the timer id.
-
-#### Example
-
-```
-_.defer(function(text) {  console.log(text);}, 'deferred');// logs 'deferred' after one or more milliseconds
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="delay"></a>`_.<span class="me1">delay</span><span class="br0">(</span>func<span class="sy0">,</span> wait<span class="sy0">,</span> <span class="br0">[</span>args<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#delay) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7958 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.delay "See the npm package")
-
-Invokes `func` after `wait` milliseconds. Any additional arguments are provided to `func` when it’s invoked.
-
-#### Arguments
-
-1.  `func` _(Function)_: The function to delay.
-2.  `wait` _(number)_: The number of milliseconds to delay invocation.
-3.  `<span class="br0">[</span>args<span class="br0">]</span>` _(…*)_: The arguments to invoke the function with.
-
-#### Returns
-
-_(number)_: Returns the timer id.
-
-#### Example
-
-```
-_.delay(function(text) {  console.log(text);}, 1000, 'later');// → logs 'later' after one second
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="flow"></a>`_.<span class="me1">flow</span><span class="br0">(</span><span class="br0">[</span>funcs<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#flow) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L7982 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.flow "See the npm package")
-
-Creates a function that returns the result of invoking the provided functions with the `<span class="kw1">this</span>` binding of the created function, where each successive invocation is supplied the return value of the previous.
-
-#### Arguments
-
-1.  `<span class="br0">[</span>funcs<span class="br0">]</span>` _(…Function)_: Functions to invoke.
-
-#### Returns
-
-_(Function)_: Returns the new function.
-
-#### Example
-
-```
-function square(n) {  return n * n;}var addSquare = _.flow(_.add, square);addSquare(1, 2);// → 9
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="flowRight"></a>`_.<span class="me1">flowRight</span><span class="br0">(</span><span class="br0">[</span>funcs<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#flowRight) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8004 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.flowright "See the npm package")
-
-This method is like [`_.<span class="me1">flow</span>`](#flow) except that it creates a function that invokes the provided functions from right to left.
-
-#### Aliases
-
-__.backflow, _.compose_
-
-#### Arguments
-
-1.  `<span class="br0">[</span>funcs<span class="br0">]</span>` _(…Function)_: Functions to invoke.
-
-#### Returns
-
-_(Function)_: Returns the new function.
-
-#### Example
-
-```
-function square(n) {  return n * n;}var addSquare = _.flowRight(square, _.add);addSquare(1, 2);// → 9
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="memoize"></a>`_.<span class="me1">memoize</span><span class="br0">(</span>func<span class="sy0">,</span> <span class="br0">[</span>resolver<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#memoize) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8057 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.memoize "See the npm package")
-
-Creates a function that memoizes the result of `func`. If `resolver` is provided it determines the cache key for storing the result based on the arguments provided to the memoized function. By default, the first argument provided to the memoized function is coerced to a string and used as the cache key. The `func` is invoked with the `<span class="kw1">this</span>` binding of the memoized function.
-
-**Note:** The cache is exposed as the `cache` property on the memoized function. Its creation may be customized by replacing the `_.<span class="me1">memoize</span>.<span class="me1">Cache</span>` constructor with one whose instances implement the [`Map`](http://ecma-international.org/ecma-262/6.0/#sec-properties-of-the-map-prototype-object) method interface of `get`, `has`, and `set`.
-
-#### Arguments
-
-1.  `func` _(Function)_: The function to have its output memoized.
-2.  `<span class="br0">[</span>resolver<span class="br0">]</span>` _(Function)_: The function to resolve the cache key.
-
-#### Returns
-
-_(Function)_: Returns the new memoizing function.
-
-#### Example
-
-```
-var upperCase = _.memoize(function(string) {  return string.toUpperCase();});upperCase('fred');// → 'FRED'// modifying the result cacheupperCase.cache.set('fred', 'BARNEY');upperCase('fred');// → 'BARNEY'// replacing `_.memoize.Cache`var object = { 'user': 'fred' };var other = { 'user': 'barney' };var identity = _.memoize(_.identity);identity(object);// → { 'user': 'fred' }identity(other);// → { 'user': 'fred' }_.memoize.Cache = WeakMap;var identity = _.memoize(_.identity);identity(object);// → { 'user': 'fred' }identity(other);// → { 'user': 'barney' }
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="modArgs"></a>`_.<span class="me1">modArgs</span><span class="br0">(</span>func<span class="sy0">,</span> <span class="br0">[</span>transforms<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#modArgs) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8108 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.modargs "See the npm package")
-
-Creates a function that runs each argument through a corresponding transform function.
-
-#### Arguments
-
-1.  `func` _(Function)_: The function to wrap.
-2.  `<span class="br0">[</span>transforms<span class="br0">]</span>` _(…(Function|Function[])_: The functions to transform arguments, specified as individual functions or arrays of functions.
-
-#### Returns
-
-_(Function)_: Returns the new function.
-
-#### Example
-
-```
-function doubled(n) {  return n * 2;}function square(n) {  return n * n;}var modded = _.modArgs(function(x, y) {  return [x, y];}, square, doubled);modded(1, 2);// → [1, 4]modded(5, 10);// → [25, 20]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="negate"></a>`_.<span class="me1">negate</span><span class="br0">(</span>predicate<span class="br0">)</span>`
-
-[#](#negate) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8142 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.negate "See the npm package")
-
-Creates a function that negates the result of the predicate `func`. The `func` predicate is invoked with the `<span class="kw1">this</span>` binding and arguments of the created function.
-
-#### Arguments
-
-1.  `predicate` _(Function)_: The predicate to negate.
-
-#### Returns
-
-_(Function)_: Returns the new function.
-
-#### Example
-
-```
-function isEven(n) {  return n % 2 == 0;}_.filter([1, 2, 3, 4, 5, 6], _.negate(isEven));// → [1, 3, 5]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="once"></a>`_.<span class="me1">once</span><span class="br0">(</span>func<span class="br0">)</span>`
-
-[#](#once) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8168 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.once "See the npm package")
-
-Creates a function that is restricted to invoking `func` once. Repeat calls to the function return the value of the first call. The `func` is invoked with the `<span class="kw1">this</span>` binding and arguments of the created function.
-
-#### Arguments
-
-1.  `func` _(Function)_: The function to restrict.
-
-#### Returns
-
-_(Function)_: Returns the new restricted function.
-
-#### Example
-
-```
-var initialize = _.once(createApplication);initialize();initialize();// `initialize` invokes `createApplication` once
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="partial"></a>`_.<span class="me1">partial</span><span class="br0">(</span>func<span class="sy0">,</span> <span class="br0">[</span>partials<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#partial) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8204 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.partial "See the npm package")
-
-Creates a function that invokes `func` with `partial` arguments prepended to those provided to the new function. This method is like [`_.<span class="me1">bind</span>`](#bind) except it does **not** alter the `<span class="kw1">this</span>` binding.
-
-The `_.<span class="me1">partial</span>.<span class="me1">placeholder</span>` value, which defaults to `_` in monolithic builds, may be used as a placeholder for partially applied arguments.
-
-**Note:** This method does not set the "length" property of partially applied functions.
-
-#### Arguments
-
-1.  `func` _(Function)_: The function to partially apply arguments to.
-2.  `<span class="br0">[</span>partials<span class="br0">]</span>` _(…*)_: The arguments to be partially applied.
-
-#### Returns
-
-_(Function)_: Returns the new partially applied function.
-
-#### Example
-
-```
-var greet = function(greeting, name) {  return greeting + ' ' + name;};var sayHelloTo = _.partial(greet, 'hello');sayHelloTo('fred');// → 'hello fred'// using placeholdersvar greetFred = _.partial(greet, _, 'fred');greetFred('hi');// → 'hi fred'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="partialRight"></a>`_.<span class="me1">partialRight</span><span class="br0">(</span>func<span class="sy0">,</span> <span class="br0">[</span>partials<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#partialRight) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8237 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.partialright "See the npm package")
-
-This method is like [`_.<span class="me1">partial</span>`](#partial) except that partially applied arguments are appended to those provided to the new function.
-
-The `_.<span class="me1">partialRight</span>.<span class="me1">placeholder</span>` value, which defaults to `_` in monolithic builds, may be used as a placeholder for partially applied arguments.
-
-**Note:** This method does not set the "length" property of partially applied functions.
-
-#### Arguments
-
-1.  `func` _(Function)_: The function to partially apply arguments to.
-2.  `<span class="br0">[</span>partials<span class="br0">]</span>` _(…*)_: The arguments to be partially applied.
-
-#### Returns
-
-_(Function)_: Returns the new partially applied function.
-
-#### Example
-
-```
-var greet = function(greeting, name) {  return greeting + ' ' + name;};var greetFred = _.partialRight(greet, 'fred');greetFred('hi');// → 'hi fred'// using placeholdersvar sayHelloTo = _.partialRight(greet, 'hello', _);sayHelloTo('fred');// → 'hello fred'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="rearg"></a>`_.<span class="me1">rearg</span><span class="br0">(</span>func<span class="sy0">,</span> indexes<span class="br0">)</span>`
-
-[#](#rearg) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8267 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.rearg "See the npm package")
-
-Creates a function that invokes `func` with arguments arranged according to the specified indexes where the argument value at the first index is provided as the first argument, the argument value at the second index is provided as the second argument, and so on.
-
-#### Arguments
-
-1.  `func` _(Function)_: The function to rearrange arguments for.
-2.  `indexes` _(…(number|number[])_: The arranged argument indexes, specified as individual indexes or arrays of indexes.
-
-#### Returns
-
-_(Function)_: Returns the new function.
-
-#### Example
-
-```
-var rearged = _.rearg(function(a, b, c) {  return [a, b, c];}, 2, 0, 1);rearged('b', 'c', 'a')// → ['a', 'b', 'c']var map = _.rearg(_.map, [1, 0]);map(function(n) {  return n * 3;}, [1, 2, 3]);// → [3, 6, 9]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="restParam"></a>`_.<span class="me1">restParam</span><span class="br0">(</span>func<span class="sy0">,</span> <span class="br0">[</span>start<span class="sy0">=</span>func.<span class="me1">length</span><span class="sy0">-</span><span class="nu0">1</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#restParam) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8293 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.restparam "See the npm package")
-
-Creates a function that invokes `func` with the `<span class="kw1">this</span>` binding of the created function and arguments from `start` and beyond provided as an array.
-
-**Note:** This method is based on the [rest parameter](https://developer.mozilla.org/Web/JavaScript/Reference/Functions/rest_parameters).
-
-#### Arguments
-
-1.  `func` _(Function)_: The function to apply a rest parameter to.
-2.  `<span class="br0">[</span>start<span class="sy0">=</span>func.<span class="me1">length</span><span class="sy0">-</span><span class="nu0">1</span><span class="br0">]</span>` _(number)_: The start position of the rest parameter.
-
-#### Returns
-
-_(Function)_: Returns the new function.
-
-#### Example
-
-```
-var say = _.restParam(function(what, names) {  return what + ' ' + _.initial(names).join(', ') +    (_.size(names) > 1 ? ', & ' : '') + _.last(names);});say('hello', 'fred', 'barney', 'pebbles');// → 'hello fred, barney, & pebbles'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="spread"></a>`_.<span class="me1">spread</span><span class="br0">(</span>func<span class="br0">)</span>`
-
-[#](#spread) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8353 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.spread "See the npm package")
-
-Creates a function that invokes `func` with the `<span class="kw1">this</span>` binding of the created function and an array of arguments much like [`<span class="kw2">Function</span>#<span class="me1">apply</span>`](https://es5.github.io/#x15.3.4.3).
-
-**Note:** This method is based on the [spread operator](https://developer.mozilla.org/Web/JavaScript/Reference/Operators/Spread_operator).
-
-#### Arguments
-
-1.  `func` _(Function)_: The function to spread arguments over.
-
-#### Returns
-
-_(Function)_: Returns the new function.
-
-#### Example
-
-```
-var say = _.spread(function(who, what) {  return who + ' says ' + what;});say(['fred', 'hello']);// → 'fred says hello'// with a Promisevar numbers = Promise.all([  Promise.resolve(40),  Promise.resolve(36)]);numbers.then(_.spread(function(x, y) {  return x + y;}));// → a Promise of 76
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="throttle"></a>`_.<span class="me1">throttle</span><span class="br0">(</span>func<span class="sy0">,</span> <span class="br0">[</span>wait<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>options<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#throttle) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8401 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.throttle "See the npm package")
-
-Creates a throttled function that only invokes `func` at most once per every `wait` milliseconds. The throttled function comes with a `cancel` method to cancel delayed invocations. Provide an options object to indicate that `func` should be invoked on the leading and/or trailing edge of the `wait` timeout. Subsequent calls to the throttled function return the result of the last `func` call.
-
-**Note:** If `leading` and `trailing` options are `<span class="kw2">true</span>`, `func` is invoked on the trailing edge of the timeout only if the the throttled function is invoked more than once during the `wait` timeout.
-
-See [David Corbacho’s article](http://drupalmotion.com/article/debounce-and-throttle-visual-explanation) for details over the differences between [`_.<span class="me1">throttle</span>`](#throttle) and [`_.<span class="me1">debounce</span>`](#debounce).
-
-#### Arguments
-
-1.  `func` _(Function)_: The function to throttle.
-2.  `<span class="br0">[</span>wait<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span>` _(number)_: The number of milliseconds to throttle invocations to.
-3.  `<span class="br0">[</span>options<span class="br0">]</span>` _(Object)_: The options object.
-4.  `<span class="br0">[</span>options.<span class="me1">leading</span><span class="sy0">=</span><span class="kw2">true</span><span class="br0">]</span>` _(boolean)_: Specify invoking on the leading edge of the timeout.
-5.  `<span class="br0">[</span>options.<span class="me1">trailing</span><span class="sy0">=</span><span class="kw2">true</span><span class="br0">]</span>` _(boolean)_: Specify invoking on the trailing edge of the timeout.
-
-#### Returns
-
-_(Function)_: Returns the new throttled function.
-
-#### Example
-
-```
-// avoid excessively updating the position while scrollingjQuery(window).on('scroll', _.throttle(updatePosition, 100));// invoke `renewToken` when the click event is fired, but not more than once every 5 minutesjQuery('.interactive').on('click', _.throttle(renewToken, 300000, {  'trailing': false}));// cancel a trailing throttled calljQuery(window).on('popstate', throttled.cancel);
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="wrap"></a>`_.<span class="me1">wrap</span><span class="br0">(</span>value<span class="sy0">,</span> wrapper<span class="br0">)</span>`
-
-[#](#wrap) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8438 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.wrap "See the npm package")
-
-Creates a function that provides `value` to the wrapper function as its first argument. Any additional arguments provided to the function are appended to those provided to the wrapper function. The wrapper is invoked with the `<span class="kw1">this</span>` binding of the created function.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to wrap.
-2.  `wrapper` _(Function)_: The wrapper function.
-
-#### Returns
-
-_(Function)_: Returns the new function.
-
-#### Example
-
-```
-var p = _.wrap(_.escape, function(func, text) {  return '<p>' + func(text) + '<p>';});p('fred, barney, & pebbles');// → '<p>fred, barney, &amp; pebbles<p>'
-```
-
-* * *
-
-</div>
-
-</div>
-
-<div>
-
-## `“Lang” Methods`
-
-<div>
-
-### <a id="clone"></a>`_.<span class="me1">clone</span><span class="br0">(</span>value<span class="sy0">,</span> <span class="br0">[</span>isDeep<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>customizer<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#clone) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8496 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.clone "See the npm package")
-
-Creates a clone of `value`. If `isDeep` is `<span class="kw2">true</span>` nested objects are cloned, otherwise they are assigned by reference. If `customizer` is provided it’s invoked to produce the cloned values. If `customizer` returns `undefined` cloning is handled by the method instead. The `customizer` is bound to `thisArg` and invoked with up to three argument; (value [, index|key, object]).
-
-**Note:** This method is loosely based on the [structured clone algorithm](http://www.w3.org/TR/html5/infrastructure.html#internal-structured-cloning-algorithm). The enumerable properties of `arguments` objects and objects created by constructors other than `Object` are cloned to plain `Object` objects. An empty object is returned for uncloneable values such as functions, DOM nodes, Maps, Sets, and WeakMaps.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to clone.
-2.  `<span class="br0">[</span>isDeep<span class="br0">]</span>` _(boolean)_: Specify a deep clone.
-3.  `<span class="br0">[</span>customizer<span class="br0">]</span>` _(Function)_: The function to customize cloning values.
-4.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `customizer`.
-
-#### Returns
-
-_(*)_: Returns the cloned value.
-
-#### Example
-
-```
-var users = [  { 'user': 'barney' },  { 'user': 'fred' }];var shallow = _.clone(users);shallow[0] === users[0];// → truevar deep = _.clone(users, true);deep[0] === users[0];// → false// using a customizer callbackvar el = _.clone(document.body, function(value) {  if (_.isElement(value)) {    return value.cloneNode(false);  }});el === document.body// → falseel.nodeName// → BODYel.childNodes.length;// → 0
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="cloneDeep"></a>`_.<span class="me1">cloneDeep</span><span class="br0">(</span>value<span class="sy0">,</span> <span class="br0">[</span>customizer<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#cloneDeep) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8555 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.clonedeep "See the npm package")
-
-Creates a deep clone of `value`. If `customizer` is provided it’s invoked to produce the cloned values. If `customizer` returns `undefined` cloning is handled by the method instead. The `customizer` is bound to `thisArg` and invoked with up to three argument; (value [, index|key, object]).
-
-**Note:** This method is loosely based on the [structured clone algorithm](http://www.w3.org/TR/html5/infrastructure.html#internal-structured-cloning-algorithm). The enumerable properties of `arguments` objects and objects created by constructors other than `Object` are cloned to plain `Object` objects. An empty object is returned for uncloneable values such as functions, DOM nodes, Maps, Sets, and WeakMaps.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to deep clone.
-2.  `<span class="br0">[</span>customizer<span class="br0">]</span>` _(Function)_: The function to customize cloning values.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `customizer`.
-
-#### Returns
-
-_(*)_: Returns the deep cloned value.
-
-#### Example
-
-```
-var users = [  { 'user': 'barney' },  { 'user': 'fred' }];var deep = _.cloneDeep(users);deep[0] === users[0];// → false// using a customizer callbackvar el = _.cloneDeep(document.body, function(value) {  if (_.isElement(value)) {    return value.cloneNode(true);  }});el === document.body// → falseel.nodeName// → BODYel.childNodes.length;// → 20
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="gt"></a>`_.<span class="me1">gt</span><span class="br0">(</span>value<span class="sy0">,</span> other<span class="br0">)</span>`
-
-[#](#gt) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8581 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.gt "See the npm package")
-
-Checks if `value` is greater than `other`.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to compare.
-2.  `other` _(*)_: The other value to compare.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is greater than `other`, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.gt(3, 1);// → true_.gt(3, 3);// → false_.gt(1, 3);// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="gte"></a>`_.<span class="me1">gte</span><span class="br0">(</span>value<span class="sy0">,</span> other<span class="br0">)</span>`
-
-[#](#gte) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8605 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.gte "See the npm package")
-
-Checks if `value` is greater than or equal to `other`.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to compare.
-2.  `other` _(*)_: The other value to compare.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is greater than or equal to `other`, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.gte(3, 1);// → true_.gte(3, 3);// → true_.gte(1, 3);// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isArguments"></a>`_.<span class="me1">isArguments</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isArguments) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8625 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.isarguments "See the npm package")
-
-Checks if `value` is classified as an `arguments` object.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is correctly classified, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isArguments(function() { return arguments; }());// → true_.isArguments([1, 2, 3]);// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isArray"></a>`_.<span class="me1">isArray</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isArray) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8646 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.isarray "See the npm package")
-
-Checks if `value` is classified as an `Array` object.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is correctly classified, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isArray([1, 2, 3]);// → true_.isArray(function() { return arguments; }());// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isBoolean"></a>`_.<span class="me1">isBoolean</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isBoolean) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8666 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.isboolean "See the npm package")
-
-Checks if `value` is classified as a boolean primitive or object.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is correctly classified, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isBoolean(false);// → true_.isBoolean(null);// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isDate"></a>`_.<span class="me1">isDate</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isDate) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8686 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.isdate "See the npm package")
-
-Checks if `value` is classified as a `Date` object.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is correctly classified, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isDate(new Date);// → true_.isDate('Mon April 23 2012');// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isElement"></a>`_.<span class="me1">isElement</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isElement) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8706 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.iselement "See the npm package")
-
-Checks if `value` is a DOM element.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is a DOM element, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isElement(document.body);// → true_.isElement('<body>');// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isEmpty"></a>`_.<span class="me1">isEmpty</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isEmpty) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8737 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.isempty "See the npm package")
-
-Checks if `value` is empty. A value is considered empty unless it’s an `arguments` object, array, string, or jQuery-like collection with a length greater than `0` or an object with own enumerable properties.
-
-#### Arguments
-
-1.  `value` _(Array|Object|string)_: The value to inspect.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is empty, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isEmpty(null);// → true_.isEmpty(true);// → true_.isEmpty(1);// → true_.isEmpty([1, 2, 3]);// → false_.isEmpty({ 'a': 1 });// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isEqual"></a>`_.<span class="me1">isEqual</span><span class="br0">(</span>value<span class="sy0">,</span> other<span class="sy0">,</span> <span class="br0">[</span>customizer<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#isEqual) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8792 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.isequal "See the npm package")
-
-Performs a deep comparison between two values to determine if they are equivalent. If `customizer` is provided it’s invoked to compare values. If `customizer` returns `undefined` comparisons are handled by the method instead. The `customizer` is bound to `thisArg` and invoked with up to three arguments: (value, other [, index|key]).
-
-**Note:** This method supports comparing arrays, booleans, `Date` objects, numbers, `Object` objects, regexes, and strings. Objects are compared by their own, not inherited, enumerable properties. Functions and DOM nodes are **not** supported. Provide a customizer function to extend support for comparing other values.
-
-#### Aliases
-
-__.eq_
-
-#### Arguments
-
-1.  `value` _(*)_: The value to compare.
-2.  `other` _(*)_: The other value to compare.
-3.  `<span class="br0">[</span>customizer<span class="br0">]</span>` _(Function)_: The function to customize value comparisons.
-4.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `customizer`.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if the values are equivalent, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-var object = { 'user': 'fred' };var other = { 'user': 'fred' };object == other;// → false_.isEqual(object, other);// → true// using a customizer callbackvar array = ['hello', 'goodbye'];var other = ['hi', 'goodbye'];_.isEqual(array, other, function(value, other) {  if (_.every([value, other], RegExp.prototype.test, /^h(?:i|ello)$/)) {    return true;  }});// → true
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isError"></a>`_.<span class="me1">isError</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isError) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8815 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.iserror "See the npm package")
-
-Checks if `value` is an `Error`, `EvalError`, `RangeError`, `ReferenceError`, `SyntaxError`, `TypeError`, or `URIError` object.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is an error object, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isError(new Error);// → true_.isError(Error);// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isFinite"></a>`_.<span class="me1">isFinite</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isFinite) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8846 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.isfinite "See the npm package")
-
-Checks if `value` is a finite primitive number.
-
-**Note:** This method is based on [`Number.<span class="me1">isFinite</span>`](http://ecma-international.org/ecma-262/6.0/#sec-number.isfinite).
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is a finite number, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isFinite(10);// → true_.isFinite('10');// → false_.isFinite(true);// → false_.isFinite(Object(10));// → false_.isFinite(Infinity);// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isFunction"></a>`_.<span class="me1">isFunction</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isFunction) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8866 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.isfunction "See the npm package")
-
-Checks if `value` is classified as a `<span class="kw2">Function</span>` object.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is correctly classified, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isFunction(_);// → true_.isFunction(/abc/);// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isMatch"></a>`_.<span class="me1">isMatch</span><span class="br0">(</span>object<span class="sy0">,</span> source<span class="sy0">,</span> <span class="br0">[</span>customizer<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#isMatch) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8939 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.ismatch "See the npm package")
-
-Performs a deep comparison between `object` and `source` to determine if `object` contains equivalent property values. If `customizer` is provided it’s invoked to compare values. If `customizer` returns `undefined` comparisons are handled by the method instead. The `customizer` is bound to `thisArg` and invoked with three arguments: (value, other, index|key).
-
-**Note:** This method supports comparing properties of arrays, booleans, `Date` objects, numbers, `Object` objects, regexes, and strings. Functions and DOM nodes are **not** supported. Provide a customizer function to extend support for comparing other values.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to inspect.
-2.  `source` _(Object)_: The object of property values to match.
-3.  `<span class="br0">[</span>customizer<span class="br0">]</span>` _(Function)_: The function to customize value comparisons.
-4.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `customizer`.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `object` is a match, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-var object = { 'user': 'fred', 'age': 40 };_.isMatch(object, { 'age': 40 });// → true_.isMatch(object, { 'age': 36 });// → false// using a customizer callbackvar object = { 'greeting': 'hello' };var source = { 'greeting': 'hi' };_.isMatch(object, source, function(value, other) {  return _.every([value, other], RegExp.prototype.test, /^h(?:i|ello)$/) || undefined;});// → true
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isNaN"></a>`_.<span class="me1">isNaN</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isNaN) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8969 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.isnan "See the npm package")
-
-Checks if `value` is `NaN`.
-
-**Note:** This method is not the same as [`isNaN`](https://es5.github.io/#x15.1.2.4) which returns `<span class="kw2">true</span>` for `undefined` and other non-numeric values.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is `NaN`, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isNaN(NaN);// → true_.isNaN(new Number(NaN));// → trueisNaN(undefined);// → true_.isNaN(undefined);// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isNative"></a>`_.<span class="me1">isNative</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isNative) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8991 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.isnative "See the npm package")
-
-Checks if `value` is a native function.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is a native function, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isNative(Array.prototype.push);// → true_.isNative(_);// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isNull"></a>`_.<span class="me1">isNull</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isNull) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9017 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.isnull "See the npm package")
-
-Checks if `value` is `<span class="kw2">null</span>`.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is `<span class="kw2">null</span>`, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isNull(null);// → true_.isNull(void 0);// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isNumber"></a>`_.<span class="me1">isNumber</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isNumber) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9043 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.isnumber "See the npm package")
-
-Checks if `value` is classified as a `Number` primitive or object.
-
-**Note:** To exclude `Infinity`, `<span class="sy0">-</span>Infinity`, and `NaN`, which are classified as numbers, use the [`_.<span class="me1">isFinite</span>`](#isFinite) method.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is correctly classified, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isNumber(8.4);// → true_.isNumber(NaN);// → true_.isNumber('8.4');// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isObject"></a>`_.<span class="me1">isObject</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isObject) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L8893 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.isobject "See the npm package")
-
-Checks if `value` is the [language type](https://es5.github.io/#x8) of `Object`. (e.g. arrays, functions, objects, regexes, `<span class="kw2">new</span> Number<span class="br0">(</span><span class="nu0">0</span><span class="br0">)</span>`, and `<span class="kw2">new</span> String<span class="br0">(</span><span class="st0">''</span><span class="br0">)</span>`)
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is an object, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isObject({});// → true_.isObject([1, 2, 3]);// → true_.isObject(1);// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isPlainObject"></a>`_.<span class="me1">isPlainObject</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isPlainObject) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9077 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.isplainobject "See the npm package")
-
-Checks if `value` is a plain object, that is, an object created by the `Object` constructor or one with a `<span class="br0">[</span><span class="br0">[</span>Prototype<span class="br0">]</span><span class="br0">]</span>` of `<span class="kw2">null</span>`.
-
-**Note:** This method assumes objects created by the `Object` constructor have no inherited enumerable properties.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is a plain object, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-function Foo() {  this.a = 1;}_.isPlainObject(new Foo);// → false_.isPlainObject([1, 2, 3]);// → false_.isPlainObject({ 'x': 0, 'y': 0 });// → true_.isPlainObject(Object.create(null));// → true
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isRegExp"></a>`_.<span class="me1">isRegExp</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isRegExp) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9121 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.isregexp "See the npm package")
-
-Checks if `value` is classified as a `RegExp` object.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is correctly classified, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isRegExp(/abc/);// → true_.isRegExp('/abc/');// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isString"></a>`_.<span class="me1">isString</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isString) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9141 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.isstring "See the npm package")
-
-Checks if `value` is classified as a `String` primitive or object.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is correctly classified, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isString('abc');// → true_.isString(1);// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isTypedArray"></a>`_.<span class="me1">isTypedArray</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isTypedArray) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9161 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.istypedarray "See the npm package")
-
-Checks if `value` is classified as a typed array.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is correctly classified, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isTypedArray(new Uint8Array);// → true_.isTypedArray([]);// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="isUndefined"></a>`_.<span class="me1">isUndefined</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#isUndefined) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9181 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.isundefined "See the npm package")
-
-Checks if `value` is `undefined`.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is `undefined`, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.isUndefined(void 0);// → true_.isUndefined(null);// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="lt"></a>`_.<span class="me1">lt</span><span class="br0">(</span>value<span class="sy0">,</span> other<span class="br0">)</span>`
-
-[#](#lt) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9205 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.lt "See the npm package")
-
-Checks if `value` is less than `other`.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to compare.
-2.  `other` _(*)_: The other value to compare.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is less than `other`, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.lt(1, 3);// → true_.lt(3, 3);// → false_.lt(3, 1);// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="lte"></a>`_.<span class="me1">lte</span><span class="br0">(</span>value<span class="sy0">,</span> other<span class="br0">)</span>`
-
-[#](#lte) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9229 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.lte "See the npm package")
-
-Checks if `value` is less than or equal to `other`.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to compare.
-2.  `other` _(*)_: The other value to compare.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `value` is less than or equal to `other`, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.lte(1, 3);// → true_.lte(3, 3);// → true_.lte(3, 1);// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="toArray"></a>`_.<span class="me1">toArray</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#toArray) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9248 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.toarray "See the npm package")
-
-Converts `value` to an array.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to convert.
-
-#### Returns
-
-_(Array)_: Returns the converted array.
-
-#### Example
-
-```
-(function() {  return _.toArray(arguments).slice(1);}(1, 2, 3));// → [2, 3]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="toPlainObject"></a>`_.<span class="me1">toPlainObject</span><span class="br0">(</span>value<span class="br0">)</span>`
-
-[#](#toPlainObject) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9284 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.toplainobject "See the npm package")
-
-Converts `value` to a plain object flattening inherited enumerable properties of `value` to own properties of the plain object.
-
-#### Arguments
-
-1.  `value` _(*)_: The value to convert.
-
-#### Returns
-
-_(Object)_: Returns the converted plain object.
-
-#### Example
-
-```
-function Foo() {  this.b = 2;}Foo.prototype.c = 3;_.assign({ 'a': 1 }, new Foo);// → { 'a': 1, 'b': 2 }_.assign({ 'a': 1 }, _.toPlainObject(new Foo));// → { 'a': 1, 'b': 2, 'c': 3 }
-```
-
-* * *
-
-</div>
-
-</div>
-
-<div>
-
-## `“Math” Methods`
-
-<div>
-
-### <a id="add"></a>`_.<span class="me1">add</span><span class="br0">(</span>augend<span class="sy0">,</span> addend<span class="br0">)</span>`
-
-[#](#add) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L11803 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.add "See the npm package")
-
-Adds two numbers.
-
-#### Arguments
-
-1.  `augend` _(number)_: The first number to add.
-2.  `addend` _(number)_: The second number to add.
-
-#### Returns
-
-_(number)_: Returns the sum.
-
-#### Example
-
-```
-_.add(6, 4);// → 10
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="ceil"></a>`_.<span class="me1">ceil</span><span class="br0">(</span>n<span class="sy0">,</span> <span class="br0">[</span>precision<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#ceil) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L11827 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.ceil "See the npm package")
-
-Calculates `n` rounded up to `precision`.
-
-#### Arguments
-
-1.  `n` _(number)_: The number to round up.
-2.  `<span class="br0">[</span>precision<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span>` _(number)_: The precision to round up to.
-
-#### Returns
-
-_(number)_: Returns the rounded up number.
-
-#### Example
-
-```
-_.ceil(4.006);// → 5_.ceil(6.004, 2);// → 6.01_.ceil(6040, -2);// → 6100
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="floor"></a>`_.<span class="me1">floor</span><span class="br0">(</span>n<span class="sy0">,</span> <span class="br0">[</span>precision<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#floor) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L11849 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.floor "See the npm package")
-
-Calculates `n` rounded down to `precision`.
-
-#### Arguments
-
-1.  `n` _(number)_: The number to round down.
-2.  `<span class="br0">[</span>precision<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span>` _(number)_: The precision to round down to.
-
-#### Returns
-
-_(number)_: Returns the rounded down number.
-
-#### Example
-
-```
-_.floor(4.006);// → 4_.floor(0.046, 2);// → 0.04_.floor(4060, -2);// → 4000
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="max"></a>`_.<span class="me1">max</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#max) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L11898 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.max "See the npm package")
-
-Gets the maximum value of `collection`. If `collection` is empty or falsey `<span class="sy0">-</span>Infinity` is returned. If an iteratee function is provided it’s invoked for each value in `collection` to generate the criterion by which the value is ranked. The `iteratee` is bound to `thisArg` and invoked with three arguments: (value, index, collection).
-
-If a property name is provided for `iteratee` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
-
-If an object is provided for `iteratee` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(*)_: Returns the maximum value.
-
-#### Example
-
-```
-_.max([4, 2, 8, 6]);// → 8_.max([]);// → -Infinityvar users = [  { 'user': 'barney', 'age': 36 },  { 'user': 'fred',   'age': 40 }];_.max(users, function(chr) {  return chr.age;});// → { 'user': 'fred', 'age': 40 }// using the `_.property` callback shorthand_.max(users, 'age');// → { 'user': 'fred', 'age': 40 }
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="min"></a>`_.<span class="me1">min</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#min) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L11947 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.min "See the npm package")
-
-Gets the minimum value of `collection`. If `collection` is empty or falsey `Infinity` is returned. If an iteratee function is provided it’s invoked for each value in `collection` to generate the criterion by which the value is ranked. The `iteratee` is bound to `thisArg` and invoked with three arguments: (value, index, collection).
-
-If a property name is provided for `iteratee` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
-
-If an object is provided for `iteratee` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(*)_: Returns the minimum value.
-
-#### Example
-
-```
-_.min([4, 2, 8, 6]);// → 2_.min([]);// → Infinityvar users = [  { 'user': 'barney', 'age': 36 },  { 'user': 'fred',   'age': 40 }];_.min(users, function(chr) {  return chr.age;});// → { 'user': 'barney', 'age': 36 }// using the `_.property` callback shorthand_.min(users, 'age');// → { 'user': 'barney', 'age': 36 }
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="round"></a>`_.<span class="me1">round</span><span class="br0">(</span>n<span class="sy0">,</span> <span class="br0">[</span>precision<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#round) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L11969 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.round "See the npm package")
-
-Calculates `n` rounded to `precision`.
-
-#### Arguments
-
-1.  `n` _(number)_: The number to round.
-2.  `<span class="br0">[</span>precision<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span>` _(number)_: The precision to round to.
-
-#### Returns
-
-_(number)_: Returns the rounded number.
-
-#### Example
-
-```
-_.round(4.006);// → 4_.round(4.006, 2);// → 4.01_.round(4060, -2);// → 4100
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="sum"></a>`_.<span class="me1">sum</span><span class="br0">(</span>collection<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#sum) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L12003 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.sum "See the npm package")
-
-Gets the sum of the values in `collection`.
-
-#### Arguments
-
-1.  `collection` _(Array|Object|string)_: The collection to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(number)_: Returns the sum.
-
-#### Example
-
-```
-_.sum([4, 6]);// → 10_.sum({ 'a': 4, 'b': 6 });// → 10var objects = [  { 'n': 4 },  { 'n': 6 }];_.sum(objects, function(object) {  return object.n;});// → 10// using the `_.property` callback shorthand_.sum(objects, 'n');// → 10
-```
-
-* * *
-
-</div>
-
-</div>
-
-<div>
-
-## `“Number” Methods`
-
-<div>
-
-### <a id="inRange"></a>`_.<span class="me1">inRange</span><span class="br0">(</span>n<span class="sy0">,</span> <span class="br0">[</span>start<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span><span class="sy0">,</span> end<span class="br0">)</span>`
-
-[#](#inRange) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10321 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.inrange "See the npm package")
-
-Checks if `n` is between `start` and up to but not including, `end`. If `end` is not specified it’s set to `start` with `start` then set to `0`.
-
-#### Arguments
-
-1.  `n` _(number)_: The number to check.
-2.  `<span class="br0">[</span>start<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span>` _(number)_: The start of the range.
-3.  `end` _(number)_: The end of the range.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `n` is in the range, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.inRange(3, 2, 4);// → true_.inRange(4, 8);// → true_.inRange(4, 2);// → false_.inRange(2, 2);// → false_.inRange(1.2, 2);// → true_.inRange(5.2, 4);// → false
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="random"></a>`_.<span class="me1">random</span><span class="br0">(</span><span class="br0">[</span>min<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>max<span class="sy0">=</span><span class="nu0">1</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>floating<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#random) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10359 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.random "See the npm package")
-
-Produces a random number between `min` and `max` (inclusive). If only one argument is provided a number between `0` and the given number is returned. If `floating` is `<span class="kw2">true</span>`, or either `min` or `max` are floats, a floating-point number is returned instead of an integer.
-
-#### Arguments
-
-1.  `<span class="br0">[</span>min<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span>` _(number)_: The minimum possible value.
-2.  `<span class="br0">[</span>max<span class="sy0">=</span><span class="nu0">1</span><span class="br0">]</span>` _(number)_: The maximum possible value.
-3.  `<span class="br0">[</span>floating<span class="br0">]</span>` _(boolean)_: Specify returning a floating-point number.
-
-#### Returns
-
-_(number)_: Returns the random number.
-
-#### Example
-
-```
-_.random(0, 5);// → an integer between 0 and 5_.random(5);// → also an integer between 0 and 5_.random(5, true);// → a floating-point number between 0 and 5_.random(1.2, 5.2);// → a floating-point number between 1.2 and 5.2
-```
-
-* * *
-
-</div>
-
-</div>
-
-<div>
-
-## `“Object” Methods`
-
-<div>
-
-### <a id="assign"></a>`_.<span class="me1">assign</span><span class="br0">(</span>object<span class="sy0">,</span> <span class="br0">[</span>sources<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>customizer<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#assign) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9372 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.assign "See the npm package")
-
-Assigns own enumerable properties of source object(s) to the destination object. Subsequent sources overwrite property assignments of previous sources. If `customizer` is provided it’s invoked to produce the assigned values. The `customizer` is bound to `thisArg` and invoked with five arguments:
-(objectValue, sourceValue, key, object, source).
-
-**Note:** This method mutates `object` and is based on [`Object.<span class="me1">assign</span>`](http://ecma-international.org/ecma-262/6.0/#sec-object.assign).
-
-#### Aliases
-
-__.extend_
-
-#### Arguments
-
-1.  `object` _(Object)_: The destination object.
-2.  `<span class="br0">[</span>sources<span class="br0">]</span>` _(…Object)_: The source objects.
-3.  `<span class="br0">[</span>customizer<span class="br0">]</span>` _(Function)_: The function to customize assigned values.
-4.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `customizer`.
-
-#### Returns
-
-_(Object)_: Returns `object`.
-
-#### Example
-
-```
-_.assign({ 'user': 'barney' }, { 'age': 40 }, { 'user': 'fred' });// → { 'user': 'fred', 'age': 40 }// using a customizer callbackvar defaults = _.partialRight(_.assign, function(value, other) {  return _.isUndefined(value) ? other : value;});defaults({ 'user': 'barney' }, { 'age': 36 }, { 'user': 'fred' });// → { 'user': 'barney', 'age': 36 }
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="create"></a>`_.<span class="me1">create</span><span class="br0">(</span>prototype<span class="sy0">,</span> <span class="br0">[</span>properties<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#create) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9412 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.create "See the npm package")
-
-Creates an object that inherits from the given `prototype` object. If a `properties` object is provided its own enumerable properties are assigned to the created object.
-
-#### Arguments
-
-1.  `prototype` _(Object)_: The object to inherit from.
-2.  `<span class="br0">[</span>properties<span class="br0">]</span>` _(Object)_: The properties to assign to the object.
-
-#### Returns
-
-_(Object)_: Returns the new object.
-
-#### Example
-
-```
-function Shape() {  this.x = 0;  this.y = 0;}function Circle() {  Shape.call(this);}Circle.prototype = _.create(Shape.prototype, {  'constructor': Circle});var circle = new Circle;circle instanceof Circle;// → truecircle instanceof Shape;// → true
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="defaults"></a>`_.<span class="me1">defaults</span><span class="br0">(</span>object<span class="sy0">,</span> <span class="br0">[</span>sources<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#defaults) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9438 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.defaults "See the npm package")
-
-Assigns own enumerable properties of source object(s) to the destination object for all destination properties that resolve to `undefined`. Once a property is set, additional values of the same property are ignored.
-
-**Note:** This method mutates `object`.
-
-#### Arguments
-
-1.  `object` _(Object)_: The destination object.
-2.  `<span class="br0">[</span>sources<span class="br0">]</span>` _(…Object)_: The source objects.
-
-#### Returns
-
-_(Object)_: Returns `object`.
-
-#### Example
-
-```
-_.defaults({ 'user': 'barney' }, { 'age': 36 }, { 'user': 'fred' });// → { 'user': 'barney', 'age': 36 }
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="defaultsDeep"></a>`_.<span class="me1">defaultsDeep</span><span class="br0">(</span>object<span class="sy0">,</span> <span class="br0">[</span>sources<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#defaultsDeep) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9458 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.defaultsdeep "See the npm package")
-
-This method is like [`_.<span class="me1">defaults</span>`](#defaults) except that it recursively assigns default properties.
-
-**Note:** This method mutates `object`.
-
-#### Arguments
-
-1.  `object` _(Object)_: The destination object.
-2.  `<span class="br0">[</span>sources<span class="br0">]</span>` _(…Object)_: The source objects.
-
-#### Returns
-
-_(Object)_: Returns `object`.
-
-#### Example
-
-```
-_.defaultsDeep({ 'user': { 'name': 'barney' } }, { 'user': { 'name': 'fred', 'age': 36 } });// → { 'user': { 'name': 'barney', 'age': 36 } }
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="findKey"></a>`_.<span class="me1">findKey</span><span class="br0">(</span>object<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#findKey) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9508 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.findkey "See the npm package")
-
-This method is like [`_.<span class="me1">find</span>`](#find) except that it returns the key of the first element `predicate` returns truthy for instead of the element itself.
-
-If a property name is provided for `predicate` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
-
-If an object is provided for `predicate` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to search.
-2.  `<span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
-
-#### Returns
-
-_(string|undefined)_: Returns the key of the matched element, else `undefined`.
-
-#### Example
-
-```
-var users = {  'barney':  { 'age': 36, 'active': true },  'fred':    { 'age': 40, 'active': false },  'pebbles': { 'age': 1,  'active': true }};_.findKey(users, function(chr) {  return chr.age < 40;});// → 'barney' (iteration order is not guaranteed)// using the `_.matches` callback shorthand_.findKey(users, { 'age': 1, 'active': true });// → 'pebbles'// using the `_.matchesProperty` callback shorthand_.findKey(users, 'active', false);// → 'fred'// using the `_.property` callback shorthand_.findKey(users, 'active');// → 'barney'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="findLastKey"></a>`_.<span class="me1">findLastKey</span><span class="br0">(</span>object<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#findLastKey) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9558 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.findlastkey "See the npm package")
-
-This method is like [`_.<span class="me1">findKey</span>`](#findKey) except that it iterates over elements of a collection in the opposite order.
-
-If a property name is provided for `predicate` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
-
-If an object is provided for `predicate` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to search.
-2.  `<span class="br0">[</span>predicate<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
-
-#### Returns
-
-_(string|undefined)_: Returns the key of the matched element, else `undefined`.
-
-#### Example
-
-```
-var users = {  'barney':  { 'age': 36, 'active': true },  'fred':    { 'age': 40, 'active': false },  'pebbles': { 'age': 1,  'active': true }};_.findLastKey(users, function(chr) {  return chr.age < 40;});// → returns `pebbles` assuming `_.findKey` returns `barney`// using the `_.matches` callback shorthand_.findLastKey(users, { 'age': 36, 'active': true });// → 'barney'// using the `_.matchesProperty` callback shorthand_.findLastKey(users, 'active', false);// → 'fred'// using the `_.property` callback shorthand_.findLastKey(users, 'active');// → 'pebbles'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="forIn"></a>`_.<span class="me1">forIn</span><span class="br0">(</span>object<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#forIn) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9587 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.forin "See the npm package")
-
-Iterates over own and inherited enumerable properties of an object invoking `iteratee` for each property. The `iteratee` is bound to `thisArg` and invoked with three arguments: (value, key, object). Iteratee functions may exit iteration early by explicitly returning `<span class="kw2">false</span>`.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(Object)_: Returns `object`.
-
-#### Example
-
-```
-function Foo() {  this.a = 1;  this.b = 2;}Foo.prototype.c = 3;_.forIn(new Foo, function(value, key) {  console.log(key);});// → logs 'a', 'b', and 'c' (iteration order is not guaranteed)
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="forInRight"></a>`_.<span class="me1">forInRight</span><span class="br0">(</span>object<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#forInRight) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9614 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.forinright "See the npm package")
-
-This method is like [`_.<span class="me1">forIn</span>`](#forIn) except that it iterates over properties of `object` in the opposite order.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(Object)_: Returns `object`.
-
-#### Example
-
-```
-function Foo() {  this.a = 1;  this.b = 2;}Foo.prototype.c = 3;_.forInRight(new Foo, function(value, key) {  console.log(key);});// → logs 'c', 'b', and 'a' assuming `_.forIn ` logs 'a', 'b', and 'c'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="forOwn"></a>`_.<span class="me1">forOwn</span><span class="br0">(</span>object<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#forOwn) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9643 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.forown "See the npm package")
-
-Iterates over own enumerable properties of an object invoking `iteratee` for each property. The `iteratee` is bound to `thisArg` and invoked with three arguments: (value, key, object). Iteratee functions may exit iteration early by explicitly returning `<span class="kw2">false</span>`.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(Object)_: Returns `object`.
-
-#### Example
-
-```
-function Foo() {  this.a = 1;  this.b = 2;}Foo.prototype.c = 3;_.forOwn(new Foo, function(value, key) {  console.log(key);});// → logs 'a' and 'b' (iteration order is not guaranteed)
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="forOwnRight"></a>`_.<span class="me1">forOwnRight</span><span class="br0">(</span>object<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#forOwnRight) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9670 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.forownright "See the npm package")
-
-This method is like [`_.<span class="me1">forOwn</span>`](#forOwn) except that it iterates over properties of `object` in the opposite order.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(Object)_: Returns `object`.
-
-#### Example
-
-```
-function Foo() {  this.a = 1;  this.b = 2;}Foo.prototype.c = 3;_.forOwnRight(new Foo, function(value, key) {  console.log(key);});// → logs 'b' and 'a' assuming `_.forOwn` logs 'a' and 'b'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="functions"></a>`_.<span class="me1">functions</span><span class="br0">(</span>object<span class="br0">)</span>`
-
-[#](#functions) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9687 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.functions "See the npm package")
-
-Creates an array of function property names from all enumerable properties, own and inherited, of `object`.
-
-#### Aliases
-
-__.methods_
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to inspect.
-
-#### Returns
-
-_(Array)_: Returns the new array of property names.
-
-#### Example
-
-```
-_.functions(_);// → ['after', 'ary', 'assign', …]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="get"></a>`_.<span class="me1">get</span><span class="br0">(</span>object<span class="sy0">,</span> path<span class="sy0">,</span> <span class="br0">[</span>defaultValue<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#get) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9715 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.get "See the npm package")
-
-Gets the property value at `path` of `object`. If the resolved value is `undefined` the `defaultValue` is used in its place.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to query.
-2.  `path` _(Array|string)_: The path of the property to get.
-3.  `<span class="br0">[</span>defaultValue<span class="br0">]</span>` _(*)_: The value returned if the resolved value is `undefined`.
-
-#### Returns
-
-_(*)_: Returns the resolved value.
-
-#### Example
-
-```
-var object = { 'a': [{ 'b': { 'c': 3 } }] };_.get(object, 'a[0].b.c');// → 3_.get(object, ['a', '0', 'b', 'c']);// → 3_.get(object, 'a.b.c', 'default');// → 'default'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="has"></a>`_.<span class="me1">has</span><span class="br0">(</span>object<span class="sy0">,</span> path<span class="br0">)</span>`
-
-[#](#has) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9742 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.has "See the npm package")
-
-Checks if `path` is a direct property.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to query.
-2.  `path` _(Array|string)_: The path to check.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `path` is a direct property, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-var object = { 'a': { 'b': { 'c': 3 } } };_.has(object, 'a');// → true_.has(object, 'a.b.c');// → true_.has(object, ['a', 'b', 'c']);// → true
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="invert"></a>`_.<span class="me1">invert</span><span class="br0">(</span>object<span class="sy0">,</span> <span class="br0">[</span>multiValue<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#invert) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9783 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.invert "See the npm package")
-
-Creates an object composed of the inverted keys and values of `object`. If `object` contains duplicate values, subsequent values overwrite property assignments of previous values unless `multiValue` is `<span class="kw2">true</span>`.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to invert.
-2.  `<span class="br0">[</span>multiValue<span class="br0">]</span>` _(boolean)_: Allow multiple values per key.
-
-#### Returns
-
-_(Object)_: Returns the new inverted object.
-
-#### Example
-
-```
-var object = { 'a': 1, 'b': 2, 'c': 1 };_.invert(object);// → { '1': 'c', '2': 'b' }// with `multiValue`_.invert(object, true);// → { '1': ['a', 'c'], '2': ['b'] }
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="keys"></a>`_.<span class="me1">keys</span><span class="br0">(</span>object<span class="br0">)</span>`
-
-[#](#keys) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9837 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.keys "See the npm package")
-
-Creates an array of the own enumerable property names of `object`.
-
-**Note:** Non-object values are coerced to objects. See the [ES spec](http://ecma-international.org/ecma-262/6.0/#sec-object.keys) for more details.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to query.
-
-#### Returns
-
-_(Array)_: Returns the array of property names.
-
-#### Example
-
-```
-function Foo() {  this.a = 1;  this.b = 2;}Foo.prototype.c = 3;_.keys(new Foo);// → ['a', 'b'] (iteration order is not guaranteed)_.keys('hi');// → ['0', '1']
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="keysIn"></a>`_.<span class="me1">keysIn</span><span class="br0">(</span>object<span class="br0">)</span>`
-
-[#](#keysIn) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9868 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.keysin "See the npm package")
-
-Creates an array of the own and inherited enumerable property names of `object`.
-
-**Note:** Non-object values are coerced to objects.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to query.
-
-#### Returns
-
-_(Array)_: Returns the array of property names.
-
-#### Example
-
-```
-function Foo() {  this.a = 1;  this.b = 2;}Foo.prototype.c = 3;_.keysIn(new Foo);// → ['a', 'b', 'c'] (iteration order is not guaranteed)
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="mapKeys"></a>`_.<span class="me1">mapKeys</span><span class="br0">(</span>object<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#mapKeys) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9945 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.mapkeys "See the npm package")
-
-The opposite of [`_.<span class="me1">mapValues</span>`](#mapValues); this method creates an object with the same values as `object` and keys generated by running each own enumerable property of `object` through `iteratee`.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(Object)_: Returns the new mapped object.
-
-#### Example
-
-```
-_.mapKeys({ 'a': 1, 'b': 2 }, function(value, key) {  return key + value;});// → { 'a1': 1, 'b2': 2 }
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="mapValues"></a>`_.<span class="me1">mapValues</span><span class="br0">(</span>object<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#mapValues) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9988 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.mapvalues "See the npm package")
-
-Creates an object with the same keys as `object` and values generated by running each own enumerable property of `object` through `iteratee`. The iteratee function is bound to `thisArg` and invoked with three arguments:
-(value, key, object).
-
-If a property name is provided for `iteratee` the created [`_.<span class="me1">property</span>`](#property) style callback returns the property value of the given element.
-
-If a value is also provided for `thisArg` the created [`_.<span class="me1">matchesProperty</span>`](#matchesProperty) style callback returns `<span class="kw2">true</span>` for elements that have a matching property value, else `<span class="kw2">false</span>`.
-
-If an object is provided for `iteratee` the created [`_.<span class="me1">matches</span>`](#matches) style callback returns `<span class="kw2">true</span>` for elements that have the properties of the given object, else `<span class="kw2">false</span>`.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function|Object|string)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(Object)_: Returns the new mapped object.
-
-#### Example
-
-```
-_.mapValues({ 'a': 1, 'b': 2 }, function(n) {  return n * 3;});// → { 'a': 3, 'b': 6 }var users = {  'fred':    { 'user': 'fred',    'age': 40 },  'pebbles': { 'user': 'pebbles', 'age': 1 }};// using the `_.property` callback shorthand_.mapValues(users, 'age');// → { 'fred': 40, 'pebbles': 1 } (iteration order is not guaranteed)
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="merge"></a>`_.<span class="me1">merge</span><span class="br0">(</span>object<span class="sy0">,</span> <span class="br0">[</span>sources<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>customizer<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#merge) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L9338 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.merge "See the npm package")
-
-Recursively merges own enumerable properties of the source object(s), that don’t resolve to `undefined` into the destination object. Subsequent sources overwrite property assignments of previous sources. If `customizer` is provided it’s invoked to produce the merged values of the destination and source properties. If `customizer` returns `undefined` merging is handled by the method instead. The `customizer` is bound to `thisArg` and invoked with five arguments: (objectValue, sourceValue, key, object, source).
-
-#### Arguments
-
-1.  `object` _(Object)_: The destination object.
-2.  `<span class="br0">[</span>sources<span class="br0">]</span>` _(…Object)_: The source objects.
-3.  `<span class="br0">[</span>customizer<span class="br0">]</span>` _(Function)_: The function to customize assigned values.
-4.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `customizer`.
-
-#### Returns
-
-_(Object)_: Returns `object`.
-
-#### Example
-
-```
-var users = {  'data': [{ 'user': 'barney' }, { 'user': 'fred' }]};var ages = {  'data': [{ 'age': 36 }, { 'age': 40 }]};_.merge(users, ages);// → { 'data': [{ 'user': 'barney', 'age': 36 }, { 'user': 'fred', 'age': 40 }] }// using a customizer callbackvar object = {  'fruits': ['apple'],  'vegetables': ['beet']};var other = {  'fruits': ['banana'],  'vegetables': ['carrot']};_.merge(object, other, function(a, b) {  if (_.isArray(a)) {    return a.concat(b);  }});// → { 'fruits': ['apple', 'banana'], 'vegetables': ['beet', 'carrot'] }
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="omit"></a>`_.<span class="me1">omit</span><span class="br0">(</span>object<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#omit) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10013 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.omit "See the npm package")
-
-The opposite of [`_.<span class="me1">pick</span>`](#pick); this method creates an object composed of the own and inherited enumerable properties of `object` that are not omitted.
-
-#### Arguments
-
-1.  `object` _(Object)_: The source object.
-2.  `<span class="br0">[</span>predicate<span class="br0">]</span>` _(Function|…(string|string[])_: The function invoked per iteration or property names to omit, specified as individual property names or arrays of property names.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
-
-#### Returns
-
-_(Object)_: Returns the new object.
-
-#### Example
-
-```
-var object = { 'user': 'fred', 'age': 40 };_.omit(object, 'age');// → { 'user': 'fred' }_.omit(object, _.isNumber);// → { 'user': 'fred' }
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="pairs"></a>`_.<span class="me1">pairs</span><span class="br0">(</span>object<span class="br0">)</span>`
-
-[#](#pairs) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10041 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.pairs "See the npm package")
-
-Creates a two dimensional array of the key-value pairs for `object`, e.g. `<span class="br0">[</span><span class="br0">[</span>key1<span class="sy0">,</span> value1<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>key2<span class="sy0">,</span> value2<span class="br0">]</span><span class="br0">]</span>`.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to query.
-
-#### Returns
-
-_(Array)_: Returns the new array of key-value pairs.
-
-#### Example
-
-```
-_.pairs({ 'barney': 36, 'fred': 40 });// → [['barney', 36], ['fred', 40]] (iteration order is not guaranteed)
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="pick"></a>`_.<span class="me1">pick</span><span class="br0">(</span>object<span class="sy0">,</span> <span class="br0">[</span>predicate<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#pick) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10082 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.pick "See the npm package")
-
-Creates an object composed of the picked `object` properties. Property names may be specified as individual arguments or as arrays of property names. If `predicate` is provided it’s invoked for each property of `object` picking the properties `predicate` returns truthy for. The predicate is bound to `thisArg` and invoked with three arguments: (value, key, object).
-
-#### Arguments
-
-1.  `object` _(Object)_: The source object.
-2.  `<span class="br0">[</span>predicate<span class="br0">]</span>` _(Function|…(string|string[])_: The function invoked per iteration or property names to pick, specified as individual property names or arrays of property names.
-3.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `predicate`.
-
-#### Returns
-
-_(Object)_: Returns the new object.
-
-#### Example
-
-```
-var object = { 'user': 'fred', 'age': 40 };_.pick(object, 'user');// → { 'user': 'fred' }_.pick(object, _.isString);// → { 'user': 'fred' }
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="result"></a>`_.<span class="me1">result</span><span class="br0">(</span>object<span class="sy0">,</span> path<span class="sy0">,</span> <span class="br0">[</span>defaultValue<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#result) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10119 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.result "See the npm package")
-
-This method is like [`_.<span class="me1">get</span>`](#get) except that if the resolved value is a function it’s invoked with the `<span class="kw1">this</span>` binding of its parent object and its result is returned.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to query.
-2.  `path` _(Array|string)_: The path of the property to resolve.
-3.  `<span class="br0">[</span>defaultValue<span class="br0">]</span>` _(*)_: The value returned if the resolved value is `undefined`.
-
-#### Returns
-
-_(*)_: Returns the resolved value.
-
-#### Example
-
-```
-var object = { 'a': [{ 'b': { 'c1': 3, 'c2': _.constant(4) } }] };_.result(object, 'a[0].b.c1');// → 3_.result(object, 'a[0].b.c2');// → 4_.result(object, 'a.b.c', 'default');// → 'default'_.result(object, 'a.b.c', _.constant('default'));// → 'default'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="set"></a>`_.<span class="me1">set</span><span class="br0">(</span>object<span class="sy0">,</span> path<span class="sy0">,</span> value<span class="br0">)</span>`
-
-[#](#set) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10155 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.set "See the npm package")
-
-Sets the property value of `path` on `object`. If a portion of `path` does not exist it’s created.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to augment.
-2.  `path` _(Array|string)_: The path of the property to set.
-3.  `value` _(*)_: The value to set.
-
-#### Returns
-
-_(Object)_: Returns `object`.
-
-#### Example
-
-```
-var object = { 'a': [{ 'b': { 'c': 3 } }] };_.set(object, 'a[0].b.c', 4);console.log(object.a[0].b.c);// → 4_.set(object, 'x[0].y.z', 5);console.log(object.x[0].y.z);// → 5
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="transform"></a>`_.<span class="me1">transform</span><span class="br0">(</span>object<span class="sy0">,</span> <span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>accumulator<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>thisArg<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#transform) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10210 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.transform "See the npm package")
-
-An alternative to [`_.<span class="me1">reduce</span>`](#reduce); this method transforms `object` to a new `accumulator` object which is the result of running each of its own enumerable properties through `iteratee`, with each invocation potentially mutating the `accumulator` object. The `iteratee` is bound to `thisArg` and invoked with four arguments: (accumulator, value, key, object). Iteratee functions may exit iteration early by explicitly returning `<span class="kw2">false</span>`.
-
-#### Arguments
-
-1.  `object` _(Array|Object)_: The object to iterate over.
-2.  `<span class="br0">[</span>iteratee<span class="sy0">=</span>_.<span class="me1">identity</span><span class="br0">]</span>` _(Function)_: The function invoked per iteration.
-3.  `<span class="br0">[</span>accumulator<span class="br0">]</span>` _(*)_: The custom accumulator value.
-4.  `<span class="br0">[</span>thisArg<span class="br0">]</span>` _(*)_: The `<span class="kw1">this</span>` binding of `iteratee`.
-
-#### Returns
-
-_(*)_: Returns the accumulated value.
-
-#### Example
-
-```
-_.transform([2, 3, 4], function(result, n) {  result.push(n *= n);  return n % 2 == 0;});// → [4, 9]_.transform({ 'a': 1, 'b': 2 }, function(result, n, key) {  result[key] = n * 3;});// → { 'a': 3, 'b': 6 }
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="values"></a>`_.<span class="me1">values</span><span class="br0">(</span>object<span class="br0">)</span>`
-
-[#](#values) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10257 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.values "See the npm package")
-
-Creates an array of the own enumerable property values of `object`.
-
-**Note:** Non-object values are coerced to objects.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to query.
-
-#### Returns
-
-_(Array)_: Returns the array of property values.
-
-#### Example
-
-```
-function Foo() {  this.a = 1;  this.b = 2;}Foo.prototype.c = 3;_.values(new Foo);// → [1, 2] (iteration order is not guaranteed)_.values('hi');// → ['h', 'i']
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="valuesIn"></a>`_.<span class="me1">valuesIn</span><span class="br0">(</span>object<span class="br0">)</span>`
-
-[#](#valuesIn) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10284 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.valuesin "See the npm package")
-
-Creates an array of the own and inherited enumerable property values of `object`.
-
-**Note:** Non-object values are coerced to objects.
-
-#### Arguments
-
-1.  `object` _(Object)_: The object to query.
-
-#### Returns
-
-_(Array)_: Returns the array of property values.
-
-#### Example
-
-```
-function Foo() {  this.a = 1;  this.b = 2;}Foo.prototype.c = 3;_.valuesIn(new Foo);// → [1, 2, 3] (iteration order is not guaranteed)
-```
-
-* * *
-
-</div>
-
-</div>
-
-<div>
-
-## `“String” Methods`
-
-<div>
-
-### <a id="camelCase"></a>`_.<span class="me1">camelCase</span><span class="br0">(</span><span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#camelCase) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10415 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.camelcase "See the npm package")
-
-Converts `string` to [camel case](https://en.wikipedia.org/wiki/CamelCase).
-
-#### Arguments
-
-1.  `<span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span>` _(string)_: The string to convert.
-
-#### Returns
-
-_(string)_: Returns the camel cased string.
-
-#### Example
-
-```
-_.camelCase('Foo Bar');// → 'fooBar'_.camelCase('--foo-bar');// → 'fooBar'_.camelCase('__foo_bar__');// → 'fooBar'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="capitalize"></a>`_.<span class="me1">capitalize</span><span class="br0">(</span><span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#capitalize) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10433 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.capitalize "See the npm package")
-
-Capitalizes the first character of `string`.
-
-#### Arguments
-
-1.  `<span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span>` _(string)_: The string to capitalize.
-
-#### Returns
-
-_(string)_: Returns the capitalized string.
-
-#### Example
-
-```
-_.capitalize('fred');// → 'Fred'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="deburr"></a>`_.<span class="me1">deburr</span><span class="br0">(</span><span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#deburr) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10452 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.deburr "See the npm package")
-
-Deburrs `string` by converting [latin-1 supplementary letters](https://en.wikipedia.org/wiki/Latin-1_Supplement_(Unicode_block)#Character_table) to basic latin letters and removing [combining diacritical marks](https://en.wikipedia.org/wiki/Combining_Diacritical_Marks).
-
-#### Arguments
-
-1.  `<span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span>` _(string)_: The string to deburr.
-
-#### Returns
-
-_(string)_: Returns the deburred string.
-
-#### Example
-
-```
-_.deburr('déjà vu');// → 'deja vu'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="endsWith"></a>`_.<span class="me1">endsWith</span><span class="br0">(</span><span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>target<span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>position<span class="sy0">=</span>string.<span class="me1">length</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#endsWith) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10478 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.endswith "See the npm package")
-
-Checks if `string` ends with the given target string.
-
-#### Arguments
-
-1.  `<span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span>` _(string)_: The string to search.
-2.  `<span class="br0">[</span>target<span class="br0">]</span>` _(string)_: The string to search for.
-3.  `<span class="br0">[</span>position<span class="sy0">=</span>string.<span class="me1">length</span><span class="br0">]</span>` _(number)_: The position to search from.
-
-#### Returns
-
-_(boolean)_: Returns `<span class="kw2">true</span>` if `string` ends with `target`, else `<span class="kw2">false</span>`.
-
-#### Example
-
-```
-_.endsWith('abc', 'c');// → true_.endsWith('abc', 'b');// → false_.endsWith('abc', 'b', 2);// → true
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="escape"></a>`_.<span class="me1">escape</span><span class="br0">(</span><span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#escape) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10523 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.escape "See the npm package")
-
-Converts the characters "&", "<", ">", '"', "'", and "`", in `string` to their corresponding HTML entities.
-
-**Note:** No other characters are escaped. To escape additional characters use a third-party library like [_he_](https://mths.be/he).
-
-Though the ">" character is escaped for symmetry, characters like ">" and "/" don’t need escaping in HTML and have no special meaning unless they're part of a tag or unquoted attribute value. See [Mathias Bynens’s article](https://mathiasbynens.be/notes/ambiguous-ampersands) (under "semi-related fun fact") for more details.
-
-Backticks are escaped because in Internet Explorer < 9, they can break out of attribute values or HTML comments. See [#59](https://html5sec.org/#59), [#102](https://html5sec.org/#102), [#108](https://html5sec.org/#108), and [#133](https://html5sec.org/#133) of the [HTML5 Security Cheatsheet](https://html5sec.org/) for more details.
-
-When working with HTML you should always [quote attribute values](http://wonko.com/post/html-escaping) to reduce XSS vectors.
-
-#### Arguments
-
-1.  `<span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span>` _(string)_: The string to escape.
-
-#### Returns
-
-_(string)_: Returns the escaped string.
-
-#### Example
-
-```
-_.escape('fred, barney, & pebbles');// → 'fred, barney, &amp; pebbles'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="escapeRegExp"></a>`_.<span class="me1">escapeRegExp</span><span class="br0">(</span><span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#escapeRegExp) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10545 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.escaperegexp "See the npm package")
-
-Escapes the `RegExp` special characters "\", "/", "^", "$", ".", "|", "?", "*", "+", "(", ")", "[", "]", "{" and "}" in `string`.
-
-#### Arguments
-
-1.  `<span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span>` _(string)_: The string to escape.
-
-#### Returns
-
-_(string)_: Returns the escaped string.
-
-#### Example
-
-```
-_.escapeRegExp('[lodash](https://lodash.com/)');// → '\[lodash\]\(https:\/\/lodash\.com\/\)'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="kebabCase"></a>`_.<span class="me1">kebabCase</span><span class="br0">(</span><span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#kebabCase) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10571 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.kebabcase "See the npm package")
-
-Converts `string` to [kebab case](https://en.wikipedia.org/wiki/Letter_case#Special_case_styles).
-
-#### Arguments
-
-1.  `<span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span>` _(string)_: The string to convert.
-
-#### Returns
-
-_(string)_: Returns the kebab cased string.
-
-#### Example
-
-```
-_.kebabCase('Foo Bar');// → 'foo-bar'_.kebabCase('fooBar');// → 'foo-bar'_.kebabCase('__foo_bar__');// → 'foo-bar'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="pad"></a>`_.<span class="me1">pad</span><span class="br0">(</span><span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>length<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>chars<span class="sy0">=</span><span class="st0">' '</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#pad) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10597 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.pad "See the npm package")
-
-Pads `string` on the left and right sides if it’s shorter than `length`. Padding characters are truncated if they can’t be evenly divided by `length`.
-
-#### Arguments
-
-1.  `<span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span>` _(string)_: The string to pad.
-2.  `<span class="br0">[</span>length<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span>` _(number)_: The padding length.
-3.  `<span class="br0">[</span>chars<span class="sy0">=</span><span class="st0">' '</span><span class="br0">]</span>` _(string)_: The string used as padding.
-
-#### Returns
-
-_(string)_: Returns the padded string.
-
-#### Example
-
-```
-_.pad('abc', 8);// → '  abc   '_.pad('abc', 8, '_-');// → '_-abc_-_'_.pad('abc', 3);// → 'abc'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="padLeft"></a>`_.<span class="me1">padLeft</span><span class="br0">(</span><span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>length<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>chars<span class="sy0">=</span><span class="st0">' '</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#padLeft) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10635 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.padleft "See the npm package")
-
-Pads `string` on the left side if it’s shorter than `length`. Padding characters are truncated if they exceed `length`.
-
-#### Arguments
-
-1.  `<span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span>` _(string)_: The string to pad.
-2.  `<span class="br0">[</span>length<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span>` _(number)_: The padding length.
-3.  `<span class="br0">[</span>chars<span class="sy0">=</span><span class="st0">' '</span><span class="br0">]</span>` _(string)_: The string used as padding.
-
-#### Returns
-
-_(string)_: Returns the padded string.
-
-#### Example
-
-```
-_.padLeft('abc', 6);// → '   abc'_.padLeft('abc', 6, '_-');// → '_-_abc'_.padLeft('abc', 3);// → 'abc'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="padRight"></a>`_.<span class="me1">padRight</span><span class="br0">(</span><span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>length<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>chars<span class="sy0">=</span><span class="st0">' '</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#padRight) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10659 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.padright "See the npm package")
-
-Pads `string` on the right side if it’s shorter than `length`. Padding characters are truncated if they exceed `length`.
-
-#### Arguments
-
-1.  `<span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span>` _(string)_: The string to pad.
-2.  `<span class="br0">[</span>length<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span>` _(number)_: The padding length.
-3.  `<span class="br0">[</span>chars<span class="sy0">=</span><span class="st0">' '</span><span class="br0">]</span>` _(string)_: The string used as padding.
-
-#### Returns
-
-_(string)_: Returns the padded string.
-
-#### Example
-
-```
-_.padRight('abc', 6);// → 'abc   '_.padRight('abc', 6, '_-');// → 'abc_-_'_.padRight('abc', 3);// → 'abc'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="parseInt"></a>`_.<span class="me1">parseInt</span><span class="br0">(</span>string<span class="sy0">,</span> <span class="br0">[</span>radix<span class="br0">]</span><span class="br0">)</span>`
-
-[#](#parseInt) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10684 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.parseint "See the npm package")
-
-Converts `string` to an integer of the specified radix. If `radix` is `undefined` or `0`, a `radix` of `<span class="nu0">10</span>` is used unless `value` is a hexadecimal, in which case a `radix` of `<span class="nu0">16</span>` is used.
-
-**Note:** This method aligns with the [ES5 implementation](https://es5.github.io/#E) of `parseInt`.
-
-#### Arguments
-
-1.  `string` _(string)_: The string to convert.
-2.  `<span class="br0">[</span>radix<span class="br0">]</span>` _(number)_: The radix to interpret `value` by.
-
-#### Returns
-
-_(number)_: Returns the converted integer.
-
-#### Example
-
-```
-_.parseInt('08');// → 8_.map(['6', '08', '10'], _.parseInt);// → [6, 8, 10]
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="repeat"></a>`_.<span class="me1">repeat</span><span class="br0">(</span><span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span><span class="sy0">,</span> <span class="br0">[</span>n<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#repeat) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10717 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.repeat "See the npm package")
-
-Repeats the given string `n` times.
-
-#### Arguments
-
-1.  `<span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span>` _(string)_: The string to repeat.
-2.  `<span class="br0">[</span>n<span class="sy0">=</span><span class="nu0">0</span><span class="br0">]</span>` _(number)_: The number of times to repeat the string.
-
-#### Returns
-
-_(string)_: Returns the repeated string.
-
-#### Example
-
-```
-_.repeat('*', 3);// → '***'_.repeat('abc', 2);// → 'abcabc'_.repeat('abc', 0);// → ''
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="snakeCase"></a>`_.<span class="me1">snakeCase</span><span class="br0">(</span><span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#snakeCase) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10756 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.snakecase "See the npm package")
-
-Converts `string` to [snake case](https://en.wikipedia.org/wiki/Snake_case).
-
-#### Arguments
-
-1.  `<span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span>` _(string)_: The string to convert.
-
-#### Returns
-
-_(string)_: Returns the snake cased string.
-
-#### Example
-
-```
-_.snakeCase('Foo Bar');// → 'foo_bar'_.snakeCase('fooBar');// → 'foo_bar'_.snakeCase('--foo-bar');// → 'foo_bar'
-```
-
-* * *
-
-</div>
-
-<div>
-
-### <a id="startCase"></a>`_.<span class="me1">startCase</span><span class="br0">(</span><span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span><span class="br0">)</span>`
-
-[#](#startCase) [Ⓢ](https://github.com/lodash/lodash/blob/3.10.1/lodash.src.js#L10779 "View in source") [Ⓣ](#docs "Jump back to the TOC.") [Ⓝ](https://www.npmjs.com/package/lodash.startcase "See the npm package")
-
-Converts `string` to [start case](https://en.wikipedia.org/wiki/Letter_case#Stylistic_or_specialised_usage).
-
-#### Arguments
-
-1.  `<span class="br0">[</span>string<span class="sy0">=</span><span class="st0">''</span><span class="br0">]</span>` _(string)_: The string to convert.
-
-#### Returns
-
-_(string)_: Returns the start cased string.
-
-#### Example
-
-```
-_.startCase('--foo-bar');
-```
-
-</div>
+[![A DocumentCloud Project](http://jashkenas.s3.amazonaws.com/images/a_documentcloud_project.png)](http://documentcloud.org/ "A DocumentCloud Project") 
 
 </div>
 
