@@ -6,7 +6,7 @@ Because **wat** is having to search `js splice an array`, sift through [W3School
 
 Because I would rather just type:
 
-`wat js array splice`
+`wat array splice`
 
 ### Sorry, I don't speak Node
 
