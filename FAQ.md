@@ -36,7 +36,7 @@ Easy, right? And you're still a proud `[insert language here...]` developer.
 
 ### How does Wat relate to Dash?
 
-[Dash](https://kapeli.com/dash) is extraordinarily well put together API Documentation Browser and Code Snippet Manager for OSX and iOS. It stores snippets of code and instantly searches offline documentation sets for 150+ APIs. 
+[Dash](https://kapeli.com/dash) is extraordinarily well put together API Documentation Browser and Code Snippet Manager for OSX and iOS. It stores snippets of code and instantly searches offline documentation sets for 150+ APIs. Similar tools include [DevDocs](http://devdocs.io/) and [Zeal](https://zealdocs.org/).
 
 Dash is a desktop application, and is more focused on centralizing official docs in addition to its cheat sheets. Wat is a command-line-based application and is more targeted at centralizing smaller libraries across all languages.
 
